@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Pure Latest Bootstrap 5.3.3 & Icon Libraries (Bootstrap Icons & Font Awesome) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<!-- Pure Latest Bootstrap 5.3.3 & Icon Libraries (Font Awesome 6 & Bootstrap Icons) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <style>
 /* ==========================================================================
@@ -34,13 +35,36 @@
     --bs-border-color: #e2e8f0;
 }
 
-/* 1. Base Typography & Resets */
-*, *::before, *::after {
+/* 1. Base Typography & Resets (DO NOT override ::before / ::after icon fonts) */
+html, body, input, button, select, textarea,
+.form-control, .form-select, .btn, .table, .card, .dropdown-menu {
     font-family: var(--bs-body-font-family);
 }
 
+/* Explicitly preserve Font Awesome 6 icon fonts */
+.fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands,
+[class^="fa-"], [class*=" fa-"] {
+    font-family: "Font Awesome 6 Free", "Font Awesome 6 Pro", "FontAwesome" !important;
+}
+.fa-brands, [class*=" fa-brands"] {
+    font-family: "Font Awesome 6 Brands" !important;
+}
+.fa::before, .fas::before, .fa-solid::before,
+.far::before, .fa-regular::before,
+.fab::before, .fa-brands::before,
+[class^="fa-"]::before, [class*=" fa-"]::before {
+    font-family: inherit !important;
+}
+
+/* Explicitly preserve Bootstrap Icons */
+.bi, [class^="bi-"], [class*=" bi-"] {
+    font-family: "bootstrap-icons" !important;
+}
+.bi::before, [class^="bi-"]::before, [class*=" bi-"]::before {
+    font-family: inherit !important;
+}
+
 body {
-    font-family: var(--bs-body-font-family);
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
     font-size: 0.865rem;
