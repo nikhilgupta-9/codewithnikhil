@@ -1,255 +1,298 @@
+<!-- Google Web Fonts: Plus Jakarta Sans -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<!-- Core Framework & Icon Fonts -->
-<link rel="stylesheet" href="assets/css/bootstrap1.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-<link rel="stylesheet" href="assets/css/metisMenu.css">
-<link rel="stylesheet" href="assets/css/style1.css" />
+<!-- Pure Latest Bootstrap 5.3.3 & Icon Libraries (Bootstrap Icons & Font Awesome) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
 <style>
 /* ==========================================================================
-   NIKHILWORKS MASTER ADMIN DESIGN SYSTEM
-   Bootstrap 5 Integration • Focus Resets • Typography Scale • Spacing Standards
+   NIKHILWORKS PURE BOOTSTRAP 5 ADMIN SUITE
+   Standardized Tokens • Mobile Responsive Grid • Clean Typography • Zero Bloat
    ========================================================================== */
 
 :root {
-    --brand-primary: #0f172a;
+    --bs-primary: #10b981;
+    --bs-primary-rgb: 16, 185, 129;
+    --brand-primary: #0b1324;
     --brand-accent: #10b981;
-    --brand-teal: #0f172a;
-    --brand-lime: #10b981;
     --brand-emerald: #10b981;
-    --primary-color: #10b981;
-    --body-bg: #f8fafc;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    --border-color: #e2e8f0;
+    --sidebar-width: 260px;
+    --sidebar-bg: #0b1324;
+    --bs-body-font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --bs-body-bg: #f8fafc;
+    --bs-body-color: #1e293b;
+    --bs-border-color: #e2e8f0;
 }
 
-/* 1. Global Typography Reset (Enforce Plus Jakarta Sans Everywhere) */
-*, *::before, *::after, html, body, input, button, select, textarea,
-.btn, .form-control, .form-select, .table, th, td, h1, h2, h3, h4, h5, h6,
-.white_card, .card, .modal, .dropdown-menu {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+/* 1. Base Typography & Resets */
+*, *::before, *::after {
+    font-family: var(--bs-body-font-family);
 }
 
-html, body {
-    background-color: #f8fafc !important;
-    color: #1e293b !important;
-    font-size: 13.5px !important;
-    line-height: 1.5 !important;
+body {
+    font-family: var(--bs-body-font-family);
+    background-color: var(--bs-body-bg);
+    color: var(--bs-body-color);
+    font-size: 0.865rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
 }
 
-/* 2. Standardized Font Hierarchy */
-h1, .h1 { font-size: 24px !important; font-weight: 700 !important; color: #0f172a !important; letter-spacing: -0.02em !important; }
-h2, .h2 { font-size: 20px !important; font-weight: 700 !important; color: #0f172a !important; letter-spacing: -0.015em !important; }
-h3, .h3, .main-title h3, .dashboard_header_title h3 { 
-    font-size: 18px !important; font-weight: 700 !important; color: #0f172a !important; letter-spacing: -0.01em !important; 
+/* 2. Responsive Layout System (Desktop Static Sidebar + Mobile Offcanvas) */
+@media (min-width: 992px) {
+    .admin-sidebar {
+        position: fixed !important;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: var(--sidebar-width) !important;
+        z-index: 1040;
+        overflow-y: auto;
+        transform: none !important;
+        visibility: visible !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .main_content {
+        margin-left: var(--sidebar-width) !important;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bs-body-bg);
+        transition: margin-left 0.25s ease;
+    }
+    .main_content_iner {
+        padding: 1.5rem 2rem;
+        flex: 1 0 auto;
+    }
 }
-h4, .h4 { font-size: 15px !important; font-weight: 600 !important; color: #1e293b !important; }
-h5, .h5 { font-size: 14px !important; font-weight: 600 !important; color: #1e293b !important; }
-h6, .h6 { font-size: 12.5px !important; font-weight: 600 !important; color: #475569 !important; text-transform: uppercase; letter-spacing: 0.5px; }
-p { font-size: 13.5px !important; color: #475569 !important; line-height: 1.55 !important; }
-.small, small { font-size: 12px !important; }
 
-/* 3. Focus State Overlap Elimination (Restore Crisp Accessible Focus Rings) */
-:focus, :focus-visible {
-    outline: none !important;
+@media (max-width: 991.98px) {
+    .admin-sidebar {
+        width: 280px !important;
+        max-width: 85vw !important;
+    }
+    .main_content {
+        margin-left: 0 !important;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bs-body-bg);
+    }
+    .main_content_iner {
+        padding: 1rem 0.875rem 2rem;
+        flex: 1 0 auto;
+    }
 }
-.form-control:focus, 
-.form-select:focus,
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="number"]:focus,
-input[type="search"]:focus,
-input[type="url"]:focus,
-textarea:focus {
-    border-color: #10b981 !important;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
-    background-color: #ffffff !important;
-    color: #0f172a !important;
+
+/* 3. Pure Bootstrap Sidebar Styling */
+.admin-sidebar {
+    background: linear-gradient(180deg, #0b1324 0%, #080d1a 100%) !important;
+    color: #94a3b8;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
-.form-check-input:focus {
+.admin-sidebar::-webkit-scrollbar { width: 4px; }
+.admin-sidebar::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 4px; }
+
+.admin-sidebar .nav-link {
+    color: #94a3b8;
+    border-radius: 0.5rem;
+    padding: 0.525rem 0.85rem;
+    font-size: 0.835rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    text-decoration: none;
+    margin-bottom: 2px;
+}
+.admin-sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+.admin-sidebar .nav-link.active,
+.admin-sidebar .nav-link.active:hover {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0.05) 100%) !important;
+    color: #34d399 !important;
+    font-weight: 600;
+    border-left: 3px solid #10b981;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.admin-sidebar .sidebar-icon {
+    width: 1.25rem;
+    text-align: center;
+    margin-right: 0.65rem;
+    font-size: 0.9rem;
+    color: #64748b;
+    flex-shrink: 0;
+    transition: color 0.15s ease;
+}
+.admin-sidebar .nav-link:hover .sidebar-icon,
+.admin-sidebar .nav-link.active .sidebar-icon {
+    color: #10b981;
+}
+.admin-sidebar .nav-header {
+    font-size: 0.675rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748b;
+    padding: 1rem 0.85rem 0.35rem;
+    list-style: none;
+}
+.admin-sidebar .submenu-arrow {
+    font-size: 0.65rem;
+    transition: transform 0.2s ease;
+    margin-left: auto;
+    color: #64748b;
+}
+.admin-sidebar .nav-link[data-bs-toggle="collapse"]:not(.collapsed) .submenu-arrow {
+    transform: rotate(180deg);
+    color: #10b981;
+}
+.admin-sidebar .submenu-nav {
+    list-style: none;
+    padding-left: 1.4rem;
+    margin: 0.15rem 0 0.35rem 0.5rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+.admin-sidebar .submenu-nav .nav-link {
+    font-size: 0.8rem;
+    padding: 0.35rem 0.65rem;
+    color: #94a3b8;
+    margin-bottom: 1px;
+}
+.admin-sidebar .submenu-nav .nav-link.active {
+    background: rgba(16, 185, 129, 0.15) !important;
+    color: #34d399 !important;
+    border-left: 2px solid #10b981;
+}
+
+/* 4. Form Control & Accessible Focus Standards */
+.form-control, .form-select {
+    font-size: 0.85rem;
+    border-radius: 0.5rem;
+    border-color: #cbd5e1;
+    padding: 0.5rem 0.75rem;
+    color: #0f172a;
+}
+.form-control:focus, .form-select:focus {
     border-color: #10b981 !important;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.18) !important;
+    background-color: #ffffff;
 }
 .form-check-input:checked {
-    background-color: #10b981 !important;
-    border-color: #10b981 !important;
+    background-color: #10b981;
+    border-color: #10b981;
 }
-.btn:focus, .btn:focus-visible {
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25) !important;
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.18);
+    border-color: #10b981;
 }
-
-/* 4. Form Control Standards */
-.form-control, .form-select {
-    font-size: 13.5px !important;
-    border-radius: 8px !important;
-    border: 1px solid #cbd5e1 !important;
-    padding: 8px 12px !important;
-    color: #0f172a !important;
-    background-color: #ffffff !important;
-}
-.form-label, label {
-    font-size: 12.5px !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
-    margin-bottom: 6px !important;
+.form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.35rem;
 }
 
-/* 5. Bootstrap Dropdown Overlap Fix */
-.dropdown-menu {
-    border-radius: 12px !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
-    padding: 6px !important;
-    font-size: 13px !important;
-    margin-top: 6px !important;
-}
-.dropdown-item {
-    border-radius: 6px !important;
-    padding: 7px 12px !important;
-    color: #334155 !important;
-    font-size: 13px !important;
-    font-weight: 500 !important;
-    transition: background-color 0.15s ease, color 0.15s ease;
-}
-.dropdown-item:hover, .dropdown-item:focus {
-    background-color: #f1f5f9 !important;
-    color: #0f172a !important;
-}
-
-/* 6. Layout Spacing Standards */
-.main_content {
-    min-height: 100vh !important;
-    background-color: #f8fafc !important;
-    width: 100% !important;
-    overflow-x: hidden !important;
-}
-@media (min-width: 992px) {
-    .main_content {
-        padding-left: 260px !important;
-        padding-top: 0 !important;
-        padding-bottom: 48px !important;
-    }
-    .main_content_iner {
-        padding: 24px 28px !important;
-    }
-}
-@media (max-width: 991px) {
-    .main_content {
-        padding-left: 0 !important;
-        padding-top: 0 !important;
-        padding-bottom: 32px !important;
-    }
-    .main_content_iner {
-        padding: 16px 14px 28px !important;
-    }
-}
-
-/* 7. Card & Container Spacing */
-.white_card, .card {
-    background: #ffffff !important;
-    border-radius: 12px !important;
-    border: 1px solid #e2e8f0 !important;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
-    margin-bottom: 24px !important;
-    overflow: hidden;
-}
-.white_card .white_card_header, .card-header {
-    background: transparent !important;
-    border-bottom: 1px solid #f1f5f9 !important;
-    padding: 16px 20px !important;
-}
-.white_card .white_card_body, .card-body {
-    padding: 20px !important;
-}
-
-/* 8. Table Typography & Spacing */
-.table {
-    margin-bottom: 0 !important;
-    color: #334155 !important;
-    vertical-align: middle !important;
-}
-.table th, .QA_section .QA_table th {
-    font-size: 11.5px !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-    color: #64748b !important;
-    background-color: #f8fafc !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    padding: 12px 16px !important;
-    vertical-align: middle !important;
-}
-.table td, .QA_section .QA_table td {
-    font-size: 13px !important;
-    color: #334155 !important;
-    border-bottom: 1px solid #f1f5f9 !important;
-    padding: 13px 16px !important;
-    vertical-align: middle !important;
-}
-.table-hover tbody tr:hover {
-    background-color: #f8fafc !important;
-}
-
-/* 9. Buttons Standard */
-.btn {
-    font-size: 13px !important;
-    font-weight: 600 !important;
-    border-radius: 8px !important;
-    padding: 7px 14px !important;
-    letter-spacing: 0.1px !important;
-}
-.btn-sm {
-    font-size: 12px !important;
-    padding: 4px 10px !important;
-    border-radius: 6px !important;
-}
+/* 5. Modern Bootstrap Buttons */
 .btn-primary {
     background-color: #10b981 !important;
     border-color: #10b981 !important;
     color: #ffffff !important;
 }
-.btn-primary:hover, .btn-primary:active {
+.btn-primary:hover, .btn-primary:active, .btn-primary:focus {
     background-color: #059669 !important;
     border-color: #059669 !important;
     color: #ffffff !important;
 }
-
-/* 10. Slim Scrollbar & Chevron */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.04); }
-::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.18); border-radius: 10px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.3); }
-
-.metismenu .has-arrow::after,
-.sidebar .has-arrow::after {
-    content: '' !important;
-    position: absolute !important;
-    right: 18px !important;
-    top: 50% !important;
-    width: 6px !important;
-    height: 6px !important;
-    border-right: 2px solid #64748b !important;
-    border-bottom: 2px solid #64748b !important;
-    border-left: 0 !important;
-    border-top: 0 !important;
-    background: transparent !important;
-    font-family: inherit !important;
-    transform: translateY(-65%) rotate(45deg) !important;
-    transition: transform 0.2s ease, border-color 0.2s ease !important;
+.btn-primary:focus-visible {
+    box-shadow: 0 0 0 0.2rem rgba(16, 185, 129, 0.25) !important;
 }
-.metismenu .mm-active > .has-arrow::after,
-.metismenu .has-arrow[aria-expanded="true"]::after,
-.sidebar .mm-active > .has-arrow::after,
-.sidebar .has-arrow[aria-expanded="true"]::after {
-    transform: translateY(-35%) rotate(-135deg) !important;
-    border-color: #10b981 !important;
+.btn {
+    font-size: 0.825rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.9rem;
+    letter-spacing: 0.01em;
 }
+.btn-sm {
+    font-size: 0.775rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 0.375rem;
+}
+
+/* 6. Standard Card & Container System */
+.white_card, .card {
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0.75rem !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+    margin-bottom: 1.5rem !important;
+    overflow: hidden;
+}
+.white_card_header, .card-header {
+    background-color: transparent !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 1rem 1.25rem !important;
+}
+.white_card_body, .card-body {
+    padding: 1.25rem !important;
+}
+
+/* 7. Tables */
+.table {
+    margin-bottom: 0;
+    font-size: 0.825rem;
+    color: #334155;
+    vertical-align: middle;
+}
+.table th, .QA_table th, .QA_section .QA_table th {
+    font-size: 0.725rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #64748b !important;
+    background-color: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 0.75rem 1rem !important;
+    vertical-align: middle !important;
+}
+.table td, .QA_table td, .QA_section .QA_table td {
+    border-bottom: 1px solid #f1f5f9 !important;
+    padding: 0.85rem 1rem !important;
+    vertical-align: middle !important;
+}
+.table-hover tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* 8. Modern Subtle Badges */
+.badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.3em 0.6em;
+    letter-spacing: 0.02em;
+}
+.badge-emerald {
+    background-color: rgba(16, 185, 129, 0.15) !important;
+    color: #065f46 !important;
+    border: 1px solid rgba(16, 185, 129, 0.3) !important;
+}
+
+/* 9. Legacy Theme Class Compatibility Aliases */
+.crm_body_bg { background-color: var(--bs-body-bg); }
+.dashboard_part { width: 100%; min-height: 100vh; }
+.large_header_bg { background: transparent; }
+.sm_padding_15px { padding: 0 !important; }
+.mb_30 { margin-bottom: 1.5rem !important; }
+.text-emerald { color: #10b981 !important; }
 </style>

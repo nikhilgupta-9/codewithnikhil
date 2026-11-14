@@ -16,18 +16,18 @@ if (!isset($_SESSION['csrf_token'])) {
 }
 
 // Handle profile updates
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
+if (($_SERVER["REQUEST_METHOD"] ?? '') === "POST" && isset($_POST['update_profile'])) {
     // Verify CSRF token
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
         die("CSRF token validation failed");
     }
 
-    $admin_id = $_SESSION['admin_id'];
-    $new_username = mysqli_real_escape_string($conn, $_POST['username']);
-    $email = mysqli_real_escape_string($conn, $_POST['email']);
-    $first_name = mysqli_real_escape_string($conn, $_POST['first_name']);
-    $last_name = mysqli_real_escape_string($conn, $_POST['last_name']);
-    $current_password = $_POST['current_password'];
+    $admin_id = (int)($_SESSION['admin_id'] ?? 1);
+    $new_username = mysqli_real_escape_string($conn, (string)($_POST['username'] ?? ''));
+    $email = mysqli_real_escape_string($conn, (string)($_POST['email'] ?? ''));
+    $first_name = mysqli_real_escape_string($conn, (string)($_POST['first_name'] ?? ''));
+    $last_name = mysqli_real_escape_string($conn, (string)($_POST['last_name'] ?? ''));
+    $current_password = (string)($_POST['current_password'] ?? '');
     $new_password = $_POST['new_password'];
     
     // Fetch current admin data
@@ -100,7 +100,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['update_profile'])) {
 }
 
 // Fetch current admin data for display
-$admin_id = $_SESSION['admin_id'];
+$admin_id = (int)($_SESSION['admin_id'] ?? 1);
 $stmt = $conn->prepare("SELECT username, email, first_name, last_name, role, status, 
                        last_login, last_login_ip, created_at 
                        FROM admin_user WHERE id = ?");
@@ -110,6 +110,16 @@ $stmt->bind_result($username, $email, $first_name, $last_name, $role, $status,
                   $last_login, $last_login_ip, $created_at);
 $stmt->fetch();
 $stmt->close();
+
+$username = (string)($username ?? $_SESSION['admin_user'] ?? 'Admin');
+$email = (string)($email ?? 'admin@nikhilworks.com');
+$first_name = (string)($first_name ?? 'Super');
+$last_name = (string)($last_name ?? 'Admin');
+$role = (string)($role ?? 'super_admin');
+$status = (string)($status ?? 'active');
+$created_at = (string)($created_at ?? date('Y-m-d H:i:s'));
+$last_login = (string)($last_login ?? '');
+$last_login_ip = (string)($last_login_ip ?? '');
 ?>
 <!DOCTYPE html>
 <html lang="en">
