@@ -144,8 +144,9 @@ if ($countRes) {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: #104041;
-            color: #ADFF1C;
+            background: rgba(16, 185, 129, 0.12);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.2);
             display: inline-flex;
             align-items: center;
             justify-content: center;

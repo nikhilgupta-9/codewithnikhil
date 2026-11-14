@@ -260,11 +260,11 @@ if (isset($_GET['edit'])) {
 
     <style>
         :root {
-            --primary-color: #104041;
-            --primary-accent: #1a6b6d;
+            --primary-color: #10b981;
+            --primary-accent: #059669;
             --google-blue: #4285F4;
             --video-red: #FF0000;
-            --dark-color: #1a1a2e;
+            --dark-color: #0b1324;
             --light-color: #f8f9fa;
         }
 
@@ -338,7 +338,7 @@ if (isset($_GET['edit'])) {
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, #104041, #1a6b6d);
+            background: linear-gradient(135deg, #10b981, #059669);
             border: none;
             padding: 0.8rem 2.5rem;
             border-radius: 8px;
@@ -350,10 +350,10 @@ if (isset($_GET['edit'])) {
         }
 
         .btn-submit:hover {
-            background: linear-gradient(135deg, #1a6b6d, #104041);
+            background: linear-gradient(135deg, #059669, #047857);
             transform: translateY(-2px);
             color: white;
-            box-shadow: 0 6px 16px rgba(16, 64, 65, 0.25);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
         }
 
         .rating-stars {

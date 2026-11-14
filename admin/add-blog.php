@@ -143,9 +143,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     <style>
         :root {
-            --brand-teal: #104041;
-            --brand-lime: #ADFF1C;
-            --brand-accent: #0284c7;
+            --brand-teal: #0b1324;
+            --brand-lime: #10b981;
+            --brand-accent: #10b981;
             --brand-purple: #8b5cf6;
             --bg-card: #ffffff;
             --border-color: #e2e8f0;
@@ -155,14 +155,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         /* AI Studio Hero Banner */
         .ai-studio-banner {
-            background: linear-gradient(135deg, #104041 0%, #0d2e2f 60%, #1e1b4b 100%);
-            border-radius: 16px;
+            background: linear-gradient(135deg, #0b1324 0%, #1e293b 60%, #064e3b 100%);
+            border-radius: 14px;
             padding: 22px 26px;
             color: #ffffff;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 8px 24px rgba(16, 64, 65, 0.2);
-            margin-bottom: 26px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
             border: 1px solid rgba(173, 255, 28, 0.2);
         }
         .ai-studio-banner::before {

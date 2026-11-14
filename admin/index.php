@@ -121,15 +121,15 @@ if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
 
     <style>
         .dashboard-hero {
-            background: linear-gradient(135deg, #051617 0%, #0d383a 100%);
-            border-radius: 16px;
+            background: linear-gradient(135deg, #0b1324 0%, #1e293b 100%);
+            border-radius: 14px;
             color: #fff;
-            padding: 28px 32px;
-            margin-bottom: 28px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
             position: relative;
             overflow: hidden;
-            border: 1px solid rgba(173, 255, 28, 0.2);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
         }
         .dashboard-hero::after {
             content: '';
@@ -138,63 +138,63 @@ if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
             right: -50px;
             width: 200px;
             height: 200px;
-            background: radial-gradient(circle, rgba(173, 255, 28, 0.15) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
             pointer-events: none;
         }
         .metric-card {
             background: #ffffff;
-            border-radius: 14px;
-            padding: 22px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
             border: 1px solid #e2e8f0;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
             height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
         .metric-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px -2px rgba(0, 0, 0, 0.06);
         }
         .metric-icon-box {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
+            font-size: 1.25rem;
         }
         .quick-action-btn {
             background: #ffffff;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 16px;
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             color: #1e293b;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 12px;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: all 0.18s ease;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
         }
         .quick-action-btn:hover {
-            background: #104041;
-            color: #ADFF1C;
-            border-color: #104041;
+            background: #0b1324;
+            color: #10b981;
+            border-color: #0b1324;
             transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(16, 64, 65, 0.15);
+            box-shadow: 0 6px 15px rgba(11, 19, 36, 0.15);
         }
         .quick-action-btn i {
-            font-size: 1.2rem;
-            color: #104041;
-            transition: color 0.2s ease;
+            font-size: 1.1rem;
+            color: #64748b;
+            transition: color 0.18s ease;
         }
         .quick-action-btn:hover i {
-            color: #ADFF1C;
+            color: #10b981;
         }
         .platform-tag {
             font-size: 11px;

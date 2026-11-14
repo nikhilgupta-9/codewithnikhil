@@ -321,12 +321,12 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
     margin-bottom: 50px;
 }
 .menu-label {
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 0.9px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: #475569;
-    padding: 16px 16px 6px;
+    padding: 14px 14px 6px;
     list-style: none;
 }
 
@@ -335,12 +335,12 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
     color: #94a3b8;
     border-radius: 8px;
     margin: 2px 10px;
-    padding: 9px 12px;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 8px 12px;
+    transition: all 0.18s ease;
     display: flex;
     align-items: center;
-    gap: 11px;
-    font-size: 13.5px;
+    gap: 10px;
+    font-size: 13px;
     font-weight: 500;
     text-decoration: none;
     position: relative;
@@ -353,15 +353,27 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
     color: #10b981;
 }
 
-/* Active Menu Item */
-.sidebar-menu li a.active,
-.sidebar-menu li.mm-active > a.has-arrow {
-    background: rgba(16, 185, 129, 0.12) !important;
+/* Parent Dropdown Open / Expanded (Neutral Subtle - No Clashing Green Block) */
+.sidebar-menu > li.mm-active > a.has-arrow {
+    background: rgba(255, 255, 255, 0.04) !important;
     color: #ffffff !important;
-    font-weight: 600;
+    font-weight: 600 !important;
 }
-.sidebar-menu li a.active .sidebar-icon,
-.sidebar-menu li.mm-active > a.has-arrow .sidebar-icon {
+.sidebar-menu > li.mm-active > a.has-arrow .sidebar-icon {
+    color: #10b981 !important;
+}
+
+/* Standalone Top-Level Active Item (Dashboard, Inquiries) */
+.sidebar-menu > li.mm-active > a:not(.has-arrow),
+.sidebar-menu > li > a.active:not(.has-arrow) {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0.04) 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-left: 3px solid #10b981 !important;
+    border-radius: 0 8px 8px 0 !important;
+}
+.sidebar-menu > li.mm-active > a:not(.has-arrow) .sidebar-icon,
+.sidebar-menu > li > a.active:not(.has-arrow) .sidebar-icon {
     color: #10b981 !important;
 }
 
@@ -369,9 +381,9 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
 .sidebar-icon {
     width: 18px;
     text-align: center;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #64748b;
-    transition: color 0.2s ease;
+    transition: color 0.18s ease;
     flex-shrink: 0;
 }
 .sidebar-sub-icon {
@@ -385,13 +397,13 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
 /* Submenu Styling */
 .sidebar-menu ul {
     list-style: none;
-    padding-left: 10px;
-    margin: 3px 10px 4px 28px;
+    padding-left: 8px;
+    margin: 3px 10px 4px 26px;
     border-left: 1.5px solid rgba(255, 255, 255, 0.08);
 }
 .sidebar-menu ul li a {
     font-size: 12.5px;
-    padding: 7px 10px;
+    padding: 6px 10px;
     margin: 2px 0;
     color: #94a3b8;
     border-radius: 6px;
@@ -401,14 +413,18 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
     color: #ffffff !important;
     background: rgba(255, 255, 255, 0.04) !important;
 }
+/* Exact Active Submenu Page Link: Crisp Emerald Accent Bar & Pill */
 .sidebar-menu ul li a.active {
-    color: #10b981 !important;
-    background: rgba(16, 185, 129, 0.1) !important;
-    font-weight: 600;
+    color: #34d399 !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    font-weight: 600 !important;
+    border-left: 3px solid #10b981 !important;
+    padding-left: 10px !important;
+    border-radius: 0 6px 6px 0 !important;
 }
 .sidebar-menu ul li a.active .sidebar-sub-icon {
     color: #10b981 !important;
-    opacity: 1;
+    opacity: 1 !important;
 }
 
 /* Unified Badge Design System */

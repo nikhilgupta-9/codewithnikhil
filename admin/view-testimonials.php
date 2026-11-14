@@ -155,8 +155,8 @@ function build_page_url($p) {
     
     <style>
         :root {
-            --primary-color: #104041;
-            --primary-accent: #1a6b6d;
+            --primary-color: #10b981;
+            --primary-accent: #059669;
             --google-blue: #4285F4;
             --video-red: #FF0000;
         }
@@ -200,7 +200,7 @@ function build_page_url($p) {
         }
         
         .featured-badge {
-            background: linear-gradient(135deg, #104041, #1a6b6d);
+            background: linear-gradient(135deg, #10b981, #059669);
             color: white;
             padding: 2px 8px;
             border-radius: 12px;
@@ -247,9 +247,9 @@ function build_page_url($p) {
             align-items: center;
         }
         .filter-btn.active, .filter-btn:hover {
-            background: #104041;
+            background: #10b981;
             color: #fff !important;
-            border-color: #104041;
+            border-color: #10b981;
         }
 
         .action-btns .btn {
@@ -260,7 +260,7 @@ function build_page_url($p) {
 
         /* Custom Pagination Styling */
         .admin-pagination .page-item .page-link {
-            color: #104041;
+            color: #10b981;
             border-radius: 8px;
             margin: 0 3px;
             border: 1px solid #e2e8f0;
@@ -270,10 +270,10 @@ function build_page_url($p) {
             transition: all 0.2s;
         }
         .admin-pagination .page-item.active .page-link {
-            background-color: #104041;
-            border-color: #104041;
+            background-color: #10b981;
+            border-color: #10b981;
             color: #ffffff;
-            box-shadow: 0 4px 10px rgba(16, 64, 65, 0.25);
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
         }
         .admin-pagination .page-item.disabled .page-link {
             color: #94a3b8;
@@ -282,7 +282,7 @@ function build_page_url($p) {
         }
         .admin-pagination .page-item .page-link:hover:not(.active) {
             background-color: #f1f5f9;
-            color: #104041;
+            color: #10b981;
         }
     </style>
 </head>
@@ -361,7 +361,7 @@ function build_page_url($p) {
                                         <small class="text-muted">Manage all <?= $total_count ?> client reviews, Google profile feedback, and video stories</small>
                                     </div>
                                     <div class="d-flex align-items-center gap-2">
-                                        <a href="add-testimonial.php" class="btn btn-primary" style="background: #104041; border-color: #104041;">
+                                        <a href="add-testimonial.php" class="btn btn-primary">
                                             <i class="fas fa-plus me-1"></i> Add Testimonial
                                         </a>
                                     </div>
@@ -523,7 +523,7 @@ function build_page_url($p) {
                                                     </td>
                                                     <td>
                                                         <?php if (!empty($t['project_name'])): ?>
-                                                            <strong style="font-size: 13px; color: #104041;"><?= htmlspecialchars($t['project_name']); ?></strong><br>
+                                                            <strong style="font-size: 13px; color: #0f172a;"><?= htmlspecialchars($t['project_name']); ?></strong><br>
                                                             <?php if (!empty($t['project_date'])): ?>
                                                                 <small class="text-muted">
                                                                     <?= date('M d, Y', strtotime($t['project_date'])); ?>

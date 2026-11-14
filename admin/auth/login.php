@@ -185,12 +185,12 @@ $_SESSION['admin_auth_csrf'] = bin2hex(random_bytes(32));
 
     <style>
         :root {
-            --brand-primary: #104041;
-            --brand-accent: #ADFF1C;
+            --brand-primary: #0b1324;
+            --brand-accent: #10b981;
             --brand-cyan: #38bdf8;
-            --brand-dark: #051617;
-            --card-bg: rgba(12, 38, 40, 0.75);
-            --border-glow: rgba(173, 255, 28, 0.25);
+            --brand-dark: #080d1a;
+            --card-bg: rgba(11, 19, 36, 0.85);
+            --border-glow: rgba(16, 185, 129, 0.25);
         }
 
         * {
@@ -254,14 +254,14 @@ $_SESSION['admin_auth_csrf'] = bin2hex(random_bytes(32));
             width: 68px;
             height: 68px;
             border-radius: 18px;
-            background: linear-gradient(135deg, #104041, #082122);
+            background: linear-gradient(135deg, #0b1324, #080d1a);
             border: 2px solid var(--brand-accent);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 26px;
             color: var(--brand-accent);
-            box-shadow: 0 0 20px rgba(173, 255, 28, 0.25);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
             margin-bottom: 1.2rem;
         }
 
@@ -352,8 +352,8 @@ $_SESSION['admin_auth_csrf'] = bin2hex(random_bytes(32));
         }
 
         .btn-auth-submit {
-            background: linear-gradient(135deg, #ADFF1C 0%, #8ae600 100%);
-            color: #051617;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
             border: none;
             border-radius: 12px;
             padding: 13px;
@@ -363,6 +363,13 @@ $_SESSION['admin_auth_csrf'] = bin2hex(random_bytes(32));
             width: 100%;
             cursor: pointer;
             transition: all 0.25s ease;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+        .btn-auth-submit:hover {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.4);
+            transform: translateY(-1px);
+        }
             box-shadow: 0 4px 15px rgba(173, 255, 28, 0.3);
             display: flex;
             align-items: center;

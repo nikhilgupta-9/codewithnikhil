@@ -153,9 +153,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
     
     <style>
         :root {
-            --brand-teal: #104041;
-            --brand-lime: #ADFF1C;
-            --brand-accent: #0284c7;
+            --brand-teal: #0b1324;
+            --brand-lime: #10b981;
+            --brand-accent: #10b981;
             --bg-card: #ffffff;
             --border-color: #e2e8f0;
             --text-dark: #0f172a;
