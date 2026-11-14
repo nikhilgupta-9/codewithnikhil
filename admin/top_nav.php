@@ -254,6 +254,8 @@ $notifCount = count($notifications);
     border-bottom: 1px solid #e2e8f0;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     height: 64px;
+    width: 100%;
+    max-width: 100%;
 }
 </style>
 

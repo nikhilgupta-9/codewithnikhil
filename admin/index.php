@@ -215,7 +215,7 @@ if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
 
     <section class="main_content dashboard_part large_header_bg">
         <div class="container-fluid g-0">
-            <div class="row">
+            <div class="row m-0">
                 <div class="col-lg-12 p-0">
                     <?php include "top_nav.php"; ?>
                 </div>
@@ -574,8 +574,5 @@ if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
 
             </div>
         </div>
-    </section>
 
-    <?php include "footer.php"; ?>
-</body>
-</html>
+        <?php include "footer.php"; ?>

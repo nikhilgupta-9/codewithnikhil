@@ -64,6 +64,12 @@ html, body, input, button, select, textarea,
     font-family: inherit !important;
 }
 
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+}
+
 body {
     background-color: var(--bs-body-bg);
     color: var(--bs-body-color);
@@ -90,15 +96,21 @@ body {
     }
     .main_content {
         margin-left: var(--sidebar-width) !important;
+        width: calc(100% - var(--sidebar-width)) !important;
+        max-width: calc(100% - var(--sidebar-width)) !important;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         background-color: var(--bs-body-bg);
         transition: margin-left 0.25s ease;
+        overflow-x: hidden !important;
     }
     .main_content_iner {
         padding: 1.5rem 2rem;
         flex: 1 0 auto;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden;
     }
 }
 
@@ -109,14 +121,20 @@ body {
     }
     .main_content {
         margin-left: 0 !important;
+        width: 100% !important;
+        max-width: 100vw !important;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         background-color: var(--bs-body-bg);
+        overflow-x: hidden !important;
     }
     .main_content_iner {
         padding: 1rem 0.875rem 2rem;
         flex: 1 0 auto;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden;
     }
 }
 
@@ -320,7 +338,7 @@ body {
 
 /* 9. Legacy Theme Class Compatibility Aliases */
 .crm_body_bg { background-color: var(--bs-body-bg); }
-.dashboard_part { width: 100%; min-height: 100vh; }
+.dashboard_part { width: 100% !important; max-width: 100% !important; min-height: 100vh; overflow-x: hidden !important; }
 .large_header_bg { background: transparent; }
 .sm_padding_15px { padding: 0 !important; }
 .mb_30 { margin-bottom: 1.5rem !important; }

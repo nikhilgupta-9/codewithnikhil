@@ -1,6 +1,6 @@
         <footer class="footer_part py-3 border-top bg-white mt-auto">
             <div class="container-fluid">
-                <div class="row">
+                <div class="row m-0">
                     <div class="col-12">
                         <div class="d-flex flex-wrap justify-content-between align-items-center text-secondary small">
                             <div>
