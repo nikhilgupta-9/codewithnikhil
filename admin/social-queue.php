@@ -530,9 +530,8 @@ $dryRun = (bool)Env::get('DRY_RUN', false);
 
             </div>
         </div>
-    </section>
 
-    <?php include "footer.php"; ?>
+        <?php include "footer.php"; ?>
 
     <!-- Custom AJAX Handler Script -->
     <script>

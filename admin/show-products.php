@@ -243,7 +243,6 @@ include_once "functions.php";
                 </div>
             </div>
 
-        </section>
         <?php include "footer.php"; ?>
 
 

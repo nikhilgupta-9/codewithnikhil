@@ -439,8 +439,7 @@ $linkedInAuthUrl = "https://www.linkedin.com/oauth/v2/authorization?" . http_bui
 
             </div>
         </div>
-    </section>
 
-    <?php include "footer.php"; ?>
+        <?php include "footer.php"; ?>
 </body>
 </html>

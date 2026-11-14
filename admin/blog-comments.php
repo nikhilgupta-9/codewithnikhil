@@ -441,42 +441,39 @@ if ($countRes) {
 
             </div>
         </div>
-    </section>
 
-    <!-- Hidden form for single actions -->
-    <form id="singleActionForm" method="POST" style="display: none;">
-        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
-        <input type="hidden" name="action" id="singleActionInput" value="">
-        <input type="hidden" name="comment_id" id="singleCommentIdInput" value="">
-    </form>
+        <!-- Hidden form for single actions -->
+        <form id="singleActionForm" method="POST" style="display: none;">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
+            <input type="hidden" name="action" id="singleActionInput" value="">
+            <input type="hidden" name="comment_id" id="singleCommentIdInput" value="">
+        </form>
 
-    <?php include "footer.php"; ?>
-
-    <script>
-    function toggleAllCheckboxes(master) {
-        const checkboxes = document.querySelectorAll('.comment-checkbox');
-        checkboxes.forEach(cb => cb.checked = master.checked);
-    }
-
-    function confirmBulkAction() {
-        const checked = document.querySelectorAll('.comment-checkbox:checked');
-        if (checked.length === 0) {
-            alert('Please select at least one comment to perform bulk action.');
-            return false;
+        <script>
+        function toggleAllCheckboxes(master) {
+            const checkboxes = document.querySelectorAll('.comment-checkbox');
+            checkboxes.forEach(cb => cb.checked = master.checked);
         }
-        return confirm('Are you sure you want to perform this action on ' + checked.length + ' comment(s)?');
-    }
 
-    function submitSingleAction(action, commentId) {
-        const confirmMsg = action === 'delete' ? 'Are you sure you want to delete this comment permanently?' :
-                           action === 'spam' ? 'Mark this comment as spam?' :
-                           action === 'approve' ? 'Approve and publish this comment?' : 'Reject this comment?';
-        if (!confirm(confirmMsg)) return;
+        function confirmBulkAction() {
+            const checked = document.querySelectorAll('.comment-checkbox:checked');
+            if (checked.length === 0) {
+                alert('Please select at least one comment to perform bulk action.');
+                return false;
+            }
+            return confirm('Are you sure you want to perform this action on ' + checked.length + ' comment(s)?');
+        }
 
-        document.getElementById('singleActionInput').value = action;
-        document.getElementById('singleCommentIdInput').value = commentId;
-        document.getElementById('singleActionForm').submit();
-    }
-    </script>
-</body>
-</html>
+        function submitSingleAction(action, commentId) {
+            const confirmMsg = action === 'delete' ? 'Are you sure you want to delete this comment permanently?' :
+                               action === 'spam' ? 'Mark this comment as spam?' :
+                               action === 'approve' ? 'Approve and publish this comment?' : 'Reject this comment?';
+            if (!confirm(confirmMsg)) return;
+
+            document.getElementById('singleActionInput').value = action;
+            document.getElementById('singleCommentIdInput').value = commentId;
+            document.getElementById('singleActionForm').submit();
+        }
+        </script>
+
+        <?php include "footer.php"; ?>

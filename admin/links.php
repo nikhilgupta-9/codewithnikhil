@@ -66,8 +66,10 @@ html, body, input, button, select, textarea,
 
 html, body {
     overflow-x: hidden !important;
-    max-width: 100vw !important;
+    max-width: 100% !important;
     width: 100% !important;
+    margin: 0;
+    padding: 0;
 }
 
 body {
@@ -94,7 +96,9 @@ body {
         visibility: visible !important;
         border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
-    .main_content {
+    .main_content,
+    .main_content.dashboard_part,
+    section.main_content {
         margin-left: var(--sidebar-width) !important;
         width: calc(100% - var(--sidebar-width)) !important;
         max-width: calc(100% - var(--sidebar-width)) !important;
@@ -103,14 +107,18 @@ body {
         flex-direction: column;
         background-color: var(--bs-body-bg);
         transition: margin-left 0.25s ease;
+        box-sizing: border-box !important;
         overflow-x: hidden !important;
     }
     .main_content_iner {
-        padding: 1.5rem 2rem;
+        padding: 1.25rem 1.5rem;
         flex: 1 0 auto;
         width: 100% !important;
         max-width: 100% !important;
-        overflow-x: hidden;
+        box-sizing: border-box !important;
+    }
+    .footer_part {
+        width: 100% !important;
     }
 }
 
@@ -119,14 +127,17 @@ body {
         width: 280px !important;
         max-width: 85vw !important;
     }
-    .main_content {
+    .main_content,
+    .main_content.dashboard_part,
+    section.main_content {
         margin-left: 0 !important;
         width: 100% !important;
-        max-width: 100vw !important;
+        max-width: 100% !important;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         background-color: var(--bs-body-bg);
+        box-sizing: border-box !important;
         overflow-x: hidden !important;
     }
     .main_content_iner {
@@ -134,7 +145,7 @@ body {
         flex: 1 0 auto;
         width: 100% !important;
         max-width: 100% !important;
-        overflow-x: hidden;
+        box-sizing: border-box !important;
     }
 }
 
@@ -286,6 +297,8 @@ body {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
     margin-bottom: 1.5rem !important;
     overflow: hidden;
+    width: 100% !important;
+    max-width: 100% !important;
 }
 .white_card_header, .card-header {
     background-color: transparent !important;
@@ -296,12 +309,20 @@ body {
     padding: 1.25rem !important;
 }
 
-/* 7. Tables */
+/* 7. Tables & Responsive Wrappers */
+.table-responsive {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 0;
+}
 .table {
     margin-bottom: 0;
     font-size: 0.825rem;
     color: #334155;
     vertical-align: middle;
+    width: 100% !important;
 }
 .table th, .QA_table th, .QA_section .QA_table th {
     font-size: 0.725rem !important;
@@ -336,9 +357,21 @@ body {
     border: 1px solid rgba(16, 185, 129, 0.3) !important;
 }
 
-/* 9. Legacy Theme Class Compatibility Aliases */
+/* 9. Layout Width & Container Normalization */
+.main_content_iner > .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+.container-fluid.g-0 > .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* 10. Legacy Theme Class Compatibility Aliases */
 .crm_body_bg { background-color: var(--bs-body-bg); }
-.dashboard_part { width: 100% !important; max-width: 100% !important; min-height: 100vh; overflow-x: hidden !important; }
+.dashboard_part { min-height: 100vh; box-sizing: border-box; }
 .large_header_bg { background: transparent; }
 .sm_padding_15px { padding: 0 !important; }
 .mb_30 { margin-bottom: 1.5rem !important; }
