@@ -10,6 +10,7 @@ if (!isset($_SESSION['admin_logged_in'])) {
     exit();
 }
 
+require_once dirname(__DIR__) . '/admin/db-conn.php';
 require_once dirname(__DIR__) . '/lib/Env.php';
 require_once dirname(__DIR__) . '/lib/Database.php';
 require_once dirname(__DIR__) . '/lib/Logger.php';
@@ -21,11 +22,18 @@ use NikhilWorks\Lib\Logger;
 Env::load(dirname(__DIR__) . '/.env');
 date_default_timezone_set((string)Env::get('TIMEZONE', 'Asia/Kolkata'));
 
-$pdo = Database::getConnection();
+$pdo = null;
 $logger = new Logger();
 
 $message = '';
 $messageType = 'info';
+
+try {
+    $pdo = Database::getConnection();
+} catch (\Throwable $e) {
+    $message = 'Database Connection Notice: ' . $e->getMessage();
+    $messageType = 'warning';
+}
 
 // CSRF token
 if (empty($_SESSION['social_csrf_token'])) {
@@ -100,24 +108,29 @@ if (isset($_GET['action']) && $_GET['action'] === 'linkedin_callback') {
             }
 
             // Store in social_tokens table
-            $stmt = $pdo->prepare("
-                INSERT INTO social_tokens (platform, access_token, token_type, expires_at, author_urn, updated_at)
-                VALUES ('linkedin', :token, 'Bearer', :expires_at, :urn, NOW())
-                ON DUPLICATE KEY UPDATE 
-                    access_token = VALUES(access_token),
-                    expires_at = VALUES(expires_at),
-                    author_urn = COALESCE(VALUES(author_urn), author_urn),
-                    updated_at = NOW()
-            ");
-            $stmt->execute([
-                ':token'      => $accessToken,
-                ':expires_at' => $expiresAt,
-                ':urn'        => $urn ?: (Env::get('LINKEDIN_AUTHOR_URN') ?: null)
-            ]);
+            if ($pdo instanceof PDO) {
+                $stmt = $pdo->prepare("
+                    INSERT INTO social_tokens (platform, access_token, token_type, expires_at, author_urn, updated_at)
+                    VALUES ('linkedin', :token, 'Bearer', :expires_at, :urn, NOW())
+                    ON DUPLICATE KEY UPDATE 
+                        access_token = VALUES(access_token),
+                        expires_at = VALUES(expires_at),
+                        author_urn = COALESCE(VALUES(author_urn), author_urn),
+                        updated_at = NOW()
+                ");
+                $stmt->execute([
+                    ':token'      => $accessToken,
+                    ':expires_at' => $expiresAt,
+                    ':urn'        => $urn ?: (Env::get('LINKEDIN_AUTHOR_URN') ?: null)
+                ]);
 
-            $message = "LinkedIn connected successfully! Access token valid until " . date('d M Y, h:i A', strtotime($expiresAt)) . " (approx " . round($expiresIn / 86400) . " days).";
-            $messageType = "success";
-            $logger->info("LinkedIn OAuth token refreshed via admin dashboard until {$expiresAt}");
+                $message = "LinkedIn connected successfully! Access token valid until " . date('d M Y, h:i A', strtotime($expiresAt)) . " (approx " . round($expiresIn / 86400) . " days).";
+                $messageType = "success";
+                $logger->info("LinkedIn OAuth token refreshed via admin dashboard until {$expiresAt}");
+            } else {
+                $message = "Database connection unavailable to save token.";
+                $messageType = "danger";
+            }
         }
     }
 }
@@ -135,32 +148,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $expiresAt = trim((string)($_POST['expires_at'] ?? ''));
 
         if (!empty($platform) && !empty($token)) {
-            $stmt = $pdo->prepare("
-                INSERT INTO social_tokens (platform, access_token, token_type, expires_at, author_urn, updated_at)
-                VALUES (:platform, :token, 'Bearer', :expires_at, :urn, NOW())
-                ON DUPLICATE KEY UPDATE 
-                    access_token = VALUES(access_token),
-                    expires_at = VALUES(expires_at),
-                    author_urn = VALUES(author_urn),
-                    updated_at = NOW()
-            ");
-            $stmt->execute([
-                ':platform'   => $platform,
-                ':token'      => $token,
-                ':expires_at' => $expiresAt ?: null,
-                ':urn'        => $urn ?: null
-            ]);
-            $message = strtoupper($platform) . " token saved successfully in database!";
-            $messageType = "success";
+            if ($pdo instanceof PDO) {
+                $stmt = $pdo->prepare("
+                    INSERT INTO social_tokens (platform, access_token, token_type, expires_at, author_urn, updated_at)
+                    VALUES (:platform, :token, 'Bearer', :expires_at, :urn, NOW())
+                    ON DUPLICATE KEY UPDATE 
+                        access_token = VALUES(access_token),
+                        expires_at = VALUES(expires_at),
+                        author_urn = VALUES(author_urn),
+                        updated_at = NOW()
+                ");
+                $stmt->execute([
+                    ':platform'   => $platform,
+                    ':token'      => $token,
+                    ':expires_at' => $expiresAt ?: null,
+                    ':urn'        => $urn ?: null
+                ]);
+                $message = strtoupper($platform) . " token saved successfully in database!";
+                $messageType = "success";
+            } else {
+                $message = "Database connection unavailable to save token.";
+                $messageType = "danger";
+            }
         }
     }
 }
 
 // Fetch current token records from DB
 $dbTokens = [];
-$tStmt = $pdo->query("SELECT * FROM social_tokens");
-while ($row = $tStmt->fetch()) {
-    $dbTokens[$row['platform']] = $row;
+if ($pdo instanceof PDO) {
+    try {
+        $tStmt = $pdo->query("SELECT * FROM social_tokens");
+        if ($tStmt) {
+            while ($row = $tStmt->fetch()) {
+                $dbTokens[$row['platform']] = $row;
+            }
+        }
+    } catch (\Throwable $e) {
+        $logger->error("Failed to query social_tokens", ['error' => $e->getMessage()]);
+    }
 }
 
 // Generate OAuth Start URL for LinkedIn

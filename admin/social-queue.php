@@ -10,6 +10,7 @@ if (!isset($_SESSION['admin_logged_in'])) {
     exit();
 }
 
+require_once dirname(__DIR__) . '/admin/db-conn.php';
 require_once dirname(__DIR__) . '/lib/Env.php';
 require_once dirname(__DIR__) . '/lib/Database.php';
 
@@ -25,58 +26,13 @@ if (empty($_SESSION['social_csrf_token'])) {
 }
 $csrfToken = $_SESSION['social_csrf_token'];
 
-$pdo = Database::getConnection();
-
-// Fetch filter parameters
 $filterStatus = $_GET['status'] ?? 'all';
 $filterPlatform = $_GET['platform'] ?? 'all';
 
-// Fetch all jobs grouped by blog
-$sql = "
-    SELECT j.*, 
-           b.title AS blog_title, 
-           b.slug_url, 
-           b.image AS blog_image,
-           b.created_at AS blog_created_at
-    FROM social_jobs j
-    INNER JOIN blogs b ON j.blog_id = b.id
-    WHERE 1=1
-";
-
-$params = [];
-if ($filterStatus !== 'all') {
-    $sql .= " AND j.status = :status";
-    $params[':status'] = $filterStatus;
-}
-if ($filterPlatform !== 'all') {
-    $sql .= " AND j.platform = :platform";
-    $params[':platform'] = $filterPlatform;
-}
-
-$sql .= " ORDER BY b.id DESC, j.id ASC";
-
-$stmt = $pdo->prepare($sql);
-$stmt->execute($params);
-$rawJobs = $stmt->fetchAll();
-
-// Group by blog
+$dbError = null;
+$rawJobs = [];
 $groupedJobs = [];
-foreach ($rawJobs as $job) {
-    $bId = (int)$job['blog_id'];
-    if (!isset($groupedJobs[$bId])) {
-        $groupedJobs[$bId] = [
-            'blog_id' => $bId,
-            'blog_title' => $job['blog_title'],
-            'blog_slug' => $job['slug_url'],
-            'blog_image' => $job['blog_image'],
-            'blog_created_at' => $job['blog_created_at'],
-            'jobs' => []
-        ];
-    }
-    $groupedJobs[$bId]['jobs'][] = $job;
-}
-
-// Fetch count metrics
+$unprocessedBlogs = [];
 $counts = [
     'total' => 0,
     'draft' => 0,
@@ -84,22 +40,81 @@ $counts = [
     'posted' => 0,
     'failed' => 0
 ];
-$countStmt = $pdo->query("SELECT status, COUNT(*) as cnt FROM social_jobs GROUP BY status");
-while ($r = $countStmt->fetch()) {
-    $counts[$r['status']] = (int)$r['cnt'];
-    $counts['total'] += (int)$r['cnt'];
-}
 
-// Check blogs that have no social jobs yet
-$unprocessedBlogsStmt = $pdo->query("
-    SELECT b.id, b.title 
-    FROM blogs b
-    LEFT JOIN social_jobs j ON b.id = j.blog_id
-    WHERE j.id IS NULL
-    ORDER BY b.id DESC
-    LIMIT 20
-");
-$unprocessedBlogs = $unprocessedBlogsStmt->fetchAll();
+try {
+    $pdo = Database::getConnection();
+
+    // Fetch all jobs grouped by blog
+    $sql = "
+        SELECT j.*, 
+               b.title AS blog_title, 
+               b.slug_url, 
+               b.image AS blog_image,
+               b.created_at AS blog_created_at
+        FROM social_jobs j
+        INNER JOIN blogs b ON j.blog_id = b.id
+        WHERE 1=1
+    ";
+
+    $params = [];
+    if ($filterStatus !== 'all') {
+        $sql .= " AND j.status = :status";
+        $params[':status'] = $filterStatus;
+    }
+    if ($filterPlatform !== 'all') {
+        $sql .= " AND j.platform = :platform";
+        $params[':platform'] = $filterPlatform;
+    }
+
+    $sql .= " ORDER BY b.id DESC, j.id ASC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $rawJobs = $stmt->fetchAll();
+
+    // Group by blog
+    foreach ($rawJobs as $job) {
+        $bId = (int)$job['blog_id'];
+        if (!isset($groupedJobs[$bId])) {
+            $groupedJobs[$bId] = [
+                'blog_id' => $bId,
+                'blog_title' => $job['blog_title'] ?? 'Untitled Blog',
+                'blog_slug' => $job['slug_url'] ?? '',
+                'blog_image' => $job['blog_image'] ?? '',
+                'blog_created_at' => $job['blog_created_at'] ?? '',
+                'jobs' => []
+            ];
+        }
+        $groupedJobs[$bId]['jobs'][] = $job;
+    }
+
+    // Fetch count metrics
+    $countStmt = $pdo->query("SELECT status, COUNT(*) as cnt FROM social_jobs GROUP BY status");
+    if ($countStmt) {
+        while ($r = $countStmt->fetch()) {
+            if (isset($r['status'])) {
+                $counts[$r['status']] = (int)$r['cnt'];
+                $counts['total'] += (int)$r['cnt'];
+            }
+        }
+    }
+
+    // Check blogs that have no social jobs yet
+    $unprocessedBlogsStmt = $pdo->query("
+        SELECT b.id, b.title 
+        FROM blogs b
+        LEFT JOIN social_jobs j ON b.id = j.blog_id
+        WHERE j.id IS NULL
+        ORDER BY b.id DESC
+        LIMIT 20
+    ");
+    if ($unprocessedBlogsStmt) {
+        $unprocessedBlogs = $unprocessedBlogsStmt->fetchAll();
+    }
+} catch (\Throwable $e) {
+    $dbError = $e->getMessage();
+    error_log("social-queue.php DB Error: " . $e->getMessage());
+}
 
 $dryRun = (bool)Env::get('DRY_RUN', false);
 ?>
@@ -214,6 +229,16 @@ $dryRun = (bool)Env::get('DRY_RUN', false);
                     <span id="toastMessage">Action completed successfully!</span>
                     <button type="button" class="btn-close ms-2" onclick="$('#toastNotification').fadeOut();" aria-label="Close"></button>
                 </div>
+
+                <?php if (!empty($dbError)): ?>
+                    <div class="alert alert-warning border d-flex align-items-center mb-4" role="alert">
+                        <i class="fas fa-triangle-exclamation me-3 fa-lg text-warning"></i>
+                        <div>
+                            <strong>Database Connection Notice:</strong> <?= htmlspecialchars($dbError) ?><br>
+                            <small class="text-muted">Automatic fallback was initiated. If this persists, verify database configuration in Hostinger.</small>
+                        </div>
+                    </div>
+                <?php endif; ?>
 
                 <!-- Header Title & Controls -->
                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
@@ -355,8 +380,8 @@ $dryRun = (bool)Env::get('DRY_RUN', false);
                                             <?= htmlspecialchars($group['blog_title']) ?>
                                         </h5>
                                         <small class="text-muted">
-                                            Blog ID #<?= $bId ?> &bull; Published: <?= date('d M Y, h:i A', strtotime($group['blog_created_at'])) ?> &bull; 
-                                            <a href="/blog-detail.php?slug=<?= urlencode($group['blog_slug']) ?>" target="_blank" class="text-primary text-decoration-none">
+                                            Blog ID #<?= $bId ?> &bull; Published: <?= !empty($group['blog_created_at']) ? date('d M Y, h:i A', strtotime((string)$group['blog_created_at'])) : 'Recently' ?> &bull; 
+                                            <a href="../blog-detail.php?alias=<?= urlencode($group['blog_slug']) ?>" target="_blank" class="text-primary text-decoration-none">
                                                 View Live Blog <i class="fas fa-external-link-alt fa-xs"></i>
                                             </a>
                                         </small>
@@ -421,7 +446,7 @@ $dryRun = (bool)Env::get('DRY_RUN', false);
                                                     </div>
                                                     <div class="col-md-5">
                                                         <label class="form-label small fw-bold text-muted mb-1">Scheduled At:</label>
-                                                        <input type="datetime-local" class="form-control form-control-sm" id="scheduled-at-<?= $job['id'] ?>" value="<?= date('Y-m-d\TH:i', strtotime($job['scheduled_at'])) ?>" <?= $st === 'posted' ? 'readonly' : '' ?>>
+                                                        <input type="datetime-local" class="form-control form-control-sm" id="scheduled-at-<?= $job['id'] ?>" value="<?= !empty($job['scheduled_at']) ? date('Y-m-d\TH:i', strtotime((string)$job['scheduled_at'])) : date('Y-m-d\TH:i') ?>" <?= $st === 'posted' ? 'readonly' : '' ?>>
                                                     </div>
                                                 </div>
 

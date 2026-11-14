@@ -22,7 +22,7 @@ $alertMessage = '';
 $alertType = 'info';
 
 // Handle Single / Bulk Actions
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['action'])) {
     $submittedCsrf = $_POST['csrf_token'] ?? '';
     if (!hash_equals($csrfToken, $submittedCsrf)) {
         $alertMessage = 'Invalid security token. Please refresh.';
@@ -130,28 +130,122 @@ if ($countRes) {
     <?php include "links.php"; ?>
     <style>
         .comment-text-box {
-            max-width: 450px;
-            font-size: 13.5px;
-            line-height: 1.5;
+            max-width: 480px;
+            font-size: 13px;
+            line-height: 1.55;
             color: #334155;
             word-break: break-word;
         }
-        .badge-pending { background-color: #f59e0b; color: #fff; }
-        .badge-approved { background-color: #10b981; color: #fff; }
-        .badge-spam { background-color: #ef4444; color: #fff; }
-        .badge-rejected { background-color: #64748b; color: #fff; }
+        /* Unified Modern Badge System */
+        .badge-status {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .badge-pending { background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .badge-approved { background-color: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .badge-spam { background-color: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+        .badge-rejected { background-color: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+
         .commenter-avatar-sm {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: rgba(16, 185, 129, 0.12);
-            color: #059669;
-            border: 1px solid rgba(16, 185, 129, 0.2);
+            background: #e2e8f0;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            font-size: 13px;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        /* Filter Tab Pills */
+        .filter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s ease;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+        }
+        .filter-pill:hover {
+            background: #f8fafc;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+        .filter-pill.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            font-weight: 600;
+        }
+        .filter-pill .pill-badge {
+            font-size: 11px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+        }
+        .filter-pill.active .pill-badge {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        /* Action Buttons */
+        .btn-action-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #64748b;
+            transition: all 0.15s ease;
+            cursor: pointer;
+            padding: 0;
+        }
+        .btn-action-icon:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .btn-action-approve:hover {
+            background: #10b981;
+            border-color: #10b981;
+            color: #ffffff;
+        }
+        .btn-action-spam:hover {
+            background: #f59e0b;
+            border-color: #f59e0b;
+            color: #ffffff;
+        }
+        .btn-action-reject:hover {
+            background: #64748b;
+            border-color: #64748b;
+            color: #ffffff;
+        }
+        .btn-action-delete:hover {
+            background: #ef4444;
+            border-color: #ef4444;
+            color: #ffffff;
         }
     </style>
 </head>
@@ -172,21 +266,21 @@ if ($countRes) {
             <div class="container-fluid p-0 sm_padding_15px">
 
                 <?php if (!empty($alertMessage)): ?>
-                    <div class="alert alert-<?= $alertType ?> alert-dismissible fade show" role="alert">
+                    <div class="alert alert-<?= $alertType ?> alert-dismissible fade show mb-4" role="alert">
                         <i class="fas fa-info-circle me-2"></i> <?= htmlspecialchars($alertMessage) ?>
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>
 
                 <!-- Page Header -->
-                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
                     <div>
-                        <h2 class="mb-1 fw-bold text-dark"><i class="fas fa-comments text-primary me-2"></i>Blog Comments Moderation</h2>
-                        <p class="text-muted mb-0">Review, verify, approve, and protect your blog against spam bots and malicious attacks.</p>
+                        <h2 class="mb-1 fw-bold text-dark"><i class="fas fa-comments text-emerald me-2" style="color: #10b981;"></i>Blog Comments Moderation</h2>
+                        <p class="text-muted mb-0" style="font-size: 13px;">Review, verify, approve, and protect your blog against spam bots and malicious attacks.</p>
                     </div>
                     <div>
-                        <a href="view-all-blog.php" class="btn btn-outline-secondary">
-                            <i class="fas fa-blog me-1"></i> View Blogs
+                        <a href="view-all-blog.php" class="btn btn-sm btn-light border text-secondary">
+                            <i class="fas fa-newspaper me-1 text-muted"></i> View Blogs
                         </a>
                     </div>
                 </div>
@@ -194,21 +288,21 @@ if ($countRes) {
                 <!-- Status Filter Pills -->
                 <div class="white_card p-3 mb-4">
                     <div class="d-flex flex-wrap gap-2 align-items-center">
-                        <span class="fw-bold text-muted me-2"><i class="fas fa-filter me-1"></i>Filter by:</span>
-                        <a href="blog-comments.php?status=all" class="btn btn-sm <?= $filterStatus === 'all' ? 'btn-primary' : 'btn-outline-secondary' ?>">
-                            All Comments <span class="badge bg-light text-dark ms-1"><?= $counts['all'] ?></span>
+                        <span class="fw-semibold text-muted me-2" style="font-size: 12.5px;"><i class="fas fa-filter me-1 text-muted"></i>Filter:</span>
+                        <a href="blog-comments.php?status=all" class="filter-pill <?= $filterStatus === 'all' ? 'active' : '' ?>">
+                            All Comments <span class="pill-badge"><?= $counts['all'] ?></span>
                         </a>
-                        <a href="blog-comments.php?status=pending" class="btn btn-sm <?= $filterStatus === 'pending' ? 'btn-warning text-dark' : 'btn-outline-warning' ?>">
-                            Pending Approval <span class="badge bg-warning text-dark ms-1"><?= $counts['pending'] ?></span>
+                        <a href="blog-comments.php?status=pending" class="filter-pill <?= $filterStatus === 'pending' ? 'active' : '' ?>">
+                            Pending <span class="pill-badge"><?= $counts['pending'] ?></span>
                         </a>
-                        <a href="blog-comments.php?status=approved" class="btn btn-sm <?= $filterStatus === 'approved' ? 'btn-success' : 'btn-outline-success' ?>">
-                            Approved / Live <span class="badge bg-success ms-1"><?= $counts['approved'] ?></span>
+                        <a href="blog-comments.php?status=approved" class="filter-pill <?= $filterStatus === 'approved' ? 'active' : '' ?>">
+                            Approved <span class="pill-badge"><?= $counts['approved'] ?></span>
                         </a>
-                        <a href="blog-comments.php?status=spam" class="btn btn-sm <?= $filterStatus === 'spam' ? 'btn-danger' : 'btn-outline-danger' ?>">
-                            Spam <span class="badge bg-danger ms-1"><?= $counts['spam'] ?></span>
+                        <a href="blog-comments.php?status=spam" class="filter-pill <?= $filterStatus === 'spam' ? 'active' : '' ?>">
+                            Spam <span class="pill-badge"><?= $counts['spam'] ?></span>
                         </a>
-                        <a href="blog-comments.php?status=rejected" class="btn btn-sm <?= $filterStatus === 'rejected' ? 'btn-secondary' : 'btn-outline-secondary' ?>">
-                            Rejected <span class="badge bg-secondary ms-1"><?= $counts['rejected'] ?></span>
+                        <a href="blog-comments.php?status=rejected" class="filter-pill <?= $filterStatus === 'rejected' ? 'active' : '' ?>">
+                            Rejected <span class="pill-badge"><?= $counts['rejected'] ?></span>
                         </a>
                     </div>
                 </div>
@@ -296,13 +390,13 @@ if ($countRes) {
                                                     </div>
                                                     <small class="text-muted">
                                                         <i class="fas fa-file-alt me-1"></i> In: 
-                                                        <a href="/blog/<?= urlencode($c['blog_slug']) ?>/" target="_blank" class="fw-semibold text-primary text-decoration-none">
+                                                        <a href="../blog-detail.php?alias=<?= urlencode($c['blog_slug']) ?>" target="_blank" class="fw-semibold text-primary text-decoration-none">
                                                             <?= htmlspecialchars($c['blog_title'] ?: $c['blog_slug']) ?>
                                                         </a>
                                                     </small>
                                                 </td>
                                                 <td>
-                                                    <span class="badge badge-<?= $st ?> px-2 py-1 text-uppercase" style="font-size: 11px;">
+                                                    <span class="badge-status badge-<?= $st ?>">
                                                         <?= $st ?>
                                                     </span>
                                                 </td>
@@ -310,27 +404,27 @@ if ($countRes) {
                                                     <?= date('d M Y, h:i A', strtotime($c['created_at'])) ?>
                                                 </td>
                                                 <td class="text-end">
-                                                    <div class="d-inline-flex gap-1">
+                                                    <div class="d-inline-flex gap-1 justify-content-end">
                                                         <?php if ($st !== 'approved'): ?>
-                                                            <button type="button" class="btn btn-sm btn-success" title="Approve & Publish" onclick="submitSingleAction('approve', <?= $c['id'] ?>)">
+                                                            <button type="button" class="btn-action-icon btn-action-approve" title="Approve & Publish" onclick="submitSingleAction('approve', <?= $c['id'] ?>)">
                                                                 <i class="fas fa-check"></i>
                                                             </button>
                                                         <?php endif; ?>
 
                                                         <?php if ($st !== 'spam'): ?>
-                                                            <button type="button" class="btn btn-sm btn-warning text-dark" title="Mark as Spam" onclick="submitSingleAction('spam', <?= $c['id'] ?>)">
+                                                            <button type="button" class="btn-action-icon btn-action-spam" title="Mark as Spam" onclick="submitSingleAction('spam', <?= $c['id'] ?>)">
                                                                 <i class="fas fa-shield-alt"></i>
                                                             </button>
                                                         <?php endif; ?>
 
                                                         <?php if ($st !== 'rejected'): ?>
-                                                            <button type="button" class="btn btn-sm btn-secondary" title="Reject" onclick="submitSingleAction('reject', <?= $c['id'] ?>)">
+                                                            <button type="button" class="btn-action-icon btn-action-reject" title="Reject" onclick="submitSingleAction('reject', <?= $c['id'] ?>)">
                                                                 <i class="fas fa-ban"></i>
                                                             </button>
                                                         <?php endif; ?>
 
-                                                        <button type="button" class="btn btn-sm btn-danger" title="Delete Permanently" onclick="submitSingleAction('delete', <?= $c['id'] ?>)">
-                                                            <i class="fas fa-trash"></i>
+                                                        <button type="button" class="btn-action-icon btn-action-delete" title="Delete Permanently" onclick="submitSingleAction('delete', <?= $c['id'] ?>)">
+                                                            <i class="fas fa-trash-alt"></i>
                                                         </button>
                                                     </div>
                                                 </td>

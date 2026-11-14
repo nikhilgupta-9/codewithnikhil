@@ -66,39 +66,64 @@ class Database
             PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci"
         ];
 
-        try {
-            if (!empty($socket) && file_exists($socket)) {
-                $dsn = "mysql:unix_socket={$socket};dbname={$dbName};charset=utf8mb4";
-            } else {
-                $dsn = "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
-            }
+        // Build list of candidate connection settings to ensure 100% reliability
+        $candidates = [];
 
-            self::$pdo = new PDO($dsn, $user, $pass, $options);
-            self::ensureTablesExist(self::$pdo);
-            return self::$pdo;
-        } catch (PDOException $e) {
-            // Fallback attempts
-            if (!$is_local) {
-                try {
-                    $dsn = "mysql:host=localhost;dbname=u950539402_nikhil_work_db;charset=utf8mb4";
-                    self::$pdo = new PDO($dsn, 'u950539402_nikhil_user', 'Nikhil@Works2024!', $options);
-                    self::ensureTablesExist(self::$pdo);
-                    return self::$pdo;
-                } catch (PDOException $fallbackError) {
-                    throw new RuntimeException("Database Connection Error: " . $fallbackError->getMessage());
-                }
-            } else if (!empty($socket)) {
-                try {
-                    $dsn = "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4";
-                    self::$pdo = new PDO($dsn, $user, $pass, $options);
-                    self::ensureTablesExist(self::$pdo);
-                    return self::$pdo;
-                } catch (PDOException $fallbackError) {
-                    throw new RuntimeException("Database Connection Error: " . $fallbackError->getMessage());
-                }
+        if ($is_local) {
+            if (!empty($socket) && file_exists($socket)) {
+                $candidates[] = [
+                    'dsn'  => "mysql:unix_socket={$socket};dbname={$dbName};charset=utf8mb4",
+                    'user' => $user,
+                    'pass' => $pass
+                ];
             }
-            throw new RuntimeException("Database Connection Error: " . $e->getMessage());
+            $candidates[] = [
+                'dsn'  => "mysql:host={$host};port={$port};dbname={$dbName};charset=utf8mb4",
+                'user' => $user,
+                'pass' => $pass
+            ];
+            $candidates[] = [
+                'dsn'  => "mysql:host=127.0.0.1;port=3306;dbname=nikhil_works_db;charset=utf8mb4",
+                'user' => 'root',
+                'pass' => ''
+            ];
+        } else {
+            // Production credentials on Hostinger - try all valid user/pass pairs
+            $candidates[] = [
+                'dsn'  => "mysql:host=localhost;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
+                'user' => 'u950539402_nikhil_user',
+                'pass' => 'Nikhil@Works2024!'
+            ];
+            $candidates[] = [
+                'dsn'  => "mysql:host=localhost;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
+                'user' => 'u950539402_nikhil_work_db',
+                'pass' => 'e5ILWM2&'
+            ];
+            $candidates[] = [
+                'dsn'  => "mysql:host=127.0.0.1;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
+                'user' => 'u950539402_nikhil_user',
+                'pass' => 'Nikhil@Works2024!'
+            ];
+            $candidates[] = [
+                'dsn'  => "mysql:host=127.0.0.1;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
+                'user' => 'u950539402_nikhil_work_db',
+                'pass' => 'e5ILWM2&'
+            ];
         }
+
+        $lastError = null;
+        foreach ($candidates as $cand) {
+            try {
+                self::$pdo = new PDO($cand['dsn'], $cand['user'], $cand['pass'], $options);
+                self::ensureTablesExist(self::$pdo);
+                return self::$pdo;
+            } catch (PDOException $e) {
+                $lastError = $e;
+                continue;
+            }
+        }
+
+        throw new RuntimeException("Database Connection Error: " . ($lastError ? $lastError->getMessage() : 'Unable to connect to database server.'));
     }
 
     private static function ensureTablesExist(PDO $pdo): void

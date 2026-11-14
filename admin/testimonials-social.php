@@ -10,6 +10,7 @@ if (!isset($_SESSION['admin_logged_in'])) {
     exit();
 }
 
+require_once dirname(__DIR__) . '/admin/db-conn.php';
 require_once dirname(__DIR__) . '/lib/Env.php';
 require_once dirname(__DIR__) . '/lib/Database.php';
 
@@ -25,11 +26,19 @@ if (empty($_SESSION['social_csrf_token'])) {
 }
 $csrfToken = $_SESSION['social_csrf_token'];
 
-$pdo = Database::getConnection();
+$testimonials = [];
+$dbError = null;
 
-// Fetch all testimonials
-$stmt = $pdo->query("SELECT * FROM testimonials ORDER BY id DESC");
-$testimonials = $stmt->fetchAll();
+try {
+    $pdo = Database::getConnection();
+    $stmt = $pdo->query("SELECT * FROM testimonials ORDER BY id DESC");
+    if ($stmt) {
+        $testimonials = $stmt->fetchAll();
+    }
+} catch (\Throwable $e) {
+    $dbError = $e->getMessage();
+    error_log("testimonials-social.php DB Error: " . $e->getMessage());
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
