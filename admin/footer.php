@@ -17,9 +17,9 @@
     </section>
 
     <!-- Back to top button -->
-    <div id="back-top" style="display: none;">
-        <a title="Go to Top" href="#">
-            <i class="ti-angle-up"></i>
+    <div id="back-top" style="display: none; position: fixed; right: 25px; bottom: 25px; z-index: 1000;">
+        <a title="Go to Top" href="#" class="btn rounded-circle shadow d-flex align-items-center justify-content-center" style="width: 42px; height: 42px; background: #104041; border: 1px solid #ADFF1C; color: #ADFF1C; text-decoration: none;">
+            <i class="fas fa-chevron-up"></i>
         </a>
     </div>
 
@@ -28,8 +28,6 @@
     <script src="assets/js/popper1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/metisMenu.js"></script>
-    <script src="assets/vendors/scroll/perfect-scrollbar.min.js"></script>
-    <script src="assets/vendors/scroll/scrollable-custom.js"></script>
     <script src="assets/js/custom.js"></script>
 </body>
 </html>

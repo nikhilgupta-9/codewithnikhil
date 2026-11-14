@@ -7,7 +7,7 @@ include "functions.php";
 $sub_cat_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if ($sub_cat_id <= 0) {
     $_SESSION['error'] = 'Invalid Sub-Category ID';
-    header("Location: sub-categories.php");
+    header("Location: view-sub-categories.php");
     exit();
 }
 
@@ -86,7 +86,7 @@ $subcategory = mysqli_fetch_assoc($result);
 
 if (!$subcategory) {
     $_SESSION['error'] = 'Sub-category not found';
-    header("Location: sub-categories.php");
+    header("Location: view-sub-categories.php");
     exit();
 }
 
@@ -200,7 +200,7 @@ while ($row = mysqli_fetch_assoc($parentResult)) {
                                 <!-- <nav aria-label="breadcrumb">
                                     <ol class="breadcrumb mb-0">
                                         <li class="breadcrumb-item"><a href="dashboard.php">Dashboard</a></li>
-                                        <li class="breadcrumb-item"><a href="sub-categories.php">Sub-Categories</a></li>
+                                        <li class="breadcrumb-item"><a href="view-sub-categories.php">Sub-Categories</a></li>
                                         <li class="breadcrumb-item active" aria-current="page">Edit</li>
                                     </ol>
                                 </nav> -->
@@ -318,7 +318,7 @@ while ($row = mysqli_fetch_assoc($parentResult)) {
                                         <button type="submit" class="btn btn-primary">
                                             <i class="fas fa-save me-2"></i> Update Sub-Category
                                         </button>
-                                        <a href="sub-categories.php" class="btn btn-outline-secondary ms-2">
+                                        <a href="view-sub-categories.php" class="btn btn-outline-secondary ms-2">
                                             <i class="fas fa-times me-2"></i> Cancel
                                         </a>
                                     </div>
