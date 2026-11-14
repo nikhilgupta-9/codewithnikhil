@@ -114,9 +114,9 @@ if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>NikhilWorks Executive Dashboard - Admin Suite</title>
-    <link rel="icon" href="assets/img/logo/preloader4.png" type="image/png">
-    
-    <!-- Core Links -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/fav-logo5.png">
+    <link rel="shortcut icon" href="../assets/img/logo/fav-logo5.png" type="image/png">
+<!-- Core Links -->
     <?php include "links.php"; ?>
 
     <style>

@@ -149,9 +149,9 @@ function build_page_url($p) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Manage Testimonials & Reviews | Admin Panel</title>
-    <link rel="icon" href="img/logo.png" type="image/png">
-
-    <?php include "links.php"; ?>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/fav-logo5.png">
+    <link rel="shortcut icon" href="../assets/img/logo/fav-logo5.png" type="image/png">
+<?php include "links.php"; ?>
     
     <style>
         :root {

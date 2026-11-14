@@ -174,7 +174,10 @@ $_SESSION['admin_auth_csrf'] = bin2hex(random_bytes(32));
     <meta charset="UTF-8">
     <title>Admin Portal Authentication | NikhilWorks</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../assets/img/logo/preloader4.png" type="image/png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/logo/fav-logo5.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/logo/fav-logo5.png">
+    <link rel="shortcut icon" href="../../assets/img/logo/fav-logo5.png" type="image/png">
+    <link rel="apple-touch-icon" href="../../assets/img/logo/fav-logo5.png">
     
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">

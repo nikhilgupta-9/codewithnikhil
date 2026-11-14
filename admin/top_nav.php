@@ -113,8 +113,8 @@ $notifCount = count($notifications);
 
             <!-- Mobile Brand Mark -->
             <a href="index.php" class="d-inline-flex d-lg-none align-items-center gap-2 text-decoration-none ms-1">
-                <div class="rounded-2 d-flex align-items-center justify-content-center" style="width: 28px; height: 28px; background: #0b1324;">
-                    <i class="fa-solid fa-layer-group fa-xs text-emerald" style="color: #10b981;"></i>
+                <div class="rounded-2 d-flex align-items-center justify-content-center p-1 bg-dark" style="width: 30px; height: 30px;">
+                    <img src="../assets/img/logo/fav-logo5.png" alt="NikhilWorks Favicon" width="22" height="22" style="object-fit: contain;">
                 </div>
                 <span class="fw-bold text-dark mb-0" style="font-size: 15px; letter-spacing: -0.3px;">
                     Nikhil<span class="text-emerald" style="color: #10b981;">Works</span>
@@ -223,7 +223,7 @@ $notifCount = count($notifications);
                         id="adminUserDropdown" 
                         data-bs-toggle="dropdown" 
                         aria-expanded="false">
-                    <img src="assets/img/logo_icon.jpg" alt="Avatar" class="rounded-circle border" width="28" height="28" style="object-fit:cover;">
+                    <img src="../assets/img/logo/fav-logo5.png" alt="Avatar" class="rounded-circle border p-1 bg-white" width="28" height="28" style="object-fit:contain;">
                     <span class="fw-semibold text-dark d-none d-md-inline" style="font-size: 13px;"><?= htmlspecialchars($adminUser) ?></span>
                     <i class="fa-solid fa-chevron-down fa-xs text-muted"></i>
                 </button>

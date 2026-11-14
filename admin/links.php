@@ -1,3 +1,9 @@
+<!-- Authoritative NikhilWorks Brand Favicon (Multiple Sizes & Apple Touch) -->
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/fav-logo5.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/logo/fav-logo5.png">
+<link rel="shortcut icon" href="../assets/img/logo/fav-logo5.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/logo/fav-logo5.png">
+
 <!-- Google Web Fonts: Plus Jakarta Sans -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

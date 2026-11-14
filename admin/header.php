@@ -42,8 +42,8 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
     <!-- Top Header: Brand Identity -->
     <div class="sidebar-header d-flex justify-content-between align-items-center px-3 py-3 border-bottom border-white border-opacity-10">
         <a href="index.php" class="text-decoration-none d-flex align-items-center gap-2 text-white">
-            <div class="rounded-3 d-flex align-items-center justify-content-center text-white" style="width: 34px; height: 34px; background: #10b981;">
-                <i class="fa-solid fa-layer-group fa-sm"></i>
+            <div class="rounded-3 d-flex align-items-center justify-content-center p-1 bg-white bg-opacity-10 border border-white border-opacity-10 shadow-sm" style="width: 36px; height: 36px;">
+                <img src="../assets/img/logo/fav-logo5.png" alt="NikhilWorks Favicon" width="26" height="26" style="object-fit: contain;">
             </div>
             <div>
                 <div class="fw-bold fs-6 lh-1">Nikhil<span class="text-emerald" style="color: #10b981;">Works</span></div>
@@ -57,7 +57,7 @@ $isAdminActive = in_array($currentPage, ['all-admin.php', 'admin-create.php'], t
     <div class="p-3 pb-2">
         <div class="p-2 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-10 d-flex align-items-center gap-2">
             <div class="position-relative flex-shrink-0">
-                <img src="assets/img/logo_icon.jpg" alt="Admin" class="rounded-circle border border-white border-opacity-25" width="34" height="34" style="object-fit: cover;">
+                <img src="../assets/img/logo/fav-logo5.png" alt="Admin Favicon" class="rounded-circle border border-white border-opacity-25 p-1 bg-white" width="34" height="34" style="object-fit: contain;">
                 <span class="position-absolute bottom-0 end-0 p-1 bg-success border border-dark rounded-circle"></span>
             </div>
             <div class="overflow-hidden flex-grow-1">

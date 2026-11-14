@@ -124,8 +124,9 @@ $dryRun = (bool)Env::get('DRY_RUN', false);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Social Media Approval Queue - NikhilWorks Admin</title>
-    <link rel="icon" href="assets/img/logo/preloader4.png" type="image/png">
-    <?php include "links.php"; ?>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/fav-logo5.png">
+    <link rel="shortcut icon" href="../assets/img/logo/fav-logo5.png" type="image/png">
+<?php include "links.php"; ?>
     <meta name="csrf-token" content="<?= htmlspecialchars($csrfToken) ?>">
     
     <style>

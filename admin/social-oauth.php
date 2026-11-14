@@ -207,8 +207,9 @@ $linkedInAuthUrl = "https://www.linkedin.com/oauth/v2/authorization?" . http_bui
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Social Media API & OAuth Management - NikhilWorks Admin</title>
-    <link rel="icon" href="assets/img/logo/preloader4.png" type="image/png">
-    <?php include "links.php"; ?>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/fav-logo5.png">
+    <link rel="shortcut icon" href="../assets/img/logo/fav-logo5.png" type="image/png">
+<?php include "links.php"; ?>
     <style>
         .token-card {
             border: 1px solid #e2e8f0;

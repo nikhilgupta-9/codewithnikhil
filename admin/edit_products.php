@@ -34,8 +34,9 @@ $categories = mysqli_query($conn, $category_query);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Edit Product | Admin Panel</title>
-    <link rel="icon" href="assets/img/logo/preloader4.png" type="image/png">
-    <?php include "links.php"; ?>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/logo/fav-logo5.png">
+    <link rel="shortcut icon" href="../assets/img/logo/fav-logo5.png" type="image/png">
+<?php include "links.php"; ?>
     <style>
         .product-form {
             background: #fff;
