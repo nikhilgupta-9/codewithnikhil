@@ -76,4 +76,30 @@ body, html {
 ::-webkit-scrollbar-thumb:hover {
     background: rgba(0, 0, 0, 0.35);
 }
+
+/* Pure CSS Chevron for MetisMenu (Guaranteed crisp arrow, never broken box glyph) */
+.metismenu .has-arrow::after,
+.sidebar .has-arrow::after {
+    content: '' !important;
+    position: absolute !important;
+    right: 18px !important;
+    top: 50% !important;
+    width: 6px !important;
+    height: 6px !important;
+    border-right: 2px solid #64748b !important;
+    border-bottom: 2px solid #64748b !important;
+    border-left: 0 !important;
+    border-top: 0 !important;
+    background: transparent !important;
+    font-family: inherit !important;
+    transform: translateY(-65%) rotate(45deg) !important;
+    transition: transform 0.2s ease, border-color 0.2s ease !important;
+}
+.metismenu .mm-active > .has-arrow::after,
+.metismenu .has-arrow[aria-expanded="true"]::after,
+.sidebar .mm-active > .has-arrow::after,
+.sidebar .has-arrow[aria-expanded="true"]::after {
+    transform: translateY(-35%) rotate(-135deg) !important;
+    border-color: #10b981 !important;
+}
 </style>
