@@ -143,13 +143,13 @@ ErrorDocument 404 /404.php
   RewriteRule ^digital-marketing/?$ https://nikhilworks.com/seo-services-india/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^website-development/?$ https://nikhilworks.com/web-development-india/ [R=301,L]
+  RewriteRule ^website-development/?$ https://nikhilworks.com/service/website-design-development/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^wordpress-development/?$ https://nikhilworks.com/wordpress-development-india/ [R=301,L]
+  RewriteRule ^wordpress-development/?$ https://nikhilworks.com/service/wordpress-website-development/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^php-development/?$ https://nikhilworks.com/php-development-india/ [R=301,L]
+  RewriteRule ^php-development/?$ https://nikhilworks.com/service/custom-php-development-/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^mobile-app-development/?$ https://nikhilworks.com/services/ [R=301,L]
@@ -164,16 +164,16 @@ ErrorDocument 404 /404.php
   RewriteRule ^service-details/wordpress-developer-delhi/?$ https://nikhilworks.com/web-designer-delhi/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^service-details/website-design-services/?$ https://nikhilworks.com/web-development-india/ [R=301,L]
+  RewriteRule ^service-details/website-design-services/?$ https://nikhilworks.com/service/website-design-development/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^service-details/responsive-web-design/?$ https://nikhilworks.com/web-development-india/ [R=301,L]
+  RewriteRule ^service-details/responsive-web-design/?$ https://nikhilworks.com/service/website-design-development/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^service-details/website-redesign-delhi/?$ https://nikhilworks.com/website-redesign-india/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^service-details/ecommerce-website-delhi/?$ https://nikhilworks.com/ecommerce-development-india/ [R=301,L]
+  RewriteRule ^service-details/ecommerce-website-delhi/?$ https://nikhilworks.com/service/e-commerce-website-development/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^service-details/web-development-delhi/?$ https://nikhilworks.com/web-designer-delhi/ [R=301,L]
@@ -195,6 +195,54 @@ ErrorDocument 404 /404.php
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^ai-services/?$ https://nikhilworks.com/ai-integration-services/ [R=301,L]
+
+  # 4b. Not-found fixes (Search Console 404 cleanup, Dec 2026)
+  # Pages that were linked from the HTML sitemap (/sitemap/) but never existed.
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^web-development-india/?$ https://nikhilworks.com/service/website-design-development/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^ecommerce-development-india/?$ https://nikhilworks.com/service/e-commerce-website-development/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^shopify-development-india/?$ https://nikhilworks.com/service/ecommerce/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^php-development-india/?$ https://nikhilworks.com/service/laravel/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^wordpress-development-india/?$ https://nikhilworks.com/service/wordpress-website-development/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^invoice-generator/?$ https://nikhilworks.com/tools/invoice/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^gst-calculator/?$ https://nikhilworks.com/tools/gst-calculator/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^meta-tag-generator/?$ https://nikhilworks.com/tools/meta-preview/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^robots-txt-generator/?$ https://nikhilworks.com/tools/robots-validator/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^(compress-image|css-glassmorphism-generator)/?$ https://nikhilworks.com/free-tools/ [R=301,L]
+
+  # Country hubs that city pages linked to but that have no page for that service.
+  # Sends them to the country's web development page. Remove a country from this
+  # list once a real hub page for it is added to data/services-*.php.
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^(seo-services|crm-development|ads-management|website-redesign|website-maintenance|website-auditing|keyword-promotion)-(germany|switzerland|russia|south-africa|saudi-arabia|new-zealand)/?$ https://nikhilworks.com/web-developer-$2/ [R=301,L]
+
+  # Leftover addresses from the old WordPress site.
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^the-most-important-aspects-of-a-creative-design/?$ https://nikhilworks.com/blogs/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^(category|tag|author)/ - [G,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^(feed|comments/feed|wp-json|wp-content|wp-includes|xmlrpc\.php|wp-login\.php)(/|$) - [G,L]
 
   # 5. Trailing Slash Canonicalization (Ensures single canonical URL for search engines)
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]

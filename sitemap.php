@@ -896,12 +896,12 @@ if (file_exists($cityFile)) {
                     <span>Web &amp; AI Services</span>
                   </div>
                   <div class="tree-node-pills">
-                    <a href="<?= $site ?>web-development-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Custom Web</a>
-                    <a href="<?= $site ?>ecommerce-development-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> E-Commerce</a>
+                    <a href="<?= $site ?>service/website-design-development/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Custom Web</a>
+                    <a href="<?= $site ?>service/e-commerce-website-development/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> E-Commerce</a>
                     <a href="<?= $site ?>ai-integration-services/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> AI Integration</a>
-                    <a href="<?= $site ?>shopify-development-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Shopify</a>
-                    <a href="<?= $site ?>php-development-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> PHP/Laravel</a>
-                    <a href="<?= $site ?>wordpress-development-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> WordPress</a>
+                    <a href="<?= $site ?>service/ecommerce/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Shopify</a>
+                    <a href="<?= $site ?>service/laravel/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> PHP/Laravel</a>
+                    <a href="<?= $site ?>service/wordpress-website-development/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> WordPress</a>
                     <a href="<?= $site ?>website-maintenance-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Maintenance</a>
                     <a href="<?= $site ?>website-redesign-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Redesign</a>
                   </div>
@@ -916,13 +916,11 @@ if (file_exists($cityFile)) {
                     <span>Free Tools Suite (14)</span>
                   </div>
                   <div class="tree-node-pills">
-                    <a href="<?= $site ?>invoice-generator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> GST Invoice</a>
-                    <a href="<?= $site ?>gst-calculator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> GST Calc</a>
+                    <a href="<?= $site ?>tools/invoice/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> GST Invoice</a>
+                    <a href="<?= $site ?>tools/gst-calculator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> GST Calc</a>
                     <a href="<?= $site ?>seo-auditor/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> SEO Auditor</a>
-                    <a href="<?= $site ?>meta-tag-generator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Meta Tags</a>
-                    <a href="<?= $site ?>robots-txt-generator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Robots.txt</a>
-                    <a href="<?= $site ?>compress-image/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Compress Img</a>
-                    <a href="<?= $site ?>css-glassmorphism-generator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Glassmorphism</a>
+                    <a href="<?= $site ?>tools/meta-preview/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Meta Tags</a>
+                    <a href="<?= $site ?>tools/robots-validator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Robots.txt</a>
                     <a href="<?= $site ?>website-cost-calculator/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Cost Calc</a>
                   </div>
                 </div>

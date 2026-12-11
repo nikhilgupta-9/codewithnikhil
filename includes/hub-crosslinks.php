@@ -158,14 +158,47 @@ function find_country_and_place(string $placeSlug): array {
   return [null, null, null];
 }
 
-/** Helper to get country hub URL for a service prefix and country key */
+/**
+ * Returns true when a country-level hub page really exists for this slug.
+ * Only some countries have a hub per service (see data/services-*.php), so
+ * linking blindly to "{$prefix}{$countryKey}/" produced 404s such as
+ * /seo-services-germany/ or /crm-development-russia/.
+ */
+function hub_page_exists(string $slug): bool {
+  static $known = null;
+  if ($known === null) {
+    $known = [];
+    $files = [
+      'locations-india.php', 'locations-international.php',
+      'services-seo.php', 'services-crm.php', 'services-ads.php', 'services-auditing.php',
+      'services-redesign.php', 'services-maintenance.php', 'services-keyword-promotion.php',
+      'verticals-healthcare.php',
+    ];
+    foreach ($files as $f) {
+      $path = __DIR__ . '/../data/' . $f;
+      if (file_exists($path)) {
+        $known += array_fill_keys(array_keys(include $path), true);
+      }
+    }
+  }
+  return isset($known[$slug]);
+}
+
+/**
+ * Helper to get country hub URL for a service prefix and country key.
+ * Falls back to the country's web development page when that service has no
+ * hub for the country, so the "View All" button never points at a missing page.
+ */
 function get_country_hub_url(string $prefix, string $countryKey): string {
   if ($prefix === 'web-developer-') {
     if ($countryKey === 'uae') return 'web-developer-dubai/';
     if ($countryKey === 'india') return 'web-developer-india/';
     return 'web-developer-' . $countryKey . '/';
   }
-  return $prefix . $countryKey . '/';
+  if (hub_page_exists($prefix . $countryKey)) {
+    return $prefix . $countryKey . '/';
+  }
+  return get_country_hub_url('web-developer-', $countryKey);
 }
 
 /**
