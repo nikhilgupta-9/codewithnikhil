@@ -16,6 +16,8 @@ if (!isset($pages[$page]) || !isset($content[$page])) {
 
 $c = $pages[$page];
 $u = $content[$page];
+include_once __DIR__ . '/includes/seo-unindexed-layer.php';
+[$c, $u] = nw_unindexed_apply($c, $u, $page);
 $contact = contact_us();
 $projectCount = count_portfolio_projects();
 if ($projectCount < 20) $projectCount = 25;
@@ -646,6 +648,7 @@ $heroImage = ($isPriorityHub ? hub_image_url($site, 'locations', 'india') : null
   </div>
 </section>
 
+<?= nw_unindexed_section($page) ?>
 <!--===== FAQ ACCORDION SECTION =====-->
 <section class="py-5" style="background: #FFFFFF;">
   <div class="container py-4">

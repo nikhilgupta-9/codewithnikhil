@@ -16,6 +16,8 @@ if (!isset($pages[$page]) || !isset($content[$page])) {
 
 $c = $pages[$page];
 $u = $content[$page];
+include_once __DIR__ . '/includes/seo-unindexed-layer.php';
+[$c, $u] = nw_unindexed_apply($c, $u, $page);
 $isHub = in_array($page, $hubSlugs, true);
 $maintenanceSlugs = ['US' => 'website-maintenance-usa/', 'GB' => 'website-maintenance-uk/', 'IN' => 'website-maintenance-india/'];
 $maintenanceLink = $maintenanceSlugs[$c['schema_country']] ?? 'services/';
@@ -495,6 +497,7 @@ $heroImage = ($isHub ? hub_image_url($site, 'verticals', 'healthcare-' . hub_cou
   </div>
 </section>
 
+<?= nw_unindexed_section($page) ?>
 <!--===== FAQ SECTION =====-->
 <section class="py-5" style="background: #FFFFFF;">
   <div class="container py-4">
