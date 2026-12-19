@@ -13,6 +13,47 @@ $limit = 2;
 $blogs = get_blog($limit);
 $canonical_url = rtrim($site, '/') . '/';
 $og_image = rtrim($site, '/') . '/assets/img/preview.png';
+$homeFounderPhotoPath = 'assets/img/about/nikhil-gupta.jpg';
+$homeFounderPhoto = is_file(__DIR__ . '/' . $homeFounderPhotoPath) ? $site . $homeFounderPhotoPath : '';
+// Home page FAQs: one list feeds both the visible FAQ and the FAQPage schema, so they always match.
+$homeFaqs = [
+  [
+    'q' => 'What is NikhilWorks and where are you based?',
+    'a' => 'NikhilWorks is a web development and digital marketing company based in Karampura, New Delhi, India. It was started in August 2022 by Nikhil Gupta, a full-stack developer. We build websites, web apps, mobile apps and custom CRMs, and we run SEO, Google Ads and Meta Ads campaigns for our clients.',
+  ],
+  [
+    'q' => 'Do you provide web development services in Delhi NCR?',
+    'a' => 'Yes. We are a <a href="' . $site . 'web-designer-delhi/">web design and development company in Delhi</a> and work with businesses across Delhi, <a href="' . $site . 'web-developer-gurgaon/">Gurgaon</a>, <a href="' . $site . 'web-developer-noida/">Noida</a>, Ghaziabad and Faridabad. Projects are planned and reviewed over WhatsApp, calls and Zoom, and you work directly with the developer.',
+  ],
+  [
+    'q' => 'Do you work with businesses in Bangalore, Mumbai and other Indian cities?',
+    'a' => 'Yes. Most of our projects are run remotely, so we work with clients across India, including <a href="' . $site . 'web-developer-bangalore/">Bangalore</a>, <a href="' . $site . 'web-developer-mumbai/">Mumbai</a>, <a href="' . $site . 'web-developer-hyderabad/">Hyderabad</a>, <a href="' . $site . 'web-developer-chennai/">Chennai</a>, Pune and Kolkata. See <a href="' . $site . 'web-developer-india/">web development across India</a> for details.',
+  ],
+  [
+    'q' => 'How much does a website cost in India?',
+    'a' => 'Our fixed packages start at ₹7,999 ($99) for a WordPress website, ₹9,999 ($129) for a dynamic PHP and MySQL website with an admin panel, ₹18,999 ($249) for a full-stack React and Node.js web app, and ₹21,999 ($289) for an e-commerce store. You can get a rough estimate with our <a href="' . $site . 'website-cost-calculator/">website cost calculator</a>.',
+  ],
+  [
+    'q' => 'How long does it take to build a website?',
+    'a' => 'A standard WordPress or static website usually takes 3 to 5 business days. Dynamic web applications and e-commerce stores take 1 to 3 weeks, and complex full-stack SaaS portals take 3 to 6 weeks.',
+  ],
+  [
+    'q' => 'Do you also do SEO, Google Ads and Meta Ads?',
+    'a' => 'Yes. We offer technical, on-page and local <a href="' . $site . 'seo-services-india/">SEO services</a>, and we manage <a href="' . $site . 'ads-management-india/">Google Ads and Meta Ads</a> (Facebook and Instagram) with proper conversion tracking, so the website we build keeps bringing in leads.',
+  ],
+  [
+    'q' => 'Can you build mobile apps and custom CRM software?',
+    'a' => 'Yes. We build <a href="' . $site . 'service/mobile-app-development-services/">Android and iOS apps</a> with Flutter, and <a href="' . $site . 'crm-development-india/">custom CRM and business software</a> in PHP, Laravel and MySQL, with role-based access, invoicing and dashboards.',
+  ],
+  [
+    'q' => 'Will my website be mobile-friendly and ready for Google?',
+    'a' => 'Yes. Every website is built mobile-first and tuned for Google Core Web Vitals, with clean headings, an XML sitemap and JSON-LD schema markup. Every project also includes a 30 to 90-day bug-free warranty.',
+  ],
+  [
+    'q' => 'Do you work with international clients outside India?',
+    'a' => 'Yes. We work with businesses in the USA, the UK, the UAE (Dubai), Australia, Canada and Europe. Projects are managed remotely over WhatsApp, Zoom and GitHub, and payments are accepted in USD, AED, GBP and INR.',
+  ],
+];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -186,9 +227,42 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
           },
           "price": "11999",
           "priceCurrency": "INR"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mobile App Development",
+            "url": "https://nikhilworks.com/service/mobile-app-development-services/"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Custom CRM Development",
+            "url": "https://nikhilworks.com/crm-development-india/"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "SEO Services",
+            "url": "https://nikhilworks.com/seo-services-india/"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Google Ads and Meta Ads Management",
+            "url": "https://nikhilworks.com/ads-management-india/"
+          }
         }
       ]
     },
+    "knowsAbout": ["Web development", "Website design", "Mobile app development", "Custom CRM software", "E-commerce development", "Search engine optimization", "Google Ads", "Meta Ads", "AI chatbots", "Workflow automation"],
     "hasMap": "https://share.google/g59W77vezpezMIl1a",
     "sameAs": [
       "https://share.google/g59W77vezpezMIl1a",
@@ -263,62 +337,16 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
   }
   </script>
 
-  <!-- 4. FAQPage Schema -->
+  <!-- 4. FAQPage Schema (built from $homeFaqs, same text as the visible FAQ) -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Why should I hire NikhilWorks as a freelance developer instead of an agency?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "When you hire NikhilWorks, you work directly 1-on-1 with a top full-stack freelance developer. You get 3x faster delivery, zero agency management overhead, 60% lower costs, and 100% direct source code ownership with zero vendor lock-in."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does website development cost in India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Fixed transparent pricing: WordPress websites start at ₹7,999 ($99), Dynamic custom database websites start at ₹9,999 ($129), full-stack MERN applications start at ₹18,999 ($249), and full E-Commerce online stores start at ₹21,999 ($289)."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can you integrate AI Chatbots and automated workflows into my existing website?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! We build 24/7 AI customer support bots trained on your company knowledge base, implement Google Gemini & OpenAI GPT-4o embeddings, setup RAG vector search, and build automated n8n/Zapier workflows."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you work with international clients outside India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we regularly work with businesses across the USA, United Kingdom, UAE (Dubai), Australia, Canada, and Europe. All projects are managed remotely via WhatsApp, Zoom, and GitHub, with payments accepted in USD, AED, GBP, and INR."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the typical turnaround time for delivering a website?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Standard WordPress and static websites are delivered in 3–5 business days. Dynamic web applications and e-commerce stores take 1–3 weeks, and complex full-stack SaaS portals take 3–6 weeks."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do you provide post-launch warranty and SEO optimization?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Every project includes a 30 to 90-day bug-free warranty, built-in Core Web Vitals speed optimization (90+ score), mobile-first responsiveness, and complete JSON-LD Schema on-page SEO."
-        }
-      }
-    ]
+<?php
+  $faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => []];
+  foreach ($homeFaqs as $faq) {
+    $faqSchema['mainEntity'][] = ['@type' => 'Question', 'name' => $faq['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => trim(preg_replace('/\s+/', ' ', strip_tags($faq['a'])))]];
   }
+  echo json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+?>
+
   </script>
 
   <!-- Favicon -->
@@ -398,7 +426,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
     }
     .hero5-section-area h1 {
       color: #ffffff;
-      font-size: clamp(2.3rem, 4.5vw, 3.5rem);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
       font-weight: 800;
       line-height: 1.15;
       margin-bottom: 20px;
@@ -485,84 +513,6 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
       margin: 0;
     }
 
-    /* Local SEO Badges */
-    .local-seo-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 24px;
-    }
-    .local-seo-badges .badge-item {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #d6ecea;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-      text-decoration: none;
-    }
-    .local-seo-badges .badge-item:hover {
-      background: rgba(173, 255, 28, 0.15);
-      color: #ADFF1C;
-      border-color: #ADFF1C;
-      transform: translateY(-2px);
-    }
-
-    /* ---- SERVICE CATEGORY TABS & CARDS ---- */
-    .service-tab-btn {
-      background: #f0f7f6;
-      border: 2px solid #e1eceb;
-      color: #104041;
-      font-weight: 700;
-      font-size: 14.5px;
-      padding: 10px 24px;
-      border-radius: 50px;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      margin: 0 5px;
-    }
-    .service-tab-btn.active, .service-tab-btn:hover {
-      background: #104041;
-      color: #ADFF1C;
-      border-color: #104041;
-    }
-    .service-card {
-      background: #ffffff;
-      border: 1px solid #e1eceb;
-      border-radius: 20px;
-      padding: 32px 24px;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      transition: all 0.35s ease;
-      position: relative;
-    }
-    .service-card:hover {
-      border-color: #104041;
-      transform: translateY(-6px);
-      box-shadow: 0 16px 40px rgba(16, 64, 65, 0.1);
-    }
-    .service-icon {
-      color: #104041;
-      margin-bottom: 16px;
-    }
-    .service-card:hover .service-icon {
-      color: #0b9e84;
-      transform: scale(1.08);
-      transition: transform 0.3s ease;
-    }
-    .service-experience span {
-      background: #eaf8e2;
-      color: #104041;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 20px;
-      text-transform: uppercase;
-    }
-
     /* ---- SIMPLE PORTFOLIO CARDS ---- */
     .simple-portfolio-card {
       background: #ffffff;
@@ -630,56 +580,292 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
       box-shadow: 0 16px 40px rgba(16, 64, 65, 0.12);
     }
 
-    /* ---- DELHI NCR DEEP LOCAL SEO PANEL ---- */
-    .delhi-ncr-seo-panel {
-      background: #082223;
-      border: 1px solid rgba(173, 255, 28, 0.35);
-      border-radius: 24px;
-      padding: 40px 30px;
-      color: #ffffff;
-      margin: 40px 0;
-      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.2);
+    /* ===== HOME REDESIGN (hero, about, services) ===== */
+    .hw-glow { position: absolute; width: 520px; height: 520px; border-radius: 50%; pointer-events: none; z-index: 1;
+      background: radial-gradient(circle, rgba(173, 255, 28, .16) 0%, transparent 65%);
+      left: var(--gx, 70%); top: var(--gy, 40%); transform: translate(-50%, -50%); transition: left .4s ease-out, top .4s ease-out; }
+    .hero5-section-area p.lead-text a { color: #ADFF1C; text-decoration: underline; text-decoration-color: rgba(173, 255, 28, .4); text-underline-offset: 3px; }
+    .hero5-section-area p.lead-text a:hover { text-decoration-color: #ADFF1C; }
+    .hw-hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .hero5-section-area .header-content-area .hw-hero-btns .header-btn9,
+    .hero5-section-area .header-content-area .hw-hero-btns .header-btn10 { margin: 0; }
+    .hw-wa-btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 20px; border-radius: 8px; font-weight: 700; font-size: 16px;
+      color: #fff; border: 1px solid rgba(37, 211, 102, .6); background: rgba(37, 211, 102, .14); transition: all .25s ease; }
+    .hw-wa-btn:hover { background: #25D366; color: #fff; transform: translateY(-2px); }
+    .hw-wa-btn i { font-size: 19px; color: #25D366; transition: color .25s; }
+    .hw-wa-btn:hover i { color: #fff; }
+
+    .hw-needs { margin-top: 30px; }
+    .hw-needs-label { color: #9ebdbb; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .hw-needs-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .hw-needs-list a { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 30px; font-size: 13.5px; font-weight: 600;
+      color: #d6ecea; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); transition: all .2s ease; }
+    .hw-needs-list a i { color: #ADFF1C; font-size: 12px; }
+    .hw-needs-list a:hover, .hw-needs-list a:focus-visible, .hw-needs-list a.is-hot { background: #ADFF1C; color: #082223; border-color: #ADFF1C; transform: translateY(-2px); }
+    .hw-needs-list a:hover i, .hw-needs-list a:focus-visible i, .hw-needs-list a.is-hot i { color: #082223; }
+    .hw-needs-hint { min-height: 24px; margin: 12px 0 0; color: #ADFF1C; font-size: 14px; font-weight: 500; transition: opacity .2s; }
+
+    .hw-trust { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hw-trust-item { display: flex; flex-direction: column; padding: 10px 18px; border-radius: 12px; background: rgba(8, 34, 35, .55);
+      border: 1px solid rgba(173, 255, 28, .18); min-width: 120px; }
+    .hw-trust-item strong { color: #fff; font-size: 24px; font-weight: 800; line-height: 1.2; }
+    .hw-trust-item strong i { color: #ffc83d; font-size: 17px; margin-left: 3px; }
+    .hw-trust-item > span { color: #9ebdbb; font-size: 12.5px; font-weight: 600; }
+    a.hw-trust-link { transition: border-color .2s, transform .2s; }
+    a.hw-trust-link:hover { border-color: #ADFF1C; transform: translateY(-2px); }
+    .hw-areas { margin: 18px 0 0; color: #9ebdbb; font-size: 14px; }
+    .hw-areas i { color: #ADFF1C; margin-right: 4px; }
+    .hw-areas a { color: #d6ecea; font-weight: 600; border-bottom: 1px dashed rgba(214, 236, 234, .5); }
+    .hw-areas a:hover { color: #ADFF1C; border-color: #ADFF1C; }
+    #hw-hero-art .imges, #hw-hero-art .auhtor-images img { transition: translate .35s ease-out; }
+    #hw-hero-art img { height: auto; max-width: 100%; }
+    #hw-hero-art .imges { translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 10px); }
+    #hw-hero-art .auhtor-images img { translate: calc(var(--px, 0) * -16px) calc(var(--py, 0) * -16px); }
+    @media (max-width: 991px) {
+      .hero5-section-area { padding: 120px 0 60px; }
+      .hero5-section-area h1 { font-size: 34px; }
     }
-    .ncr-chip-tag {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #d6ecea;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 500;
-      transition: all 0.2s ease;
-      text-decoration: none;
-      display: inline-block;
-    }
-    .ncr-chip-tag:hover {
-      background: rgba(173, 255, 28, 0.15);
-      color: #ADFF1C;
-      border-color: #ADFF1C;
-      transform: translateY(-2px);
+    @media (max-width: 575px) {
+      .hw-hero-btns > a { flex: 1 1 100%; justify-content: center; text-align: center; }
+      .hw-trust-item { flex: 1 1 0; min-width: 0; padding: 10px 12px; }
+      .hw-trust-item strong { font-size: 20px; }
+      .hero-status-pill { font-size: 12px; padding: 7px 14px; }
     }
 
-    /* ---- FAQ ACCORDION ---- */
-    .faq-item {
-      border: 1px solid #dde9dd !important;
-      border-radius: 12px !important;
-      overflow: hidden;
-      background: #fff;
+    /* About */
+    .hw-about { background: #f4f9f8; position: relative; overflow: hidden; }
+    .hw-eyebrow { display: inline-block; color: #104041; background: #e3f3d4; font-weight: 700; font-size: 13px; text-transform: uppercase;
+      letter-spacing: 1px; padding: 5px 14px; border-radius: 30px; margin-bottom: 14px; }
+    .hw-h2, .heading8 .hw-h2, .heading2 .hw-h2 { color: #090B0E; font-size: 40px; font-weight: 800 !important; line-height: 1.2; letter-spacing: -.3px; margin-bottom: 18px; }
+    .hw-about-text { color: #3D4C5E; font-size: 17px; line-height: 1.75; margin-bottom: 14px; }
+    .hw-about-text a, .hw-step-body a, .hw-services-intro a, .hw-services-foot a:not(.header-btn11) { color: #104041; font-weight: 700; text-decoration: underline; text-decoration-color: #ADFF1C; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .hw-steps { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 10px; }
+    .hw-step { background: #fff; border: 1px solid #e1eceb; border-radius: 14px; transition: border-color .25s, box-shadow .25s; }
+    .hw-step-btn { width: 100%; display: flex; align-items: center; gap: 14px; background: none; border: 0; padding: 14px 18px; text-align: left; cursor: pointer; }
+    .hw-step-num { width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 14px;
+      background: #eef5f4; color: #104041; transition: all .25s; }
+    .hw-step-title { font-weight: 700; font-size: 17px; color: #090B0E; flex: 1; }
+    .hw-step-btn::after { content: "\f067"; font-family: "Font Awesome 6 Pro"; font-weight: 900; color: #104041; font-size: 13px; transition: transform .25s; }
+    .hw-step-body { margin: 0; padding: 0 18px 0 70px; max-height: 0; overflow: hidden; opacity: 0; color: #3D4C5E; font-size: 15.5px; line-height: 1.65;
+      transition: max-height .35s ease, opacity .3s ease, padding .35s ease; }
+    .hw-step.is-active { border-color: #104041; box-shadow: 0 10px 28px rgba(16, 64, 65, .08); }
+    .hw-step.is-active .hw-step-num { background: #104041; color: #ADFF1C; }
+    .hw-step.is-active .hw-step-btn::after { transform: rotate(45deg); }
+    .hw-step.is-active .hw-step-body { max-height: 220px; opacity: 1; padding-bottom: 16px; }
+    .hw-no-js .hw-step-body { max-height: none; opacity: 1; padding-bottom: 16px; }
+    .hw-about-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+    .hw-link-arrow { color: #104041; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .hw-link-arrow i { transition: transform .2s; }
+    .hw-link-arrow:hover { color: #0b9e84; }
+    .hw-link-arrow:hover i { transform: translateX(4px); }
+
+    .hw-founder-wrap { position: relative; padding: 30px 10px; max-width: 520px; margin: 0 auto; }
+    .hw-founder-wrap::before { content: ""; position: absolute; inset: 0 30px; border-radius: 28px; z-index: 0;
+      background: linear-gradient(135deg, #082223 0%, #104041 100%); transform: rotate(-4deg); }
+    .hw-founder { position: relative; z-index: 1; background: #fff; border-radius: 20px; padding: 30px; box-shadow: 0 24px 60px rgba(16, 64, 65, .16);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .3s ease-out; }
+    .hw-founder-top { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .hw-avatar { width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0; object-fit: cover; display: grid; place-items: center;
+      background: #104041; color: #ADFF1C; font-size: 26px; font-weight: 800; border: 4px solid #ADFF1C; }
+    .hw-founder-name { font-size: 22px; font-weight: 800; color: #090B0E; margin: 0; }
+    .hw-founder-role { color: #104041; font-weight: 600; font-size: 14.5px; margin: 2px 0; }
+    .hw-founder-loc { color: #557273; font-size: 13.5px; margin: 0; }
+    .hw-founder-loc i { color: #0b9e84; }
+    .hw-founder-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+    .hw-founder-stats > div { background: #f4f9f8; border-radius: 12px; padding: 12px 8px; text-align: center; }
+    .hw-founder-stats strong { display: block; font-size: 24px; font-weight: 800; color: #104041; line-height: 1.2; }
+    .hw-founder-stats strong i { color: #ffb400; font-size: 15px; margin-left: 3px; }
+    .hw-founder-stats > div > span { font-size: 12.5px; color: #557273; font-weight: 600; }
+    .hw-founder-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #557273; margin-bottom: 10px; }
+    .hw-chips { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 7px; }
+    .hw-chips li { font-size: 13px; font-weight: 600; color: #104041; background: #eef5f4; border: 1px solid #dbe9e7; padding: 4px 11px; border-radius: 20px; transition: all .2s; }
+    .hw-chips li:hover { background: #104041; color: #ADFF1C; border-color: #104041; }
+    .hw-founder-cta { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; border-radius: 10px; font-weight: 700;
+      background: #104041; color: #fff; transition: background .2s; }
+    .hw-founder-cta:hover { background: #082223; color: #ADFF1C; }
+    .hw-float { position: absolute; z-index: 2; background: #fff; border-radius: 12px; padding: 9px 14px; font-size: 13px; font-weight: 700; color: #090B0E;
+      box-shadow: 0 12px 30px rgba(8, 34, 35, .18); white-space: nowrap; animation: hwFloat 4s ease-in-out infinite; }
+    .hw-float i { color: #0b9e84; margin-right: 5px; }
+    .hw-float-1 { top: 0; right: -6px; }
+    .hw-float-2 { bottom: 4px; left: -10px; animation-delay: 1.5s; }
+    @keyframes hwFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (max-width: 991px) { .hw-h2 { font-size: 32px; } }
+    @media (max-width: 575px) {
+      .hw-h2 { font-size: 27px; }
+      .hw-founder { padding: 22px; }
+      .hw-float-1 { right: 4px; } .hw-float-2 { left: 4px; }
+      .hw-step-body { padding-left: 18px; }
+      .hw-svc { padding: 22px 20px; }
+      .hw-svc-points { display: none; }
+      .hw-svc-grid { flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
+      .hw-svc-grid > .hw-svc-col { flex: 0 0 84%; max-width: 84%; scroll-snap-align: start; }
+      .hw-swipe-hint { display: block !important; }
+      .hw-filter { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important; padding-bottom: 6px; margin-left: -12px; margin-right: -12px; padding-left: 12px; scrollbar-width: none; }
+      .hw-filter::-webkit-scrollbar { display: none; }
+      .hw-filter-btn { flex-shrink: 0; font-size: 13.5px !important; padding: 8px 14px !important; }
     }
-    .faq-btn {
-      background: #fff;
-      color: #104041;
-      font-weight: 600;
-      font-size: 1rem;
-      box-shadow: none !important;
-      padding: 18px 22px;
+
+    /* Services */
+    .hw-services { background: #fff; }
+    .hw-services-head { max-width: 820px; margin: 0 auto 30px; }
+    .hw-services-intro { color: #3D4C5E; font-size: 17px; line-height: 1.7; }
+    .hw-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 36px; }
+    .hw-filter-btn { display: inline-flex; align-items: center; gap: 8px; background: #f0f7f6; border: 2px solid #e1eceb; color: #104041; font-weight: 700;
+      font-size: 14.5px; padding: 9px 18px; border-radius: 50px; cursor: pointer; transition: all .25s ease; }
+    .hw-filter-btn:hover { border-color: #104041; }
+    .hw-filter-btn.is-active { background: #104041; color: #ADFF1C; border-color: #104041; }
+    .hw-filter-count { font-size: 12px; background: rgba(16, 64, 65, .1); border-radius: 20px; padding: 1px 8px; }
+    .hw-filter-btn.is-active .hw-filter-count { background: rgba(173, 255, 28, .2); }
+    .hw-svc-col { transition: opacity .3s ease, transform .3s ease; }
+    .hw-svc-col.is-out { opacity: 0; transform: scale(.96); }
+    .hw-svc-col.is-hidden { display: none; }
+    .hw-svc { position: relative; height: 100%; display: flex; flex-direction: column; background: #fff; border: 1px solid #e1eceb; border-radius: 20px;
+      padding: 28px 24px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .hw-svc::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+      background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(173, 255, 28, .16), transparent 70%); }
+    .hw-svc:hover { transform: translateY(-6px); border-color: #104041; box-shadow: 0 18px 40px rgba(16, 64, 65, .1); }
+    .hw-svc:hover::before { opacity: 1; }
+    .hw-svc > * { position: relative; }
+    .hw-svc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .hw-svc-icon { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: #eef5f4; color: #104041; transition: all .3s; }
+    .hw-svc:hover .hw-svc-icon { background: #104041; color: #ADFF1C; transform: rotate(-6deg) scale(1.05); }
+    .hw-svc-tag { background: #eaf8e2; color: #104041; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+    .hw-svc h3 { font-size: 21px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+    .hw-svc h3 a { color: #090B0E; }
+    .hw-svc h3 a:hover { color: #104041; }
+    .hw-svc p { color: #557273; font-size: 15px; line-height: 1.65; margin-bottom: 14px; }
+    .hw-svc-points { list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 6px; }
+    .hw-svc-points li { font-size: 14.5px; color: #3D4C5E; padding-left: 24px; position: relative; }
+    .hw-svc-points li::before { content: "\f00c"; font-family: "Font Awesome 6 Pro"; font-weight: 900; position: absolute; left: 0; top: 1px; color: #0b9e84; font-size: 13px; }
+    .hw-svc-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px dashed #dfe6e6; }
+    .hw-svc-quote { font-size: 13.5px; font-weight: 700; color: #104041; background: #ADFF1C; padding: 7px 14px; border-radius: 8px; transition: all .2s; }
+    .hw-svc-quote:hover { background: #104041; color: #ADFF1C; }
+    .hw-swipe-hint { color: #557273; font-size: 13.5px; font-weight: 600; margin: -18px 0 12px; }
+    .hw-services-foot { text-align: center; margin-top: 44px; }
+    .hw-services-foot p { color: #3D4C5E; font-size: 16px; margin-bottom: 20px; }
+    /* ===== HOME LOWER SECTIONS (shared heading style, marquee, pricing, cities, FAQ, CTA) ===== */
+    .hw-sec-head { margin-bottom: 10px; }
+    .hw-sec-head .hw-h2, .testimonia4-header .hw-h2, .blog4-header .hw-h2 { margin-bottom: 12px; }
+    .hw-sec-intro { color: #3D4C5E; font-size: 17px; line-height: 1.7; margin-bottom: 0; }
+    .hw-sec-intro a { color: #104041; font-weight: 700; text-decoration: underline; text-decoration-color: #ADFF1C; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .hw-eyebrow img { vertical-align: -3px; }
+
+    .hw-marquee-area { background: #fff; padding: 26px 0; border-bottom: 1px solid #e1eceb; overflow: hidden; display: grid; gap: 12px; }
+    .hw-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .hw-marquee-track { display: flex; width: max-content; animation: hwMarquee 45s linear infinite; }
+    .hw-marquee-rev .hw-marquee-track { animation-direction: reverse; }
+    .hw-marquee:hover .hw-marquee-track, .hw-marquee:focus-within .hw-marquee-track { animation-play-state: paused; }
+    .hw-marquee-group { list-style: none; display: flex; gap: 12px; padding: 0 6px; margin: 0; }
+    .hw-marquee-group a { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; padding: 10px 20px; border-radius: 40px; font-weight: 700; font-size: 16px;
+      color: #104041; background: #f4f9f8; border: 1px solid #e1eceb; transition: all .2s; }
+    .hw-marquee-group a i { color: #0b9e84; font-size: 12px; }
+    .hw-marquee-group a:hover { background: #104041; color: #ADFF1C; border-color: #104041; }
+    .hw-marquee-group a:hover i { color: #ADFF1C; }
+    @keyframes hwMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    .hw-proj-title { font-size: 21px; font-weight: 800; color: #104041; margin-bottom: 4px; }
+
+    .pricing-boxarea { position: relative; }
+    .pricing-boxarea .hw-plan-name { font-size: 21px; font-weight: 800; color: #090B0E; margin-bottom: 8px; padding-right: 0; }
+    .pricing-boxarea.active .hw-plan-name { color: #fff; }
+    .pricing-section-area .pricing-boxarea p.price-heading { font-size: 30px !important; font-weight: 800; line-height: 1.2; margin: 6px 0 0; }
+    .pricing-section-area .hw-sec-head { margin-bottom: 44px; }
+    .pricing-boxarea ul li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.5; }
+    .pricing-boxarea ul li i { margin-top: 4px; font-size: 13px; }
+    .pricing-boxarea.active ul li i { color: #ADFF1C !important; }
+    .hw-popular { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: #ADFF1C; color: #082223; font-weight: 800; font-size: 12px;
+      text-transform: uppercase; letter-spacing: .5px; padding: 5px 14px; border-radius: 20px; white-space: nowrap; box-shadow: 0 6px 16px rgba(0, 0, 0, .2); }
+    .pricing-boxarea .header-btn11 { display: flex; justify-content: center; }
+    .hw-btn-lime { background: #ADFF1C !important; color: #082223 !important; }
+
+    .hw-where { background: radial-gradient(circle at 90% 10%, rgba(173, 255, 28, .12) 0%, transparent 40%), linear-gradient(135deg, #041213 0%, #0a292a 55%, #030d0e 100%); color: #fff; }
+    .hw-eyebrow-dark { background: rgba(173, 255, 28, .15); color: #ADFF1C; }
+    .hw-where-text { color: #c9dfdd; font-size: 16.5px; line-height: 1.75; margin-bottom: 14px; }
+    .hw-where-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: #ADFF1C; font-weight: 700; }
+    .hw-where-cta:hover { color: #fff; }
+    .hw-city-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hw-city-grid a { position: relative; display: flex; flex-direction: column; padding: 18px 18px 16px; border-radius: 14px; height: 100%;
+      background: rgba(16, 64, 65, .45); border: 1px solid rgba(173, 255, 28, .18); transition: all .25s ease; }
+    .hw-city { color: #fff; font-weight: 800; font-size: 18px; }
+    .hw-city-sub { color: #9ebdbb; font-size: 13px; margin-top: 2px; }
+    .hw-city-grid a i { position: absolute; top: 18px; right: 16px; color: #ADFF1C; font-size: 13px; opacity: .5; transition: all .25s; }
+    .hw-city-grid a:hover { background: rgba(173, 255, 28, .12); border-color: #ADFF1C; transform: translateY(-3px); }
+    .hw-city-grid a:hover i { opacity: 1; transform: translateX(3px); }
+    .hw-more-cities { color: #9ebdbb; font-size: 14.5px; margin: 18px 0 0; }
+    .hw-more-cities a { color: #d6ecea; font-weight: 600; border-bottom: 1px dashed rgba(214, 236, 234, .5); }
+    .hw-more-cities a:hover { color: #ADFF1C; border-color: #ADFF1C; }
+
+    .testimonia4-header .hw-eyebrow, .blog4-header .hw-eyebrow { margin-bottom: 14px; }
+    .testimonial4-slider-area .owl-stage { display: flex; }
+    .testimonial4-slider-area .owl-item { display: flex; }
+    .testimonial4-slider-area .testimonial-boxarea { display: flex; flex-direction: column; width: 100%; border-radius: 16px; }
+    .testimonial4-slider-area .testimonial-boxarea > .d-flex { margin-top: auto !important; }
+    .hw-blog-title { font-size: 21px; font-weight: 800 !important; line-height: 1.35; margin: 0; }
+    .hw-blog-title a { color: #090B0E; }
+    .hw-blog-title a:hover { color: #104041; }
+    .blog-content-area ul li span { color: #557273; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+
+    .hw-faq { background: #f4f9f8; }
+    .hw-faq-side { position: sticky; top: 110px; }
+    .hw-faq-help { margin-top: 26px; background: #104041; color: #d6ecea; border-radius: 16px; padding: 22px; }
+    .hw-faq-help-title { color: #fff; font-weight: 800; font-size: 18px; margin-bottom: 4px; }
+    .hw-faq-help p { margin-bottom: 14px; font-size: 15px; }
+    .hw-faq-wa, .hw-faq-contact { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 14.5px; transition: all .2s; }
+    .hw-faq-wa { background: #25D366; color: #fff; }
+    .hw-faq-contact { background: #ADFF1C; color: #082223; }
+    .hw-faq-wa:hover, .hw-faq-contact:hover { transform: translateY(-2px); color: inherit; }
+    .hw-faq-list { display: grid; gap: 12px; }
+    .hw-faq-item { background: #fff; border: 1px solid #e1eceb; border-radius: 14px; transition: border-color .25s, box-shadow .25s; }
+    .hw-faq-item[open] { border-color: #104041; box-shadow: 0 10px 28px rgba(16, 64, 65, .08); }
+    .hw-faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; }
+    .hw-faq-item summary::-webkit-details-marker { display: none; }
+    .hw-faq-item summary h3 { font-size: 17.5px; font-weight: 700; color: #090B0E; margin: 0; line-height: 1.4; }
+    .hw-faq-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; background: #eef5f4; position: relative; transition: all .25s; }
+    .hw-faq-icon::before, .hw-faq-icon::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: #104041; transform: translate(-50%, -50%); transition: transform .25s, background .25s; }
+    .hw-faq-icon::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .hw-faq-item[open] .hw-faq-icon { background: #104041; }
+    .hw-faq-item[open] .hw-faq-icon::before, .hw-faq-item[open] .hw-faq-icon::after { background: #ADFF1C; }
+    .hw-faq-item[open] .hw-faq-icon::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .hw-faq-answer { padding: 0 22px 18px; }
+    .hw-faq-answer p { margin: 0; color: #3D4C5E; font-size: 16px; line-height: 1.7; }
+    .hw-faq-answer a { color: #104041; font-weight: 700; text-decoration: underline; text-decoration-color: #ADFF1C; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+    .hw-cta-wrap { padding: 20px 0 90px; background: #f4f9f8; }
+    .hw-cta { position: relative; overflow: hidden; border-radius: 28px; padding: 70px 30px; text-align: center;
+      background: radial-gradient(circle at 85% 15%, rgba(173, 255, 28, .18) 0%, transparent 45%), linear-gradient(135deg, #041213 0%, #0a292a 50%, #030d0e 100%); }
+    .hw-cta-inner { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+    .hw-cta h2 { color: #fff; font-size: 38px; font-weight: 800; line-height: 1.25; margin-bottom: 14px; }
+    .hw-cta p { color: #c9dfdd; font-size: 17px; line-height: 1.7; margin-bottom: 26px; }
+    .hw-call-btn { border-color: rgba(173, 255, 28, .5); background: rgba(173, 255, 28, .08); }
+    .hw-call-btn i { color: #ADFF1C; }
+    .hw-call-btn:hover { background: #ADFF1C; color: #082223; }
+    .hw-call-btn:hover i { color: #082223; }
+
+    @media (max-width: 991px) {
+      .hw-city-grid { grid-template-columns: repeat(2, 1fr); }
+      .hw-faq-side { position: static; }
+      .hw-cta h2 { font-size: 30px; }
     }
-    .faq-btn:not(.collapsed) {
-      background: #104041;
-      color: #ADFF1C;
+    @media (max-width: 575px) {
+      .hw-city-grid { gap: 10px; }
+      .hw-city-grid a { padding: 14px; }
+      .hw-city { font-size: 16px; }
+      .hw-city-sub { font-size: 12px; }
+      .hw-faq-item summary { padding: 16px; }
+      .hw-faq-item summary h3 { font-size: 16px; }
+      .hw-faq-answer { padding: 0 16px 16px; }
+      .hw-cta { padding: 48px 20px; border-radius: 20px; }
+      .hw-cta h2 { font-size: 25px; }
+      .hw-marquee-group a { font-size: 14px; padding: 8px 16px; }
     }
-    .faq-btn:not(.collapsed)::after {
-      filter: brightness(10);
+    @media (prefers-reduced-motion: reduce) {
+      .hw-marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+      .hw-marquee-group[aria-hidden="true"] { display: none; }
+      .hw-marquee-group { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hw-float, .hero-status-pill .pulse-dot { animation: none; }
+      #hw-hero-art .imges, #hw-hero-art .auhtor-images img, .hw-founder, .hw-glow, .hw-svc, .hw-svc-col { transition: none; }
     }
   </style>
 </head>
@@ -689,56 +875,89 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
   <?php include_once "includes/header.php" ?>
 
   <!--===== HERO AREA STARTS =======-->
-  <div class="hero5-section-area">
+  <section class="hero5-section-area" id="home-hero" aria-labelledby="home-hero-title">
     <div class="loc-grid-overlay"></div>
+    <div class="hw-glow" aria-hidden="true"></div>
     <div class="container" style="position: relative; z-index: 2;">
       <div class="row align-items-center g-5">
         <div class="col-lg-6">
           <div class="header-content-area heading9">
-            
+
             <div class="hero-status-pill" data-aos="fade-down">
               <span class="pulse-dot"></span>
-              Top Freelance Web Developer &amp; AI Engineer · Delhi NCR &amp; Global
+              Web Developer, SEO &amp; Ads Expert · New Delhi &amp; Worldwide
             </div>
 
-            <h1 class="text-anime-style-2">
+            <h1 id="home-hero-title">
               Custom Web Applications, <span class="highlight">AI Workflows</span> &amp; High-Rank SEO Systems
             </h1>
 
             <p class="lead-text" data-aos="fade-left" data-aos-duration="1000">
-              NikhilWorks provides expert full-stack web development, custom AI integrations, and Google #1 SEO engineering in Delhi NCR, Mumbai, Bangalore, and globally across USA, UK, UAE &amp; Australia. Build fast, secure, conversion-ready web platforms with 100% direct communication &amp; complete code ownership.
+              NikhilWorks is a <a href="<?= $site ?>web-designer-delhi/">web design and development studio in Delhi</a> that builds fast websites, web apps and mobile apps, then grows them with SEO, Google Ads and Meta Ads. We work with businesses across Delhi NCR, <a href="<?= $site ?>web-developer-india/">all of India</a>, the USA, UK, UAE and Australia. You talk to the developer directly and own 100% of the code.
             </p>
 
-            <div class="btn-area1 d-flex flex-wrap gap-3" data-aos="fade-left" data-aos-duration="1200">
+            <div class="hw-hero-btns" data-aos="fade-left" data-aos-duration="1200">
               <a href="<?= $site ?>contact/" class="header-btn9">Get Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
               <a href="<?= $site ?>portfolio/" class="header-btn10">View Our Work <i class="fa-solid fa-arrow-right"></i></a>
-              <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener" class="header-btn8" style="background:#25D366; color:#fff !important;">
+              <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener" class="hw-wa-btn" aria-label="Chat with Nikhil on WhatsApp">
                 <i class="fa-brands fa-whatsapp"></i> WhatsApp
               </a>
             </div>
 
-            <!-- Local SEO Badges -->
-            <div class="local-seo-badges" data-aos="fade-up" data-aos-duration="1500">
-              <a href="<?= $site ?>web-designer-delhi/" class="badge-item">Web Developer Delhi</a>
-              <a href="<?= $site ?>web-developer-gurgaon/" class="badge-item">SEO Expert Gurgaon</a>
-              <a href="<?= $site ?>web-developer-noida/" class="badge-item">Noida Tech Hub</a>
-              <a href="<?= $site ?>ai-integration-services/" class="badge-item" style="border-color:#ADFF1C; color:#ADFF1C;"><i class="fa-solid fa-robot me-1"></i> AI &amp; Workflow Automations</a>
+            <!-- What do you need? quick picks (real links, crawlable) -->
+            <div class="hw-needs">
+              <p class="hw-needs-label">What do you need?</p>
+              <ul class="hw-needs-list">
+                <li><a href="<?= $site ?>service/website-design-development/" data-hint="Business websites that load fast and turn visitors into enquiries."><i class="fa-solid fa-display"></i> Website</a></li>
+                <li><a href="<?= $site ?>service/e-commerce-website-development/" data-hint="Online stores with Razorpay or Stripe payments and order alerts."><i class="fa-solid fa-cart-shopping"></i> Online Store</a></li>
+                <li><a href="<?= $site ?>service/mobile-app-development-services/" data-hint="Android and iOS apps connected to your website and admin panel."><i class="fa-solid fa-mobile-screen"></i> Mobile App</a></li>
+                <li><a href="<?= $site ?>crm-development-india/" data-hint="Custom CRM, ERP and dashboards with no monthly licence fees."><i class="fa-solid fa-database"></i> CRM / Software</a></li>
+                <li><a href="<?= $site ?>seo-services-india/" data-hint="Technical, on-page and local SEO to bring organic leads from Google."><i class="fa-solid fa-magnifying-glass-chart"></i> SEO</a></li>
+                <li><a href="<?= $site ?>ads-management-india/" data-hint="Google Ads and Meta Ads campaigns with proper conversion tracking."><i class="fa-solid fa-bullhorn"></i> Google &amp; Meta Ads</a></li>
+                <li><a href="<?= $site ?>ai-integration-services/" data-hint="AI chatbots and n8n workflows that cut repetitive manual work."><i class="fa-solid fa-robot"></i> AI Automation</a></li>
+              </ul>
+              <p class="hw-needs-hint" aria-live="polite">Pick a service to see how we can help.</p>
             </div>
+
+            <!-- Trust row: live numbers from the site's own data -->
+            <div class="hw-trust">
+              <div class="hw-trust-item">
+                <strong><span class="hw-count" data-count="<?= (int) $projectCount ?>"><?= (int) $projectCount ?></span>+</strong>
+                <span>Projects delivered</span>
+              </div>
+              <div class="hw-trust-item">
+                <strong><span class="hw-count" data-count="<?= (int) $yearsExperience ?>"><?= (int) $yearsExperience ?></span>+</strong>
+                <span>Years since 2022</span>
+              </div>
+              <a class="hw-trust-item hw-trust-link" href="<?= $site ?>testimonials/">
+                <strong><?= htmlspecialchars((string) $avgRating) ?> <i class="fa-solid fa-star"></i></strong>
+                <span><?= (int) $totalReviews ?> client reviews</span>
+              </a>
+            </div>
+
+            <!-- Local SEO links -->
+            <p class="hw-areas">
+              <i class="fa-solid fa-location-dot"></i> Serving
+              <a href="<?= $site ?>web-designer-delhi/">Delhi</a>,
+              <a href="<?= $site ?>web-developer-gurgaon/">Gurgaon</a>,
+              <a href="<?= $site ?>web-developer-noida/">Noida</a> and
+              <a href="<?= $site ?>web-developer-india/">all of India</a>
+            </p>
 
           </div>
         </div>
 
         <div class="col-lg-6">
-          <div class="hero-images-area">
+          <div class="hero-images-area" id="hw-hero-art">
             <div class="imges">
-              <img src="<?= $site ?>assets/img/all-images/header-img8.png" alt="Full Stack Web Developer" data-aos="zoom-in" data-aos-duration="1000">
+              <img src="<?= $site ?>assets/img/all-images/header-img8.png" width="534" height="607"  fetchpriority="high" alt="Digital marketing and social media growth illustration for NikhilWorks clients">
             </div>
             <div class="imges1">
               <img src="<?= $site ?>assets/img/bg/header-bg6.png" alt="">
             </div>
             <div class="auhtor-images">
               <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/auhtor-img1.png" alt="Nikhil Gupta Web Developer" class="author-img1 aniamtion-key-2">
+                <img src="<?= $site ?>assets/img/all-images/auhtor-img1.png" width="223" height="162" alt="" class="author-img1 aniamtion-key-2">
                 <img src="<?= $site ?>assets/img/icons/sound-icons3.svg" alt="" class="sound-icons3 aniamtion-key-1">
                 <img src="<?= $site ?>assets/img/icons/lite-icons2.svg" alt="" class="lite-icons2 aniamtion-key-1">
                 <img src="<?= $site ?>assets/img/elements/elements11.svg" alt="" class="elements11">
@@ -748,7 +967,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
         </div>
       </div>
     </div>
-  </div>
+  </section>
   <!--===== HERO AREA ENDS =======-->
 
   <!--===== QUICK UTILITIES COMMAND CENTER =======-->
@@ -795,577 +1014,322 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
     </div>
   </div>
 
-  <!--===== SLIDER AREA STARTS =======-->
-  <section class="slider5-section-area">
-    <div class="container">
-      <!-- SEO Heading -->
-      <div class="row">
-        <div class="col-lg-12 text-center mb-4">
-          <h2>Custom Software Development, Web Design &amp; Digital Engineering Services</h2>
-          <p>We engineer scalable custom software, bespoke UI/UX web designs, enterprise CRM portals, AI automations, and search engine dominance across Delhi NCR, India, and globally.</p>
-        </div>
+  <!--===== SERVICE MARQUEE =======-->
+  <nav class="hw-marquee-area" aria-label="Popular services">
+    <div class="hw-marquee">
+      <div class="hw-marquee-track">
+          <ul class="hw-marquee-group">
+            <li><a href="<?= $site ?>service/website-design-development/"><i class="fa-solid fa-asterisk"></i> Website Design</a></li>
+            <li><a href="<?= $site ?>service/e-commerce-website-development/"><i class="fa-solid fa-asterisk"></i> E-Commerce Development</a></li>
+            <li><a href="<?= $site ?>service/wordpress-website-development/"><i class="fa-solid fa-asterisk"></i> WordPress Development</a></li>
+            <li><a href="<?= $site ?>service/mobile-app-development-services/"><i class="fa-solid fa-asterisk"></i> Mobile App Development</a></li>
+            <li><a href="<?= $site ?>crm-development-india/"><i class="fa-solid fa-asterisk"></i> Custom CRM Software</a></li>
+            <li><a href="<?= $site ?>ai-integration-services/"><i class="fa-solid fa-asterisk"></i> AI &amp; Workflow Automation</a></li>
+          </ul>
+          <ul class="hw-marquee-group" aria-hidden="true">
+            <li><a href="<?= $site ?>service/website-design-development/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Website Design</a></li>
+            <li><a href="<?= $site ?>service/e-commerce-website-development/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> E-Commerce Development</a></li>
+            <li><a href="<?= $site ?>service/wordpress-website-development/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> WordPress Development</a></li>
+            <li><a href="<?= $site ?>service/mobile-app-development-services/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Mobile App Development</a></li>
+            <li><a href="<?= $site ?>crm-development-india/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Custom CRM Software</a></li>
+            <li><a href="<?= $site ?>ai-integration-services/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> AI &amp; Workflow Automation</a></li>
+          </ul>
       </div>
+    </div>
+    <div class="hw-marquee hw-marquee-rev">
+      <div class="hw-marquee-track">
+          <ul class="hw-marquee-group">
+            <li><a href="<?= $site ?>seo-services-india/"><i class="fa-solid fa-asterisk"></i> Local SEO Services</a></li>
+            <li><a href="<?= $site ?>service/search-engine-optimization/"><i class="fa-solid fa-asterisk"></i> Search Engine Optimization</a></li>
+            <li><a href="<?= $site ?>ads-management-india/"><i class="fa-solid fa-asterisk"></i> Google &amp; Meta Ads</a></li>
+            <li><a href="<?= $site ?>service/website-redesign/"><i class="fa-solid fa-asterisk"></i> Website Redesign</a></li>
+            <li><a href="<?= $site ?>service/website-maintenance-support/"><i class="fa-solid fa-asterisk"></i> Website Maintenance</a></li>
+            <li><a href="<?= $site ?>api-integration-services-india/"><i class="fa-solid fa-asterisk"></i> API Integrations</a></li>
+          </ul>
+          <ul class="hw-marquee-group" aria-hidden="true">
+            <li><a href="<?= $site ?>seo-services-india/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Local SEO Services</a></li>
+            <li><a href="<?= $site ?>service/search-engine-optimization/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Search Engine Optimization</a></li>
+            <li><a href="<?= $site ?>ads-management-india/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Google &amp; Meta Ads</a></li>
+            <li><a href="<?= $site ?>service/website-redesign/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Website Redesign</a></li>
+            <li><a href="<?= $site ?>service/website-maintenance-support/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> Website Maintenance</a></li>
+            <li><a href="<?= $site ?>api-integration-services-india/" tabindex="-1"><i class="fa-solid fa-asterisk"></i> API Integrations</a></li>
+          </ul>
+      </div>
+    </div>
+  </nav>
 
-      <div class="row">
-        <div class="col-lg-12">
-          <!-- First Slider -->
-          <div class="slider-all-boxarea">
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/website-design-development/" title="Professional Website Design Services">
-                  Website Design Services
-                </a>
-              </div>
-              <div class="img1 reveal">
-                <img src="<?= $site ?>assets/img/all-images/brand-img2.png" alt="Custom website design services by NikhilWorks">
-              </div>
-            </div>
+  <!--===== WHO WE ARE / ABOUT SECTION =======-->
+  <section class="hw-about sp1" id="about-nikhilworks" aria-labelledby="hw-about-title">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <!-- Left Content -->
+        <div class="col-lg-6">
+          <p class="hw-eyebrow" data-aos="fade-up">Who we are</p>
+          <h2 id="hw-about-title" class="hw-h2" data-aos="fade-up">About NikhilWorks: a web development &amp; digital marketing studio in New Delhi</h2>
+          <p class="hw-about-text" data-aos="fade-up" data-aos-duration="1000">
+            NikhilWorks was started in August 2022 by <a href="<?= $site ?>about/">Nikhil Gupta</a>, a full-stack developer and designer from Karampura, New Delhi. We design and build websites, web apps, CRMs and mobile apps, and then help them earn customers through SEO, Google Ads and Meta Ads.
+          </p>
+          <p class="hw-about-text" data-aos="fade-up" data-aos-duration="1100">
+            Small businesses, startups and agencies hire us when they want one team for the whole job: design, code, launch and growth. Every project is built mobile-first, tuned for Core Web Vitals and set up with clean schema markup, so it is ready to rank from day one.
+          </p>
 
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>crm-development-india/" title="Custom Software & CRM Development">
-                  Custom Software Development
-                </a>
-              </div>
-              <div class="img1 reveal">
-                <img src="<?= $site ?>assets/img/all-images/brand-img5.png" alt="Custom software and CRM development">
-              </div>
-            </div>
+          <!-- Interactive "how we work" steps -->
+          <ol class="hw-steps" data-aos="fade-up" data-aos-duration="1200">
+            <li class="hw-step is-active">
+              <button type="button" class="hw-step-btn" aria-expanded="true">
+                <span class="hw-step-num">01</span>
+                <span class="hw-step-title">Plan</span>
+              </button>
+              <p class="hw-step-body">We start with your goals, your customers and your competitors, then fix the pages, features and keywords before any design work.</p>
+            </li>
+            <li class="hw-step">
+              <button type="button" class="hw-step-btn" aria-expanded="false">
+                <span class="hw-step-num">02</span>
+                <span class="hw-step-title">Design &amp; build</span>
+              </button>
+              <p class="hw-step-body">Custom design and clean code in PHP, Laravel, React or WordPress. You see the work as it takes shape and can give feedback at every stage.</p>
+            </li>
+            <li class="hw-step">
+              <button type="button" class="hw-step-btn" aria-expanded="false">
+                <span class="hw-step-num">03</span>
+                <span class="hw-step-title">Launch</span>
+              </button>
+              <p class="hw-step-body">Speed, mobile and on-page SEO checks before go-live, with an XML sitemap and schema markup in place. Every project includes a 30 to 90-day bug-free warranty.</p>
+            </li>
+            <li class="hw-step">
+              <button type="button" class="hw-step-btn" aria-expanded="false">
+                <span class="hw-step-num">04</span>
+                <span class="hw-step-title">Grow</span>
+              </button>
+              <p class="hw-step-body">Ongoing <a href="<?= $site ?>seo-services-india/">SEO</a>, <a href="<?= $site ?>ads-management-india/">Google &amp; Meta Ads</a> and <a href="<?= $site ?>service/website-maintenance-support/">maintenance</a> so the site keeps bringing in leads after launch.</p>
+            </li>
+          </ol>
 
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>ai-integration-services/" title="AI Integration & Workflow Automation">
-                  AI &amp; Workflow Automations
-                </a>
-              </div>
-              <div class="img1 reveal">
-                <img src="<?= $site ?>assets/img/all-images/brand-img1.png" alt="AI integration services">
-              </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/search-engine-optimization/" title="Affordable SEO Services">
-                  SEO &amp; Growth Services
-                </a>
-              </div>
-              <div class="img1 reveal">
-                <img src="<?= $site ?>assets/img/all-images/brand-img3.png" alt="SEO optimization services for business growth">
-              </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/e-commerce-website-development/" title="Ecommerce Website Development">
-                  Ecommerce Development
-                </a>
-              </div>
-              <div class="img1 reveal">
-                <img src="<?= $site ?>assets/img/all-images/brand-img1.png" alt="Ecommerce website development solutions in India">
-              </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/wordpress-website-development/" title="Hire WordPress Developer">
-                  WordPress Development
-                </a>
-              </div>
-              <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/brand-img2.png" alt="WordPress website development services">
-              </div>
-            </div>
+          <div class="hw-about-btns" data-aos="fade-up" data-aos-duration="1300">
+            <a href="<?= $site ?>about/" class="header-btn11">More About Us <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="<?= $site ?>case-studies/" class="hw-link-arrow">See case studies <i class="fa-solid fa-arrow-right"></i></a>
           </div>
+        </div>
 
-          <!-- Second Slider -->
-          <div class="slider-all-boxarea2">
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/website-redesign/" title="Website Redesign Services in Delhi NCR">
-                  Website Redesign
-                </a>
+        <!-- Right: founder card -->
+        <div class="col-lg-6">
+          <div class="hw-founder-wrap" data-aos="fade-left" data-aos-duration="1000">
+            <div class="hw-float hw-float-1" aria-hidden="true"><i class="fa-solid fa-gauge-high"></i> Core Web Vitals ready</div>
+            <div class="hw-float hw-float-2" aria-hidden="true"><i class="fa-solid fa-code"></i> 100% code ownership</div>
+            <div class="hw-founder" id="hw-founder">
+              <div class="hw-founder-top">
+                <?php if ($homeFounderPhoto): ?>
+                  <img src="<?= $homeFounderPhoto ?>" alt="Nikhil Gupta, founder of NikhilWorks" class="hw-avatar" width="76" height="76" loading="lazy">
+                <?php else: ?>
+                  <div class="hw-avatar" aria-hidden="true">NG</div>
+                <?php endif; ?>
+                <div>
+                  <p class="hw-founder-name">Nikhil Gupta</p>
+                  <p class="hw-founder-role">Founder &amp; Lead Developer, NikhilWorks</p>
+                  <p class="hw-founder-loc"><i class="fa-solid fa-location-dot"></i> Karampura, New Delhi</p>
+                </div>
               </div>
-              <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/brand-img4.png" alt="Modern website redesign services for better UX and SEO">
+              <div class="hw-founder-stats">
+                <div><strong><span class="hw-count" data-count="<?= (int) $projectCount ?>"><?= (int) $projectCount ?></span>+</strong><span>Projects</span></div>
+                <div><strong><span class="hw-count" data-count="<?= (int) $yearsExperience ?>"><?= (int) $yearsExperience ?></span>+</strong><span>Years</span></div>
+                <div><strong><?= htmlspecialchars((string) $avgRating) ?><i class="fa-solid fa-star"></i></strong><span><?= (int) $totalReviews ?> reviews</span></div>
               </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>crm-development-india/" title="Custom CRM Development Services">
-                  Custom CRM Portals
-                </a>
-              </div>
-              <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/brand-img5.png" alt="Custom CRM development in India">
-              </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/website-design-development/" title="Web Development Company in Delhi NCR">
-                  Web Development
-                </a>
-              </div>
-              <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/brand-img6.png" alt="Full stack web development services in India">
-              </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>service/website-design-development/" title="Responsive Web Design Services in India">
-                  Responsive Web Design
-                </a>
-              </div>
-              <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/brand-img7.png" alt="Mobile friendly responsive website design services">
-              </div>
-            </div>
-
-            <div class="slider-boxarea">
-              <div class="content">
-                <a href="<?= $site ?>seo-services-india/" title="Local SEO Services for Delhi Businesses">
-                  Local SEO Services
-                </a>
-              </div>
-              <div class="img1">
-                <img src="<?= $site ?>assets/img/all-images/brand-img8.png" alt="Local SEO services to rank your business in Google Maps">
-              </div>
+              <p class="hw-founder-label">What we work with</p>
+              <ul class="hw-chips">
+                <li>PHP 8</li><li>Laravel</li><li>React</li><li>Node.js</li><li>MySQL</li><li>WordPress</li><li>Flutter</li><li>Google Ads</li><li>Meta Ads</li><li>Search Console</li><li>n8n</li>
+              </ul>
+              <a class="hw-founder-cta" href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20to%20discuss%20a%20project" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Talk to Nikhil directly</a>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-  <!--===== SLIDER AREA ENDS =======-->
 
-  <!--===== WHO WE ARE / ABOUT SECTION =======-->
-  <div class="testimonial4-section-area sp1">
+  <!--===== SERVICES =======-->
+  <section class="hw-services sp1" id="services" aria-labelledby="hw-services-title">
     <div class="container">
-      <div class="row align-items-center">
-        <!-- Left Content -->
-        <div class="col-lg-6">
-          <div class="about-header heading8">
-            <h5 data-aos="fade-up" data-aos-duration="800">Who We Are</h5>
-            <h2 class="text-anime-style-1">About <span>NikhilWorks <img src="<?= $site ?>assets/img/elements/line-img1.png" alt=""></span></h2>
-            <div class="space10 d-lg-block d-none"></div>
-            <p data-aos="fade-up" data-aos-duration="1000">
-              NikhilWorks is a premier freelance web design and custom software development studio founded by <strong>Nikhil Gupta</strong>, a Top Full-Stack Freelance Developer &amp; UI/UX Designer dedicated to engineering high-converting, scalable digital platforms.
-            </p>
-            <p data-aos="fade-up" data-aos-duration="1100">
-              With <strong>proven hands-on experience since August 2022</strong>, we bridge the gap between creative visual web design and complex backend software engineering—building custom web applications, enterprise CRM systems, 24/7 AI chatbots, and Google #1 SEO architectures.
-            </p>
-
-            <div class="space20"></div>
-
-            <div class="works-content-box" data-aos="fade-up" data-aos-duration="1200">
-              <div class="icons"><i class="fa-solid fa-code" style="font-size:22px; color:#104041;"></i></div>
-              <div class="content">
-                <a href="<?= $site ?>services/">Custom Software &amp; Full-Stack Web Development</a>
-                <p>Full-stack software engineering using <strong>PHP 8.2, Laravel, MERN Stack (React, Node.js, Express, MongoDB)</strong>, and custom SQL database architectures designed for speed, security, and scale.</p>
-              </div>
-            </div>
-
-            <div class="space16"></div>
-
-            <div class="works-content-box" data-aos="fade-up" data-aos-duration="1250">
-              <div class="icons"><i class="fa-solid fa-palette" style="font-size:22px; color:#104041;"></i></div>
-              <div class="content">
-                <a href="<?= $site ?>service/website-design-development/">Bespoke Web Design &amp; UI/UX Conversion</a>
-                <p>Creative web design crafted with clean semantic code, sub-second 95+ PageSpeed scores, mobile-first responsiveness, and intuitive customer funnels that convert visitors into revenue.</p>
-              </div>
-            </div>
-
-            <div class="space16"></div>
-
-            <div class="works-content-box" data-aos="fade-up" data-aos-duration="1300">
-              <div class="icons"><i class="fa-solid fa-brain" style="font-size:22px; color:#104041;"></i></div>
-              <div class="content">
-                <a href="<?= $site ?>ai-integration-services/">AI Integration &amp; Workflow Automations</a>
-                <p>Integrate <strong>Google Gemini, OpenAI GPT-4o, RAG vector search, and n8n automations</strong> to eliminate manual operational friction.</p>
-              </div>
-            </div>
-
-            <div class="space16"></div>
-
-            <div class="works-content-box" data-aos="fade-up" data-aos-duration="1400">
-              <div class="icons"><i class="fa-solid fa-chart-line" style="font-size:22px; color:#104041;"></i></div>
-              <div class="content">
-                <a href="<?= $site ?>seo-services-india/">SEO &amp; Growth Strategy</a>
-                <p>Strong focus on <strong>Google rankings, organic traffic, and technical schema SEO</strong> to help brands scale visibility and qualified leads consistently.</p>
-              </div>
-            </div>
-
-            <div class="space32"></div>
-
-            <div class="btn-area1" data-aos="fade-up" data-aos-duration="1500">
-              <a href="<?= $site ?>about/" class="header-btn11">More About Me <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Images with Animation -->
-        <div class="col-lg-6">
-          <div class="about-all-images-area">
-            <img src="<?= $site ?>assets/img/elements/elements12.png" alt="" class="elements12 keyframe5">
-            <img src="<?= $site ?>assets/img/elements/elements13.png" alt="" class="elements13 keyframe5">
-            <div class="row">
-              <div class="col-lg-6 col-md-6">
-                <div class="img1 image-anime">
-                  <div class="space100"></div>
-                  <img src="<?= $site ?>assets/img/all-images/about-img6.png" alt="Web Development Projects">
-                </div>
-              </div>
-              <div class="col-lg-6 col-md-6">
-                <div class="img2 image-anime">
-                  <img src="<?= $site ?>assets/img/all-images/about-img5.png" alt="SEO Services Delhi NCR">
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!--===== WHAT I OFFER / SERVICES TABS =======-->
-  <div class="case1-section-area sp1 bg2">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12 m-auto">
-          <div class="case-header-area heading2 text-center">
-            <h2 class="text-anime-style-3">What I Offer</h2>
-            <h3>Custom Software Development &amp; Web Design Solutions</h3>
-            <h5>From bespoke UI/UX design to enterprise software architecture, we deliver full-cycle digital engineering with 100% code ownership.</h5>
-          </div>
-        </div>
+      <div class="hw-services-head text-center" data-aos="fade-up">
+        <p class="hw-eyebrow">What we do</p>
+        <h2 id="hw-services-title" class="hw-h2">Our services: websites, apps, SEO and Google &amp; Meta Ads</h2>
+        <p class="hw-services-intro">From a first business website to a custom CRM or mobile app, we design, build and market it in-house. Looking for someone local? See our <a href="<?= $site ?>web-designer-delhi/">web designer in Delhi</a> page, or <a href="<?= $site ?>web-developer-india/">web development across India</a>.</p>
       </div>
 
-      <!-- Service Categories Tabs -->
-      <div class="row mb-5">
-        <div class="col-lg-12 text-center">
-          <div class="d-inline-flex flex-wrap gap-2 justify-content-center">
-            <button class="service-tab-btn active" onclick="switchServiceCategory('software-dev', this)">
-              <i class="fa-solid fa-code me-1"></i> Custom Software Development
-            </button>
-            <button class="service-tab-btn" onclick="switchServiceCategory('web-design', this)">
-              <i class="fa-solid fa-paintbrush me-1"></i> Web Design &amp; UI/UX
-            </button>
-            <button class="service-tab-btn" onclick="switchServiceCategory('ai-auto', this)">
-              <i class="fa-solid fa-robot me-1"></i> AI &amp; Automations
-            </button>
-            <button class="service-tab-btn" onclick="switchServiceCategory('digital-mktg', this)">
-              <i class="fa-solid fa-chart-line me-1"></i> SEO &amp; Growth
-            </button>
-          </div>
-        </div>
+      <div class="hw-filter" role="group" aria-label="Filter services" data-aos="fade-up">
+        <button type="button" class="hw-filter-btn is-active" data-filter="all" aria-pressed="true"><i class="fa-solid fa-layer-group"></i> All services <span class="hw-filter-count">12</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="web" aria-pressed="false"><i class="fa-solid fa-display"></i> Websites <span class="hw-filter-count">5</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="apps" aria-pressed="false"><i class="fa-solid fa-mobile-screen"></i> Apps &amp; Software <span class="hw-filter-count">4</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="growth" aria-pressed="false"><i class="fa-solid fa-chart-line"></i> SEO &amp; Ads <span class="hw-filter-count">2</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="ai" aria-pressed="false"><i class="fa-solid fa-robot"></i> AI &amp; Automation <span class="hw-filter-count">1</span></button>
       </div>
 
-      <!-- Tab 1: Custom Software Development Services -->
-      <div class="service-tab-panel" id="software-dev">
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card" data-aos="fade-up">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-database fa-2x"></i></div>
-                <div class="service-experience"><span>Enterprise Grade</span></div>
-              </div>
-              <h3 class="fw-bold">Custom Software &amp; CRM Systems</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Tailored Business Automation</p>
-              <p class="text-muted small">Bespoke software applications, automated lead pipelines, customer dashboards, and inventory/accounting workflows with zero licensing lock-in.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Multi-Role RBAC Permissions</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Clean PHP 8.2 &amp; MySQL Core</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Automated Invoicing &amp; Quotations</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>crm-development-india/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
+      <p class="hw-swipe-hint" style="display:none">Swipe to see more <i class="fa-solid fa-arrow-right"></i></p>
+      <div class="row g-4 hw-svc-grid" id="hw-svc-grid">
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="web">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-palette"></i></span><span class="hw-svc-tag">Most popular</span></div>
+            <h3><a href="<?= $site ?>service/website-design-development/">Website Design &amp; Development</a></h3>
+            <p>Custom, mobile-first business websites that load fast and turn visitors into calls, WhatsApp chats and enquiries.</p>
+            <ul class="hw-svc-points"><li>Responsive on every device</li><li>Core Web Vitals tuned</li><li>Clean HTML5, PHP &amp; CSS</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/website-design-development/" class="hw-link-arrow" aria-label="Learn more about Website Design and Development">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-laptop-code fa-2x"></i></div>
-                <div class="service-experience"><span>Full-Stack SaaS</span></div>
-              </div>
-              <h3 class="fw-bold">Full-Stack SaaS &amp; Web Apps</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Modern React &amp; Laravel</p>
-              <p class="text-muted small">Scalable web applications built using React.js, Next.js, Node.js, and Laravel. Secure authentication, RESTful APIs, and fast database queries.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> MERN &amp; Laravel Engineering</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Secure JWT &amp; OAuth 2.0 Auth</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Sub-Second Response Times</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>service/laravel/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="web">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-cart-shopping"></i></span><span class="hw-svc-tag">Sell online</span></div>
+            <h3><a href="<?= $site ?>service/e-commerce-website-development/">E-Commerce Website Development</a></h3>
+            <p>Online stores with Razorpay, Stripe and Cashfree payments, stock control and instant WhatsApp order alerts.</p>
+            <ul class="hw-svc-points"><li>Payment gateway setup</li><li>Abandoned cart recovery</li><li>WhatsApp &amp; SMS order sync</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/e-commerce-website-development/" class="hw-link-arrow" aria-label="Learn more about E-Commerce Website Development">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
             </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-network-wired fa-2x"></i></div>
-                <div class="service-experience"><span>Seamless Sync</span></div>
-              </div>
-              <h3 class="fw-bold">API &amp; Backend Integrations</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Enterprise Ecosystems</p>
-              <p class="text-muted small">Connect web platforms with Razorpay, Stripe, WhatsApp Cloud API, Shiprocket logistics, CRM webhooks, and third-party cloud services.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Payment Gateway Integrations</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> WhatsApp Cloud API Webhooks</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Custom Middleware &amp; ETL</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>api-integration-services-india/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="web">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-brands fa-wordpress"></i></span><span class="hw-svc-tag">CMS</span></div>
+            <h3><a href="<?= $site ?>service/wordpress-website-development/">WordPress Development</a></h3>
+            <p>Custom WordPress themes without slow page-builder bloat, so you can edit pages, blogs and offers yourself.</p>
+            <ul class="hw-svc-points"><li>Custom theme</li><li>WooCommerce setup</li><li>Security &amp; speed hardening</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/wordpress-website-development/" class="hw-link-arrow" aria-label="Learn more about WordPress Development">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
             </div>
-          </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="web">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="hw-svc-tag">Upgrade</span></div>
+            <h3><a href="<?= $site ?>service/website-redesign/">Website Redesign</a></h3>
+            <p>Turn a slow, outdated site into a modern, responsive one while keeping the URLs and rankings you already have.</p>
+            <ul class="hw-svc-points"><li>Modern UI &amp; typography</li><li>SEO-safe migration</li><li>Faster load times</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/website-redesign/" class="hw-link-arrow" aria-label="Learn more about Website Redesign">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="web">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-shield-halved"></i></span><span class="hw-svc-tag">Peace of mind</span></div>
+            <h3><a href="<?= $site ?>service/website-maintenance-support/">Website Maintenance</a></h3>
+            <p>Uptime checks, regular backups, security patches and updates, with a developer you can reach directly.</p>
+            <ul class="hw-svc-points"><li>Backups &amp; updates</li><li>Security patches</li><li>Direct developer support</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/website-maintenance-support/" class="hw-link-arrow" aria-label="Learn more about Website Maintenance">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="apps">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-mobile-screen"></i></span><span class="hw-svc-tag">Android &amp; iOS</span></div>
+            <h3><a href="<?= $site ?>service/mobile-app-development-services/">Mobile App Development</a></h3>
+            <p>Android and iOS apps built with Flutter, connected to your website, admin panel and payment gateway.</p>
+            <ul class="hw-svc-points"><li>Cross-platform Flutter</li><li>Admin panel included</li><li>Payment &amp; API integration</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/mobile-app-development-services/" class="hw-link-arrow" aria-label="Learn more about Mobile App Development">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="apps">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-database"></i></span><span class="hw-svc-tag">Business software</span></div>
+            <h3><a href="<?= $site ?>crm-development-india/">Custom CRM &amp; Software</a></h3>
+            <p>CRM, ERP, lead pipelines, invoicing and dashboards built for how your team works, with no licence lock-in.</p>
+            <ul class="hw-svc-points"><li>Role-based access</li><li>Automated invoices &amp; quotes</li><li>PHP 8 &amp; MySQL core</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>crm-development-india/" class="hw-link-arrow" aria-label="Learn more about Custom CRM and Software">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="apps">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-laptop-code"></i></span><span class="hw-svc-tag">Full-stack</span></div>
+            <h3><a href="<?= $site ?>service/laravel/">SaaS &amp; Web Applications</a></h3>
+            <p>Scalable web apps in Laravel, React, Next.js and Node.js with secure login, REST APIs and fast databases.</p>
+            <ul class="hw-svc-points"><li>MERN &amp; Laravel</li><li>JWT &amp; OAuth 2.0 login</li><li>Fast database queries</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>service/laravel/" class="hw-link-arrow" aria-label="Learn more about SaaS and Web Applications">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="apps">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-network-wired"></i></span><span class="hw-svc-tag">Integrations</span></div>
+            <h3><a href="<?= $site ?>api-integration-services-india/">API &amp; Payment Integrations</a></h3>
+            <p>Connect your site to Razorpay, Stripe, WhatsApp Cloud API, Shiprocket, CRMs and other cloud services.</p>
+            <ul class="hw-svc-points"><li>Payment gateways</li><li>WhatsApp Cloud API</li><li>Custom webhooks</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>api-integration-services-india/" class="hw-link-arrow" aria-label="Learn more about API and Payment Integrations">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="growth">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span><span class="hw-svc-tag">Organic leads</span></div>
+            <h3><a href="<?= $site ?>seo-services-india/">SEO Services</a></h3>
+            <p>Technical, on-page and local SEO, schema markup and Google Maps optimization to win organic leads.</p>
+            <ul class="hw-svc-points"><li>Technical &amp; on-page SEO</li><li>Local &amp; Maps ranking</li><li>Keyword research</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>seo-services-india/" class="hw-link-arrow" aria-label="Learn more about SEO Services">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="growth">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-bullhorn"></i></span><span class="hw-svc-tag">Paid growth</span></div>
+            <h3><a href="<?= $site ?>ads-management-india/">Google Ads &amp; Meta Ads</a></h3>
+            <p>Search, Facebook and Instagram campaigns with GTM conversion tracking and negative keywords to cut wasted spend.</p>
+            <ul class="hw-svc-points"><li>Google Search Ads</li><li>Facebook &amp; Instagram Ads</li><li>Conversion tracking</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>ads-management-india/" class="hw-link-arrow" aria-label="Learn more about Google Ads and Meta Ads">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="ai">
+          <article class="hw-svc">
+            <div class="hw-svc-top"><span class="hw-svc-icon"><i class="fa-solid fa-robot"></i></span><span class="hw-svc-tag">AI</span></div>
+            <h3><a href="<?= $site ?>ai-integration-services/">AI Chatbots &amp; Automations</a></h3>
+            <p>Website and WhatsApp chatbots trained on your FAQs, plus n8n and Zapier workflows that handle lead follow-up and CRM sync.</p>
+            <ul class="hw-svc-points"><li>Website &amp; WhatsApp bots</li><li>RAG with source citations</li><li>n8n &amp; Zapier workflows</li></ul>
+            <div class="hw-svc-actions">
+              <a href="<?= $site ?>ai-integration-services/" class="hw-link-arrow" aria-label="Learn more about AI Chatbots and Automations">Learn more <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="<?= $site ?>contact/" class="hw-svc-quote">Get a quote</a>
+            </div>
+          </article>
         </div>
       </div>
 
-      <!-- Tab 2: Web Design & Development Services -->
-      <div class="service-tab-panel d-none" id="web-design">
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card" data-aos="fade-up">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-palette fa-2x"></i></div>
-                <div class="service-experience"><span>Since Aug 2022</span></div>
-              </div>
-              <h3 class="fw-bold">Website Design &amp; Development</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Simple, Clean &amp; Effective</p>
-              <p class="text-muted small">Custom website design using modern technologies. Responsive, user-friendly websites that convert visitors into paying clients.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Responsive on All Devices</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Sub-Second 95+ PageSpeed</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Clean HTML5, PHP &amp; CSS</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>service/website-design-development/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-cart-shopping fa-2x"></i></div>
-                <div class="service-experience"><span>Since Aug 2022</span></div>
-              </div>
-              <h3 class="fw-bold">E-Commerce Solutions</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Sell Online Successfully</p>
-              <p class="text-muted small">Online stores with Razorpay, Stripe, and Cashfree gateways, inventory controls, and instant WhatsApp order alerts.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Payment Gateway Integration</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Abandoned Cart Recovery</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> WhatsApp &amp; SMS Order Sync</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>service/e-commerce-website-development/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card" data-aos="fade-up" data-aos-delay="200">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-brands fa-wordpress fa-2x"></i></div>
-                <div class="service-experience"><span>Since Aug 2022</span></div>
-              </div>
-              <h3 class="fw-bold">WordPress &amp; Headless CMS</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Powerful CMS Solutions</p>
-              <p class="text-muted small">Custom WordPress websites engineered without slow page-builder bloat. Easily manage content, blogs, and landing pages.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Custom Theme Architecture</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> WooCommerce Setup</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Security &amp; Speed Hardening</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>service/wordpress-website-development/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-              <p class="text-muted small">Custom WordPress websites engineered without slow page-builder bloat. Easily manage content, blogs, and landing pages.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Custom Theme Architecture</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> WooCommerce Setup</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Security &amp; Speed Hardening</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>contact/" class="btn-card-action">Get Quote</a>
-                <a href="<?= $site ?>service/wordpress-website-development/" class="btn btn-outline-dark btn-sm rounded-3">Details</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 2: AI & Automations -->
-      <div class="service-tab-panel d-none" id="ai-auto">
-        <div class="row g-4">
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-comments fa-2x text-primary"></i></div>
-                <div class="service-experience"><span>Next-Gen AI</span></div>
-              </div>
-              <h3 class="fw-bold">24/7 AI Smart Chatbots</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Instant Customer Support</p>
-              <p class="text-muted small">Custom conversational AI assistants trained on your company FAQs, service catalog, and documentation with WhatsApp API sync.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Website &amp; WhatsApp Integration</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Multi-Lingual Intelligence</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Seamless Live Human Handover</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>ai-integration-services/" class="btn-card-action">Explore AI Bot</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-diagram-project fa-2x text-success"></i></div>
-                <div class="service-experience"><span>Zero Hallucination</span></div>
-              </div>
-              <h3 class="fw-bold">RAG Vector Search</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Enterprise Knowledge Search</p>
-              <p class="text-muted small">Connect your private company PDFs, databases, and catalogs using Pinecone and pgvector embeddings for factual Q&amp;A.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Pinecone &amp; ChromaDB Embeddings</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Exact Source Citations</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Sub-Second Retrieval Latency</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>ai-integration-services/" class="btn-card-action">Explore RAG</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-gears fa-2x text-warning"></i></div>
-                <div class="service-experience"><span>Zero-Click Ops</span></div>
-              </div>
-              <h3 class="fw-bold">n8n &amp; Zapier Automations</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Business Workflow Automation</p>
-              <p class="text-muted small">Automated lead qualification, CRM syncing, webhook triggers, and automated document parsing without manual overhead.</p>
-              <ul class="service-features list-unstyled mb-4">
-                <li><i class="fa-solid fa-check text-success me-2"></i> Self-Hosted n8n Architecture</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> Automated Lead Qualification</li>
-                <li><i class="fa-solid fa-check text-success me-2"></i> CRM &amp; Accounting Synchronization</li>
-              </ul>
-              <div class="mt-auto d-flex gap-2">
-                <a href="<?= $site ?>ai-integration-services/" class="btn-card-action">Explore Workflows</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Digital Marketing Services -->
-      <div class="service-tab-panel d-none" id="digital-mktg">
-        <div class="row g-4">
-          <div class="col-lg-6 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart fa-2x"></i></div>
-                <div class="service-experience"><span>Rank #1 Google</span></div>
-              </div>
-              <h3 class="fw-bold">Technical &amp; Local SEO</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Rank Higher, Get Organic Leads</p>
-              <p class="text-muted small">Comprehensive on-page audits, schema markup, Google Maps 3-Pack optimization, and high-intent keyword clustering.</p>
-              <div class="mt-auto">
-                <a href="<?= $site ?>seo-services-india/" class="btn-card-action">Explore SEO</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-bullhorn fa-2x"></i></div>
-                <div class="service-experience"><span>High ROI Ads</span></div>
-              </div>
-              <h3 class="fw-bold">Google &amp; Meta Ads Management</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Paid Traffic &amp; Lead Funnels</p>
-              <p class="text-muted small">Targeted search ads, conversion tracking, GTM event setup, and negative keyword filtering to maximize return on ad spend.</p>
-              <div class="mt-auto">
-                <a href="<?= $site ?>ads-management-india/" class="btn-card-action">Explore Ads</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 4: Design & Branding Services -->
-      <div class="service-tab-panel d-none" id="design-brand">
-        <div class="row g-4">
-          <div class="col-lg-6 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles fa-2x"></i></div>
-                <div class="service-experience"><span>UI/UX Upgrade</span></div>
-              </div>
-              <h3 class="fw-bold">Website Redesign &amp; UI Overhaul</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Modernize Your Digital Presence</p>
-              <p class="text-muted small">Revamp slow, outdated websites into sleek, responsive experiences with contemporary typography and micro-interactions.</p>
-              <div class="mt-auto">
-                <a href="<?= $site ?>service/website-redesign/" class="btn-card-action">Explore Redesign</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-6 col-md-6">
-            <div class="service-card">
-              <div class="d-flex justify-content-between align-items-center mb-3">
-                <div class="service-icon"><i class="fa-solid fa-shield-halved fa-2x"></i></div>
-                <div class="service-experience"><span>24/7 SLA</span></div>
-              </div>
-              <h3 class="fw-bold">Website Maintenance &amp; SLA</h3>
-              <p class="text-uppercase small fw-bold" style="color:#104041;">Zero Downtime &amp; Backups</p>
-              <p class="text-muted small">Proactive uptime checks, weekly backups, security patches, plugin updates, and direct developer support retainers.</p>
-              <div class="mt-auto">
-                <a href="<?= $site ?>service/website-maintenance-support/" class="btn-card-action">Explore Maintenance</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-5" data-aos="fade-up">
+      <div class="hw-services-foot" data-aos="fade-up">
+        <p>Not sure what you need? <a href="<?= $site ?>website-cost-calculator/">Estimate your project cost</a> or <a href="<?= $site ?>contact/">tell us about it</a> and we will suggest the right plan.</p>
         <a href="<?= $site ?>services/" class="header-btn11">View All Services <i class="fa-solid fa-arrow-right"></i></a>
       </div>
     </div>
-  </div>
+  </section>
 
   <!--===== PORTFOLIO & REAL CASE STUDIES =======-->
   <div class="portfolio-section-area sp2">
     <div class="container">
-      <div class="row align-items-center mb-5">
-        <div class="col-lg-5">
-          <div class="portfolio-header heading8">
-            <h5 data-aos="fade-up" data-aos-duration="800">My Work</h5>
-            <h2 class="text-anime-style-1">See What <span>I've Built <img src="<?= $site ?>assets/img/elements/line-img1.png" alt=""></span></h2>
-            <div class="space10"></div>
-            <p data-aos="fade-up" data-aos-duration="1000">Real, live client websites engineered with high speed, clean code, and search visibility.</p>
+      <div class="row align-items-end mb-5 g-4">
+        <div class="col-lg-7">
+          <div class="hw-sec-head text-start" data-aos="fade-up">
+            <p class="hw-eyebrow">Our work</p>
+            <h2 class="hw-h2">Websites and apps we have built</h2>
+            <p class="hw-sec-intro">Live client projects from healthcare, e-commerce, education and retail, built for speed, clean code and search visibility.</p>
           </div>
         </div>
-        <div class="col-lg-7 text-lg-end" data-aos="fade-up">
+        <div class="col-lg-5 text-lg-end" data-aos="fade-up">
           <a href="<?= $site ?>portfolio/" class="header-btn11">See All Projects <i class="fa-solid fa-arrow-right"></i></a>
         </div>
       </div>
@@ -1382,7 +1346,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               </div>
             </div>
             <div class="project-info p-3">
-              <h4 class="fw-bold mb-1" style="color:#104041;">Rejuvenate Digital Health</h4>
+              <h3 class="hw-proj-title">Rejuvenate Digital Health</h3>
               <p class="text-muted small mb-2">Digital Healthcare &amp; Consultation</p>
               <p class="text-secondary small mb-3">Online appointment booking, service showcases, and patient intake forms.</p>
               <button class="details-btn btn btn-sm btn-light border" data-project="restaurant">
@@ -1402,7 +1366,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               </a>
             </div>
             <div class="project-info p-3">
-              <h4 class="fw-bold mb-1" style="color:#104041;">PrintMont.com</h4>
+              <h3 class="hw-proj-title">PrintMont.com</h3>
               <p class="text-muted small mb-2">Enterprise Custom E-Commerce Ecosystem</p>
               <p class="text-secondary small mb-3">Custom merchandise, bulk corporate ordering, automated GST billing &amp; sub-1.2s LCP.</p>
               <a href="https://printmont.com/" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:#104041;">
@@ -1422,7 +1386,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               </a>
             </div>
             <div class="project-info p-3">
-              <h4 class="fw-bold mb-1" style="color:#104041;">MarketMindInsight.com</h4>
+              <h3 class="hw-proj-title">MarketMindInsight.com</h3>
               <p class="text-muted small mb-2">Business Intelligence Dashboard</p>
               <p class="text-secondary small mb-3">Data analytics dashboard, financial calculators, and lead management.</p>
               <a href="https://marketmindinsight.com/" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:#104041;">
@@ -1442,7 +1406,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               </a>
             </div>
             <div class="project-info p-3">
-              <h4 class="fw-bold mb-1" style="color:#104041;">Beastline.in</h4>
+              <h3 class="hw-proj-title">Beastline.in</h3>
               <p class="text-muted small mb-2">D2C Activewear &amp; Gym Apparel Store</p>
               <p class="text-secondary small mb-3">Fast loading catalog, mobile-optimized checkout, and verified client Google review.</p>
               <a href="https://beastline.in/" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:#104041;">
@@ -1460,7 +1424,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               <div class="live-badge"><i class="fa-solid fa-globe me-1"></i> Live Platform</div>
             </div>
             <div class="project-info p-3">
-              <h4 class="fw-bold mb-1" style="color:#104041;">Maple Stripe</h4>
+              <h3 class="hw-proj-title">Maple Stripe</h3>
               <p class="text-muted small mb-2">Canada-Based Online Book Store</p>
               <p class="text-secondary small mb-3">Publisher storefront with global shipping, ISBN search, and author portals.</p>
               <button class="details-btn btn btn-sm btn-light border" data-project="seo">
@@ -1480,7 +1444,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               </a>
             </div>
             <div class="project-info p-3">
-              <h4 class="fw-bold mb-1" style="color:#104041;">SRB Makeovers &amp; Academy</h4>
+              <h3 class="hw-proj-title">SRB Makeovers &amp; Academy</h3>
               <p class="text-muted small mb-2">Bridal Studio &amp; Training Academy Portal</p>
               <p class="text-secondary small mb-3">High-converting bridal booking funnels, academy courses, and verified 5-star Google review.</p>
               <a href="https://srbmakeoversandacademy.in/" target="_blank" rel="noopener" class="btn btn-sm text-white" style="background:#104041;">
@@ -1505,11 +1469,11 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
   <div class="pricing-section-area sp2 bg-light">
     <div class="container">
       <div class="row">
-        <div class="col-lg-6 m-auto">
-          <div class="pricing-header heading8 text-center">
-            <h5 data-aos="fade-up" data-aos-duration="1000"><img src="<?= $site ?>assets/img/icons/logo-icons6.svg" alt="">Pricing &amp; Plan</h5>
-            <h2 class="text-anime-style-1">Transparent <span>Pricing Plans <img src="<?= $site ?>assets/img/elements/line-img2.png" alt=""></span></h2>
-            <p class="text-muted small">Fixed investment packages with 100% IP ownership transfer &amp; post-launch warranty.</p>
+        <div class="col-lg-8 m-auto">
+          <div class="hw-sec-head text-center" data-aos="fade-up">
+            <p class="hw-eyebrow">Pricing</p>
+            <h2 class="hw-h2">Website development cost in India: fixed, transparent packages</h2>
+            <p class="hw-sec-intro">Clear starting prices in INR and USD, with 100% code ownership and a post-launch warranty on every plan.</p>
           </div>
         </div>
       </div>
@@ -1518,15 +1482,15 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
         <!-- 1. WordPress Website -->
         <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-duration="500">
           <div class="pricing-boxarea">
-            <h4>WordPress Website</h4>
+            <h3 class="hw-plan-name">WordPress Website</h3>
             <p class="text-muted small">Perfect for blogs, portfolios &amp; corporate portals.</p>
-            <h3 class="price-heading" style="color:#104041;">₹7,999 <span style="font-size:14px; font-weight:500; color:#6c757d;">/ $99</span></h3>
+            <p class="price-heading" style="color:#104041;">₹7,999 <span style="font-size:14px; font-weight:500; color:#6c757d;">/ $99</span></p>
             <div class="space20"></div>
             <ul class="list-unstyled">
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> 1-5 Custom WordPress Pages</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Mobile Responsive &amp; Speed Ready</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Contact Form + WhatsApp Chat</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> 30-Day Bug-Free Warranty</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> 1-5 Custom WordPress Pages</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Mobile Responsive &amp; Speed Ready</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Contact Form + WhatsApp Chat</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> 30-Day Bug-Free Warranty</li>
             </ul>
             <div class="mt-auto pt-3">
               <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20the%20WordPress%20Package" target="_blank" rel="noopener" class="header-btn11 w-100 text-center">Get Started <i class="fa-solid fa-arrow-right"></i></a>
@@ -1537,19 +1501,19 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
         <!-- 2. Dynamic Website & Custom Software (Featured) -->
         <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-duration="700">
           <div class="pricing-boxarea active">
-            <span class="badge position-absolute top-0 end-0 m-3 px-3 py-1" style="background:#ADFF1C; color:#082223; font-weight:800;">Most Popular</span>
-            <h4 class="text-white">Dynamic Software App</h4>
+            <span class="hw-popular">Most Popular</span>
+            <h3 class="hw-plan-name">Dynamic Software App</h3>
             <p class="text-white-50 small">PHP &amp; MySQL custom database software &amp; CRM.</p>
-            <h3 class="price-heading text-white" style="color:#ADFF1C !important;">₹9,999 <span style="font-size:14px; font-weight:500; color:#d8ecea;">/ $129</span></h3>
+            <p class="price-heading text-white" style="color:#ADFF1C !important;">₹9,999 <span style="font-size:14px; font-weight:500; color:#d8ecea;">/ $129</span></p>
             <div class="space20"></div>
             <ul class="list-unstyled text-light">
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> 5-10 Custom Dynamic Pages</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Custom Admin &amp; CRM Control</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Lead Ingestion &amp; Email Alerts</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> 60-Day Dedicated Support</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> 5-10 Custom Dynamic Pages</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Custom Admin &amp; CRM Control</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Lead Ingestion &amp; Email Alerts</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> 60-Day Dedicated Support</li>
             </ul>
             <div class="mt-auto pt-3">
-              <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20the%20Dynamic%20Software%20Package" target="_blank" rel="noopener" class="header-btn8 w-100 text-center" style="background:#ADFF1C; color:#082223 !important; font-weight:700;">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+              <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20the%20Dynamic%20Software%20Package" target="_blank" rel="noopener" class="header-btn11 w-100 text-center hw-btn-lime">Get Started <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>
@@ -1557,15 +1521,15 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
         <!-- 3. MERN Stack Web App -->
         <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-duration="900">
           <div class="pricing-boxarea">
-            <h4>Full-Stack SaaS App</h4>
+            <h3 class="hw-plan-name">Full-Stack SaaS App</h3>
             <p class="text-muted small">React.js, Node.js &amp; MongoDB custom software.</p>
-            <h3 class="price-heading" style="color:#104041;">₹18,999 <span style="font-size:14px; font-weight:500; color:#6c757d;">/ $249</span></h3>
+            <p class="price-heading" style="color:#104041;">₹18,999 <span style="font-size:14px; font-weight:500; color:#6c757d;">/ $249</span></p>
             <div class="space20"></div>
             <ul class="list-unstyled">
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Single Page React / Next.js SPA</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> REST API Backend Architecture</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> JWT Auth &amp; MongoDB Database</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> 90-Day Priority Support</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Single Page React / Next.js SPA</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> REST API Backend Architecture</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> JWT Auth &amp; MongoDB Database</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> 90-Day Priority Support</li>
             </ul>
             <div class="mt-auto pt-3">
               <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20the%20FullStack%20Software%20Package" target="_blank" rel="noopener" class="header-btn11 w-100 text-center">Get Started <i class="fa-solid fa-arrow-right"></i></a>
@@ -1576,15 +1540,15 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
         <!-- 4. E-Commerce Store -->
         <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-duration="1100">
           <div class="pricing-boxarea">
-            <h4>E-Commerce Store</h4>
+            <h3 class="hw-plan-name">E-Commerce Store</h3>
             <p class="text-muted small">Complete online store with payment gateway.</p>
-            <h3 class="price-heading" style="color:#104041;">₹21,999 <span style="font-size:14px; font-weight:500; color:#6c757d;">/ $289</span></h3>
+            <p class="price-heading" style="color:#104041;">₹21,999 <span style="font-size:14px; font-weight:500; color:#6c757d;">/ $289</span></p>
             <div class="space20"></div>
             <ul class="list-unstyled">
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Razorpay / Stripe / PayPal Gateway</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Cart, Checkout &amp; Order Invoices</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> Inventory &amp; Coupon Management</li>
-              <li class="py-1"><i class="fa-solid fa-check text-success me-2"></i> 90-Day VIP Support &amp; Training</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Razorpay / Stripe / PayPal Gateway</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Cart, Checkout &amp; Order Invoices</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> Inventory &amp; Coupon Management</li>
+              <li class="py-1"><i class="fa-solid fa-check text-success"></i> 90-Day VIP Support &amp; Training</li>
             </ul>
             <div class="mt-auto pt-3">
               <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20want%20the%20Ecommerce%20Store%20Package" target="_blank" rel="noopener" class="header-btn11 w-100 text-center">Get Started <i class="fa-solid fa-arrow-right"></i></a>
@@ -1595,93 +1559,38 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
     </div>
   </div>
 
-  <!--===== LOCAL SEO COVERAGE: DELHI NCR & TOP INDIAN METROS =======-->
-  <section class="py-5" style="background:#082223; color:#fff;">
-    <div class="container py-4">
-      <div class="delhi-ncr-seo-panel" data-aos="fade-up">
-        <div class="row mb-4 text-center">
-          <div class="col-lg-10 mx-auto">
-            <span class="badge px-3 py-2 text-uppercase mb-2" style="background:rgba(173,255,28,0.2); color:#ADFF1C; font-weight:800;">
-              Local &amp; Regional Reach
-            </span>
-            <h3 class="h2 fw-bold text-white">Serving Delhi NCR Micro-Markets &amp; Major Indian Commercial Hubs</h3>
-            <p class="text-white-50 small">
-              Instant on-demand consultation, fast delivery, and dedicated support for all prime business districts across West, South, North, East, and Central Delhi NCR:
-            </p>
-          </div>
+  <!--===== WHERE WE WORK: DELHI NCR & INDIAN CITIES =======-->
+  <section class="hw-where sp1" id="locations" aria-labelledby="hw-where-title">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-5" data-aos="fade-up">
+          <p class="hw-eyebrow hw-eyebrow-dark">Where we work</p>
+          <h2 id="hw-where-title" class="hw-h2 text-white">Web development in Delhi NCR and across India</h2>
+          <p class="hw-where-text">NikhilWorks is based in Karampura, West Delhi. We build websites and apps for businesses across Delhi NCR, from Rajouri Garden, Connaught Place and Nehru Place to Cyber City in Gurgaon and Sector 62 in Noida.</p>
+          <p class="hw-where-text">For clients in Bangalore, Mumbai, Hyderabad and other cities, we run the whole project online over WhatsApp, calls and Zoom, with the same pricing and the same developer.</p>
+          <a href="<?= $site ?>contact/" class="hw-where-cta">Discuss your project <i class="fa-solid fa-arrow-right"></i></a>
         </div>
-
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase fw-bold mb-3" style="color:#ADFF1C; font-size:13.5px;"><i class="fa-solid fa-map-pin me-1"></i> West &amp; Central Delhi</h5>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Karampura</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Connaught Place</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Punjabi Bagh</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Patel Nagar</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Rajouri Garden</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Janakpuri</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Dwarka</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Kirti Nagar</a>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase fw-bold mb-3" style="color:#ADFF1C; font-size:13.5px;"><i class="fa-solid fa-map-pin me-1"></i> South &amp; East Delhi</h5>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Nehru Place</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Saket</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Hauz Khas</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Greater Kailash</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Okhla Industrial</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Laxmi Nagar</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Preet Vihar</a>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase fw-bold mb-3" style="color:#ADFF1C; font-size:13.5px;"><i class="fa-solid fa-map-pin me-1"></i> North &amp; Outer Delhi</h5>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Netaji Subhash Place (NSP)</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Pitampura</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Rohini</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Model Town</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Civil Lines</a>
-              <a href="<?= $site ?>web-designer-delhi/" class="ncr-chip-tag">Wazirpur</a>
-            </div>
-          </div>
-
-          <div class="col-lg-3 col-md-6">
-            <h5 class="text-uppercase fw-bold mb-3" style="color:#ADFF1C; font-size:13.5px;"><i class="fa-solid fa-map-pin me-1"></i> NCR Corporate Hubs</h5>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="<?= $site ?>web-developer-gurgaon/" class="ncr-chip-tag">Cyber City Gurgaon</a>
-              <a href="<?= $site ?>web-developer-gurgaon/" class="ncr-chip-tag">Golf Course Road</a>
-              <a href="<?= $site ?>web-developer-gurgaon/" class="ncr-chip-tag">Udyog Vihar</a>
-              <a href="<?= $site ?>web-developer-noida/" class="ncr-chip-tag">Noida Sector 62</a>
-              <a href="<?= $site ?>web-developer-noida/" class="ncr-chip-tag">Noida Sector 18</a>
-              <a href="<?= $site ?>web-developer-noida/" class="ncr-chip-tag">Indirapuram Ghaziabad</a>
-              <a href="<?= $site ?>web-developer-gurgaon/" class="ncr-chip-tag">Faridabad</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-3 mt-4 border-top border-secondary">
-          <div class="d-flex flex-wrap gap-2 align-items-center">
-            <span class="text-white-50 small fw-bold me-2"><i class="fa-solid fa-globe" style="color:#ADFF1C;"></i> Other Major Indian Hubs:</span>
-            <a href="<?= $site ?>web-developer-mumbai/" class="ncr-chip-tag">Mumbai</a>
-            <a href="<?= $site ?>web-developer-bangalore/" class="ncr-chip-tag">Bangalore</a>
-            <a href="<?= $site ?>web-developer-hyderabad/" class="ncr-chip-tag">Hyderabad</a>
-            <a href="<?= $site ?>web-developer-pune/" class="ncr-chip-tag">Pune</a>
-            <a href="<?= $site ?>web-developer-chennai/" class="ncr-chip-tag">Chennai</a>
-            <a href="<?= $site ?>web-developer-kolkata/" class="ncr-chip-tag">Kolkata</a>
-            <a href="<?= $site ?>web-developer-ahmedabad/" class="ncr-chip-tag">Ahmedabad</a>
-            <a href="<?= $site ?>web-developer-surat/" class="ncr-chip-tag">Surat</a>
-            <a href="<?= $site ?>web-developer-jaipur/" class="ncr-chip-tag">Jaipur</a>
-            <a href="<?= $site ?>web-developer-chandigarh/" class="ncr-chip-tag">Chandigarh</a>
-            <a href="<?= $site ?>web-developer-lucknow/" class="ncr-chip-tag">Lucknow</a>
-            <a href="<?= $site ?>web-developer-indore/" class="ncr-chip-tag">Indore</a>
-            <a href="<?= $site ?>web-developer-kochi/" class="ncr-chip-tag">Kochi</a>
-          </div>
+        <div class="col-lg-7">
+          <ul class="hw-city-grid" data-aos="fade-up" data-aos-duration="1000">
+            <li><a href="<?= $site ?>web-designer-delhi/"><span class="hw-city">Delhi</span><span class="hw-city-sub">Web designer in Delhi</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-gurgaon/"><span class="hw-city">Gurgaon</span><span class="hw-city-sub">Web developer in Gurgaon</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-noida/"><span class="hw-city">Noida</span><span class="hw-city-sub">Web developer in Noida</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-bangalore/"><span class="hw-city">Bangalore</span><span class="hw-city-sub">Web developer in Bangalore</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-mumbai/"><span class="hw-city">Mumbai</span><span class="hw-city-sub">Web developer in Mumbai</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-hyderabad/"><span class="hw-city">Hyderabad</span><span class="hw-city-sub">Web developer in Hyderabad</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-chennai/"><span class="hw-city">Chennai</span><span class="hw-city-sub">Web developer in Chennai</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-pune/"><span class="hw-city">Pune</span><span class="hw-city-sub">Web developer in Pune</span><i class="fa-solid fa-arrow-right"></i></a></li>
+            <li><a href="<?= $site ?>web-developer-kolkata/"><span class="hw-city">Kolkata</span><span class="hw-city-sub">Web developer in Kolkata</span><i class="fa-solid fa-arrow-right"></i></a></li>
+          </ul>
+          <p class="hw-more-cities">Also serving
+            <a href="<?= $site ?>web-developer-ahmedabad/">Ahmedabad</a>,
+            <a href="<?= $site ?>web-developer-jaipur/">Jaipur</a>,
+            <a href="<?= $site ?>web-developer-chandigarh/">Chandigarh</a>,
+            <a href="<?= $site ?>web-developer-lucknow/">Lucknow</a>,
+            <a href="<?= $site ?>web-developer-indore/">Indore</a>,
+            <a href="<?= $site ?>web-developer-surat/">Surat</a> and
+            <a href="<?= $site ?>web-developer-kochi/">Kochi</a>.
+          </p>
         </div>
       </div>
     </div>
@@ -1693,10 +1602,8 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
       <div class="row">
         <div class="col-lg-7 m-auto">
           <div class="testimonia4-header text-center heading8">
-            <h5 data-aos="fade-up" data-aos-duration="1000">
-              <img src="<?= $site ?>assets/img/icons/google.svg" alt="" width="18" height="18" class="me-1"> Verified Google Reviews
-            </h5>
-            <h2 class="text-anime-style-1">What Our <span>Clients Say <img src="<?= $site ?>assets/img/elements/line-img2.png" alt=""></span> </h2>
+            <p class="hw-eyebrow"><img src="<?= $site ?>assets/img/icons/google.svg" alt="" width="16" height="16" class="me-1"> Verified Google reviews</p>
+            <h2 class="hw-h2">What our clients say</h2>
             
             <!-- Google Trust Bar -->
             <div class="d-inline-flex align-items-center gap-3 bg-white px-4 py-2 rounded-pill shadow-sm border mt-3 mb-4 flex-wrap justify-content-center" data-aos="fade-up" data-aos-duration="1100">
@@ -1770,8 +1677,9 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
       <div class="row">
         <div class="col-lg-9 m-auto">
           <div class="blog4-header text-center heading8">
-            <h5 data-aos="fade-up" data-aos-duration="1000"><img src="<?= $site ?>assets/img/icons/logo-icons6.svg" alt="">Blog &amp; News</h5>
-            <h2 class="text-anime-style-1">"Insights &amp; Updates <span>Digital Engineering <img src="<?= $site ?>assets/img/elements/line-img1.png" alt=""></span> </h2>
+            <p class="hw-eyebrow">Blog</p>
+            <h2 class="hw-h2">Latest guides on web development, SEO and AI</h2>
+            <p class="hw-sec-intro mb-4"><a href="<?= $site ?>blogs/">Read all articles</a></p>
           </div>
         </div>
       </div>
@@ -1781,11 +1689,11 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
             <div class="blog-auhtor-boxarea">
               <div class="blog-content-area">
                 <ul>
-                  <li><a href="#"><i class="fa-regular fa-circle-user"></i><?= $blog['author'] ?></a></li>
-                  <li><a href="#"><i class="fa-solid fa-calendar-days"></i><?= date('d M Y h:i A', strtotime($blog['created_at'])) ?> </a></li>
+                  <li><span><i class="fa-regular fa-circle-user"></i><?= htmlspecialchars($blog['author']) ?></span></li>
+                  <li><span><i class="fa-solid fa-calendar-days"></i><time datetime="<?= date('Y-m-d', strtotime($blog['created_at'])) ?>"><?= date('d M Y', strtotime($blog['created_at'])) ?></time></span></li>
                 </ul>
                 <div class="space16"></div>
-                <a href="<?= $site ?>blog/<?= $blog['slug_url'] ?>/" class="h5 fw-bold d-block text-dark"><?= $blog['title'] ?></a>
+                <h3 class="hw-blog-title"><a href="<?= $site ?>blog/<?= $blog['slug_url'] ?>/"><?= htmlspecialchars($blog['title']) ?></a></h3>
                 <div class="space16"></div>
                 <p><?= $blog['meta_description'] ?></p>
                 <a href="<?= $site ?>blog/<?= $blog['slug_url'] ?>/" class="readmore">Learn More <i class="fa-solid fa-arrow-right"></i></a>
@@ -1793,7 +1701,7 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
               <div class="space24"></div>
               <div class="img1">
                 <figure class="image-anime">
-                  <img src="<?= $site ?>admin/uploads/blogs/<?= $blog['image'] ?>" alt="<?= htmlspecialchars($blog['title']) ?>">
+                  <img src="<?= $site ?>admin/uploads/blogs/<?= $blog['image'] ?>" alt="<?= htmlspecialchars($blog['title']) ?>" loading="lazy">
                 </figure>
               </div>
             </div>
@@ -1804,134 +1712,61 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
   </div>
 
   <!--===== FAQ SECTION =======-->
-  <div class="choose-section-area sp1">
+  <section class="hw-faq sp1" id="faq" aria-labelledby="hw-faq-title">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-9 m-auto">
-          <div class="choose-header-area text-center heading2">
-            <h5 data-aos="fade-up" data-aos-duration="1000"><img src="<?= $site ?>assets/img/icons/logo-icons5.svg" alt="">FAQ</h5>
-            <h2 class="text-anime-style-1">Frequently Asked <span>Questions <img src="<?= $site ?>assets/img/elements/line-img1.png" alt=""></span></h2>
-          </div>
-        </div>
-      </div>
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-          <div class="accordian-tabs-area">
-            <div class="accordion accordion-flush d-flex flex-column gap-3" id="homeFaqAccordion">
-              <div class="accordion-item faq-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button faq-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true">
-                    1. Why should I hire NikhilWorks as a freelance web designer &amp; freelance developer?
-                  </button>
-                </h2>
-                <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#homeFaqAccordion">
-                  <div class="accordion-body text-muted">
-                    You work directly 1-on-1 with a top full-stack freelance developer and UI/UX web designer. You get <strong>3x faster delivery</strong>, <strong>60% lower costs</strong> with zero agency markups, and <strong>100% source code ownership</strong> with zero vendor lock-in.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item faq-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false">
-                    2. Can you build custom software, web applications &amp; integrate AI?
-                  </button>
-                </h2>
-                <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
-                  <div class="accordion-body text-muted">
-                    Yes. We design and engineer custom software applications, CRM/ERP platforms, dynamic web platforms, and mobile-first websites using PHP 8.2, Laravel, MERN Stack (React, Node.js), and integrate 24/7 AI Chatbots, Google Gemini / OpenAI APIs, and n8n automated workflows.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item faq-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false">
-                    3. Will my website be mobile-friendly and SEO optimized?
-                  </button>
-                </h2>
-                <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
-                  <div class="accordion-body text-muted">
-                    Absolutely. Every website is built mobile-first, scores <strong>90+ on Google Core Web Vitals</strong>, and includes JSON-LD Schema markup, XML sitemaps, and keyword-targeted headings for Google #1 rankings.
-                  </div>
-                </div>
-              </div>
-
-              <div class="accordion-item faq-item">
-                <h2 class="accordion-header">
-                  <button class="accordion-button faq-btn collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false">
-                    4. How much does a website cost in India?
-                  </button>
-                </h2>
-                <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#homeFaqAccordion">
-                  <div class="accordion-body text-muted">
-                    WordPress websites start at ₹7,999 ($99), Dynamic custom websites start at ₹9,999 ($129), full-stack MERN apps start at ₹18,999 ($249), and E-Commerce stores start at ₹21,999 ($289).
-                  </div>
-                </div>
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="hw-faq-side" data-aos="fade-up">
+            <p class="hw-eyebrow">FAQ</p>
+            <h2 id="hw-faq-title" class="hw-h2">Frequently asked questions</h2>
+            <p class="hw-sec-intro">Quick answers about our web development, SEO and ads services, pricing and timelines.</p>
+            <div class="hw-faq-help">
+              <p class="hw-faq-help-title">Still have a question?</p>
+              <p>Ask Nikhil directly on WhatsApp or book a free consultation.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="https://wa.me/918368552640?text=Hi%20Nikhil,%20I%20have%20a%20question" target="_blank" rel="noopener" class="hw-faq-wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="<?= $site ?>contact/" class="hw-faq-contact">Contact us</a>
               </div>
             </div>
           </div>
         </div>
-
-        <div class="col-lg-6">
-          <div class="about-all-images-area">
-            <img src="<?= $site ?>assets/img/elements/elements12.png" alt="" class="elements12 keyframe5">
-            <img src="<?= $site ?>assets/img/elements/elements13.png" alt="" class="elements13 keyframe5">
-            <div class="row">
-              <div class="col-lg-6 col-md-6">
-                <div class="img1">
-                  <div class="space100"></div>
-                  <img src="<?= $site ?>assets/img/all-images/service-img5.png" alt="Web Development Support">
-                </div>
-              </div>
-              <div class="col-lg-6 col-md-6">
-                <div class="img2">
-                  <img src="<?= $site ?>assets/img/all-images/service-img9.png" alt="SEO Services Consultation">
-                </div>
-              </div>
-            </div>
+        <div class="col-lg-8">
+          <div class="hw-faq-list">
+            <?php foreach ($homeFaqs as $i => $faq): ?>
+              <details class="hw-faq-item"<?= $i === 0 ? ' open' : '' ?>>
+                <summary><h3><?= htmlspecialchars($faq['q']) ?></h3><span class="hw-faq-icon" aria-hidden="true"></span></summary>
+                <div class="hw-faq-answer"><p><?= $faq['a'] ?></p></div>
+              </details>
+            <?php endforeach; ?>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
   <!--===== CTA AREA STARTS =======-->
-  <div class="cta4-section-area">
-    <img src="<?= $site ?>assets/img/bg/cta-bg5.png" alt="" class="cta-bg1 aniamtion-key-2">
-    <img src="<?= $site ?>assets/img/bg/cta-bg4.png" alt="" class="cta-bg2 aniamtion-key-1">
+  <section class="hw-cta-wrap" aria-labelledby="hw-cta-title">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-12 m-auto">
-          <div class="cta-header-area text-center sp4 heading2">
-            <h2 class="text-anime-style-1 text-light">Contact Nikhil Gupta <br class="d-md-block d-none"> Professional Web Developer &amp; SEO Expert</h2>
-            <p data-aos="fade-up" data-aos-duration="1000">Looking to create a stunning website, integrate AI workflows, or improve your Google rankings? I usually respond within 24 hours.</p>
-            <div class="btn-area text-center d-flex gap-3 justify-content-center flex-wrap" data-aos="fade-up" data-aos-duration="1200">
-              <a href="<?= $site ?>contact/" class="header-btn9">Get A Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
-              <a href="https://wa.me/918368552640" target="_blank" rel="noopener" class="header-btn8" style="background:#25D366; color:#fff !important;">
-                <i class="fa-brands fa-whatsapp"></i> WhatsApp Direct
-              </a>
-            </div>
+      <div class="hw-cta" data-aos="fade-up">
+        <div class="loc-grid-overlay"></div>
+        <div class="hw-cta-inner">
+          <h2 id="hw-cta-title">Ready to grow your business online? Talk to Nikhil Gupta</h2>
+          <p>Need a new website, an app, better Google rankings or ads that bring leads? Share your idea and I usually reply within 24 hours.</p>
+          <div class="hw-hero-btns justify-content-center">
+            <a href="<?= $site ?>contact/" class="header-btn9">Get A Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="https://wa.me/918368552640" target="_blank" rel="noopener" class="hw-wa-btn"><i class="fa-brands fa-whatsapp"></i> WhatsApp Direct</a>
+            <a href="tel:+918368552640" class="hw-wa-btn hw-call-btn"><i class="fa-solid fa-phone"></i> +91 83685 52640</a>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
   <!--===== CTA AREA ENDS =======-->
 
   <?php include_once "includes/footer.php" ?>
 
   <!-- Scripts -->
   <script>
-    // Tab switching for services
-    function switchServiceCategory(tabId, btn) {
-      document.querySelectorAll('.service-tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.service-tab-panel').forEach(p => p.classList.add('d-none'));
-      const target = document.getElementById(tabId);
-      if (target) target.classList.remove('d-none');
-    }
-
     // Modal for project details
     $(document).ready(function() {
       $('.details-btn').click(function() {
@@ -2004,5 +1839,109 @@ $og_image = rtrim($site, '/') . '/assets/img/preview.png';
     });
   </script>
 
+  <script>
+    // Home page interactions (hero, about, services). Vanilla JS, no libraries.
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Count-up numbers when they scroll into view (not .counter, which the theme already animates)
+      var counts = document.querySelectorAll('.hw-count');
+      function runCount(el) {
+        var end = parseInt(el.getAttribute('data-count'), 10) || 0, t0 = null, dur = 1200;
+        if (reduce || end < 2) { el.textContent = end; return; }
+        function step(t) { if (!t0) t0 = t; var p = Math.min((t - t0) / dur, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { runCount(e.target); io.unobserve(e.target); } }); }, { threshold: 0.6 });
+        counts.forEach(function (c) { io.observe(c); });
+      }
+
+      var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+      // Hero: glow follows the pointer, image layers move slightly
+      var hero = document.getElementById('home-hero');
+      if (hero && fine && !reduce) {
+        var raf = 0;
+        hero.addEventListener('mousemove', function (e) {
+          if (raf) return;
+          raf = requestAnimationFrame(function () {
+            raf = 0;
+            var r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+            hero.style.setProperty('--gx', (x * 100) + '%');
+            hero.style.setProperty('--gy', (y * 100) + '%');
+            hero.style.setProperty('--px', (x - 0.5).toFixed(3));
+            hero.style.setProperty('--py', (y - 0.5).toFixed(3));
+          });
+        });
+        hero.addEventListener('mouseleave', function () { hero.style.setProperty('--px', 0); hero.style.setProperty('--py', 0); });
+      }
+
+      // Hero: "What do you need?" hint line
+      var hint = document.querySelector('.hw-needs-hint');
+      if (hint) {
+        var def = hint.textContent;
+        document.querySelectorAll('.hw-needs-list a').forEach(function (a) {
+          function on() { hint.textContent = a.getAttribute('data-hint'); }
+          function off() { hint.textContent = def; }
+          a.addEventListener('mouseenter', on); a.addEventListener('focus', on);
+          a.addEventListener('mouseleave', off); a.addEventListener('blur', off);
+        });
+      }
+
+      // About: process steps (one open at a time)
+      var steps = document.querySelectorAll('.hw-step');
+      steps.forEach(function (s) {
+        var b = s.querySelector('.hw-step-btn');
+        b.addEventListener('click', function () {
+          steps.forEach(function (o) { o.classList.remove('is-active'); o.querySelector('.hw-step-btn').setAttribute('aria-expanded', 'false'); });
+          s.classList.add('is-active'); b.setAttribute('aria-expanded', 'true');
+        });
+      });
+      if (steps.length && !reduce) {
+        // Gently cycle the steps until the visitor clicks one
+        var idx = 0, timer = null, box = document.querySelector('.hw-steps');
+        function auto() { idx = (idx + 1) % steps.length; steps[idx].querySelector('.hw-step-btn').click(); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && !timer && !box.dataset.touched) timer = setInterval(auto, 4500); else if (!e.isIntersecting && timer) { clearInterval(timer); timer = null; } }); }, { threshold: 0.4 }).observe(box);
+        }
+        box.addEventListener('pointerdown', function () { box.dataset.touched = '1'; if (timer) { clearInterval(timer); timer = null; } });
+        box.addEventListener('mouseenter', function () { box.dataset.touched = '1'; if (timer) { clearInterval(timer); timer = null; } });
+        box.addEventListener('keydown', function () { box.dataset.touched = '1'; if (timer) { clearInterval(timer); timer = null; } });
+      }
+
+      // About: founder card tilts toward the pointer
+      var card = document.getElementById('hw-founder');
+      if (card && fine && !reduce) {
+        card.addEventListener('mousemove', function (e) {
+          var r = card.getBoundingClientRect();
+          card.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 8) + 'deg');
+          card.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 8) + 'deg');
+        });
+        card.addEventListener('mouseleave', function () { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+      }
+
+      // Services: filter buttons (every card stays in the HTML for search engines)
+      var cols = document.querySelectorAll('.hw-svc-col');
+      document.querySelectorAll('.hw-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          document.querySelectorAll('.hw-filter-btn').forEach(function (b) { var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          cols.forEach(function (c) {
+            var show = f === 'all' || c.getAttribute('data-cat') === f;
+            if (show) { c.classList.remove('is-hidden'); requestAnimationFrame(function () { c.classList.remove('is-out'); }); }
+            else { c.classList.add('is-out'); setTimeout(function () { if (c.classList.contains('is-out')) c.classList.add('is-hidden'); }, reduce ? 0 : 250); }
+          });
+        });
+      });
+
+      // Services: spotlight follows the pointer on each card
+      if (fine && !reduce) {
+        document.querySelectorAll('.hw-svc').forEach(function (s) {
+          s.addEventListener('mousemove', function (e) { var r = s.getBoundingClientRect(); s.style.setProperty('--sx', (e.clientX - r.left) + 'px'); s.style.setProperty('--sy', (e.clientY - r.top) + 'px'); });
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
