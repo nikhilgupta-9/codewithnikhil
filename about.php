@@ -211,21 +211,59 @@ $aboutFaqs = [
     .ab-section p { color: #3D4C5E; line-height: 1.75; }
 
     /* Hero */
-    .ab-hero { position: relative; background: linear-gradient(135deg, #0A2828 0%, #104041 100%); color: #fff; padding: 170px 0 90px; overflow: hidden; }
-    .ab-hero::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(173, 255, 28, .22), transparent 70%); }
+    .ab-hero { position: relative; overflow: hidden; color: #fff; padding: 150px 0 90px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(173, 255, 28, .16), transparent 40%),
+        radial-gradient(circle at 10% 90%, rgba(173, 255, 28, .08), transparent 35%),
+        linear-gradient(135deg, #061c1c 0%, #0A2828 45%, #104041 100%); }
+    .ab-hero::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+      background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%); mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%); }
     .ab-hero .container { position: relative; z-index: 2; }
-    .ab-breadcrumb { font-size: 15px; margin-bottom: 18px; }
+    .ab-breadcrumb { font-size: 14px; margin-bottom: 18px; color: rgba(255, 255, 255, .7); }
     .ab-breadcrumb a { color: #ADFF1C; text-decoration: none; }
-    .ab-breadcrumb span { color: rgba(255, 255, 255, .75); }
-    .ab-hero h1 { color: #fff; font-size: 52px; line-height: 1.15; font-weight: 800; margin-bottom: 18px; }
-    .ab-hero h1 em { font-style: normal; color: #ADFF1C; }
-    .ab-hero p { color: rgba(255, 255, 255, .85); font-size: 19px; line-height: 1.7; max-width: 720px; }
-    .ab-facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 30px; padding: 0; list-style: none; }
-    .ab-facts li { background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); color: #fff; padding: 8px 14px; border-radius: 30px; font-size: 15px; }
-    .ab-facts li i { color: #ADFF1C; margin-right: 6px; }
+    .ab-breadcrumb i { font-size: 11px; margin: 0 6px; }
+    .ab-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 40px; border: 1px solid rgba(173, 255, 28, .45); background: rgba(173, 255, 28, .08); color: #ADFF1C; font-size: 14px; font-weight: 600; margin-bottom: 22px; }
+    .ab-pill .ab-dot { width: 8px; height: 8px; border-radius: 50%; background: #ADFF1C; box-shadow: 0 0 0 0 rgba(173, 255, 28, .7); animation: abPulse 2s infinite; }
+    @keyframes abPulse { 0% { box-shadow: 0 0 0 0 rgba(173, 255, 28, .6); } 70% { box-shadow: 0 0 0 10px rgba(173, 255, 28, 0); } 100% { box-shadow: 0 0 0 0 rgba(173, 255, 28, 0); } }
+    .ab-hero h1 { color: #fff; font-size: 54px; line-height: 1.12; font-weight: 800; margin-bottom: 20px; letter-spacing: -.5px; }
+    .ab-hero h1 .ab-pill { display: flex; width: fit-content; line-height: 1.3; letter-spacing: 0; margin-bottom: 22px; }
+    .ab-hero h1 em { font-style: normal; color: #ADFF1C; position: relative; white-space: nowrap; }
+    .ab-hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 8px; background: rgba(173, 255, 28, .22); border-radius: 4px; z-index: -1; }
+    .ab-hero .ab-intro { color: rgba(255, 255, 255, .82); font-size: 18.5px; line-height: 1.7; max-width: 600px; margin-bottom: 30px; }
     .ab-btns { display: flex; flex-wrap: wrap; gap: 12px; }
-    .ab-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 15px 20px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .5); color: #fff; font-weight: 700; text-decoration: none; transition: all .3s; }
-    .ab-btn-ghost:hover { background: #fff; color: #104041; }
+    .ab-btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 15px 20px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .45); color: #fff; font-weight: 700; text-decoration: none; transition: all .3s; }
+    .ab-btn-ghost:hover { background: #25D366; border-color: #25D366; color: #fff; }
+    .ab-trust { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255, 255, 255, .12); }
+    .ab-trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255, 255, 255, .85); font-size: 15px; }
+    .ab-trust-item i { color: #ADFF1C; }
+    .ab-trust-item .ab-stars i { color: #FFC107; font-size: 13px; }
+    .ab-trust-item strong { color: #fff; }
+
+    /* Hero card */
+    .ab-hcard-wrap { position: relative; padding: 26px 10px; }
+    .ab-hcard { position: relative; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14); border-radius: 22px; padding: 28px 28px 48px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 30px 60px rgba(0, 0, 0, .3); }
+    .ab-hcard-top { display: flex; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .ab-hcard-avatar { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #ADFF1C; color: #0A2828; font-size: 26px; font-weight: 800; object-fit: cover; border: 3px solid rgba(255, 255, 255, .85); }
+    .ab-hcard-top h2 { color: #fff; font-size: 21px; margin: 0 0 3px; }
+    .ab-hcard-top h2 i { color: #ADFF1C; font-size: 16px; margin-left: 4px; }
+    .ab-hcard-top p { color: rgba(255, 255, 255, .7); margin: 0; font-size: 14.5px; }
+    .ab-hcard-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
+    .ab-hstat { background: rgba(0, 0, 0, .18); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; padding: 16px; }
+    .ab-hstat .ab-num { font-size: 32px; font-weight: 800; color: #ADFF1C; line-height: 1; margin-bottom: 6px; }
+    .ab-hstat .ab-num i { font-size: 20px; margin-left: 4px; color: #FFC107; }
+    .ab-hstat > span { color: rgba(255, 255, 255, .75); font-size: 14px; }
+    .ab-hcard-label { color: rgba(255, 255, 255, .6); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+    .ab-hchips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+    .ab-hchips li { padding: 6px 12px; border-radius: 30px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: #fff; font-size: 13.5px; }
+    .ab-hchips li i { color: #ADFF1C; margin-right: 5px; }
+    .ab-float { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; background: #fff; color: #090B0E; border-radius: 14px; padding: 10px 14px; box-shadow: 0 15px 35px rgba(0, 0, 0, .25); font-size: 14px; font-weight: 700; animation: abFloat 4s ease-in-out infinite; }
+    .ab-float small { display: block; font-weight: 500; color: #3D4C5E; font-size: 12px; }
+    .ab-float .ab-float-ico { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #104041; color: #ADFF1C; }
+    .ab-float-1 { top: -4px; right: -6px; }
+    .ab-float-2 { bottom: -2px; right: 24px; animation-delay: 1.5s; }
+    @keyframes abFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @media (prefers-reduced-motion: reduce) { .ab-float, .ab-pill .ab-dot { animation: none; } }
 
     /* Founder card */
     .ab-founder { background: #fff; border-radius: 16px; box-shadow: 0 20px 50px rgba(16, 64, 65, .12); padding: 34px; text-align: center; }
@@ -255,12 +293,6 @@ $aboutFaqs = [
     .ab-card .ab-more { color: #104041; font-weight: 700; text-decoration: none; }
     .ab-card .ab-more i { transition: transform .3s; }
     .ab-card:hover .ab-more i { transform: translateX(4px); }
-
-    /* Stats */
-    .ab-stats { background: #104041; border-radius: 18px; padding: 40px 20px; margin-top: -55px; position: relative; z-index: 3; box-shadow: 0 25px 50px rgba(10, 40, 40, .25); }
-    .ab-stat { text-align: center; padding: 10px; }
-    .ab-stat .ab-num { font-size: 42px; font-weight: 800; color: #ADFF1C; line-height: 1; margin-bottom: 8px; }
-    .ab-stat p { color: rgba(255, 255, 255, .85); margin: 0; font-size: 16px; }
 
     /* Steps */
     .ab-step { position: relative; background: #fff; border-radius: 14px; padding: 30px 24px; height: 100%; border-top: 4px solid #104041; box-shadow: 0 10px 30px rgba(16, 64, 65, .07); }
@@ -302,17 +334,21 @@ $aboutFaqs = [
     .testimonial-boxarea .list-area .list span { display: inline-block; font-size: 16px; font-weight: 600; line-height: 16px; color: #090B0E; }
 
     @media (max-width: 991px) {
-      .ab-hero { padding: 140px 0 80px; }
-      .ab-hero h1 { font-size: 38px; }
+      .ab-hero { padding: 130px 0 70px; }
+      .ab-hero h1 { font-size: 40px; }
+      .ab-hcard-wrap { margin-top: 46px; }
       .ab-title { font-size: 32px; }
       .ab-section { padding: 70px 0; }
       .ab-founder { margin-top: 40px; }
     }
     @media (max-width: 575px) {
-      .ab-hero h1 { font-size: 31px; }
-      .ab-hero p { font-size: 17px; }
+      .ab-hero h1 { font-size: 32px; }
+      .ab-hero .ab-intro { font-size: 17px; }
+      .ab-hcard { padding: 20px 20px 46px; }
+      .ab-hstat .ab-num { font-size: 26px; }
+      .ab-float-1 { right: 0; }
+      .ab-float-2 { right: 12px; }
       .ab-title { font-size: 27px; }
-      .ab-stat .ab-num { font-size: 34px; }
     }
   </style>
 
@@ -327,59 +363,83 @@ $aboutFaqs = [
   <!--===== HERO =======-->
   <section class="ab-hero">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-10">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
           <nav class="ab-breadcrumb" aria-label="Breadcrumb">
-            <a href="<?= $site ?>">Home</a> <i class="fa-solid fa-angle-right" style="color:#fff;font-size:12px;"></i> <span>About</span>
+            <a href="<?= $site ?>">Home</a><i class="fa-solid fa-angle-right"></i><span>About</span>
           </nav>
-          <h1>About NikhilWorks: <em>Websites, SEO &amp; Ads</em> That Grow Your Business</h1>
-          <p>NikhilWorks is a digital studio in New Delhi, founded by Nikhil Gupta in 2022. We build websites and mobile apps, then help people find them through SEO, Google Ads and Meta Ads, for businesses across India, Dubai, the UK and the USA.</p>
-          <ul class="ab-facts">
-            <li><i class="fa-solid fa-calendar-check"></i>Since August 2022</li>
-            <li><i class="fa-solid fa-location-dot"></i>Karampura, New Delhi</li>
-            <li><i class="fa-solid fa-star"></i><?= $aboutAvgRating ?> on Google from <?= $aboutReviewCount ?> reviews</li>
-            <li><i class="fa-solid fa-earth-asia"></i>India, UAE, UK &amp; USA</li>
-          </ul>
+          <h1><span class="ab-pill"><span class="ab-dot"></span>About NikhilWorks · New Delhi</span>Websites, SEO &amp; Ads That <em>Grow Your Business</em></h1>
+          <p class="ab-intro">Founded by Nikhil Gupta in 2022, NikhilWorks builds websites and mobile apps, then brings you customers through SEO, Google Ads and Meta Ads. We work with businesses across India, Dubai, the UK and the USA.</p>
           <div class="ab-btns">
             <a href="<?= $site ?>contact/" class="header-btn9">Book a Free Consultation <i class="fa-solid fa-arrow-right"></i></a>
-            <a href="https://wa.me/918368552640" class="ab-btn-ghost" target="_blank" rel="noopener">Chat on WhatsApp <i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://wa.me/918368552640" class="ab-btn-ghost" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+          </div>
+          <div class="ab-trust">
+            <div class="ab-trust-item">
+              <img src="<?= $site ?>assets/img/icons/google.svg" alt="Google" width="22" height="22">
+              <span class="ab-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+              <span><strong><?= $aboutAvgRating ?></strong> from <?= $aboutReviewCount ?> reviews</span>
+            </div>
+            <div class="ab-trust-item"><i class="fa-solid fa-location-dot"></i> Karampura, New Delhi</div>
+            <div class="ab-trust-item"><i class="fa-solid fa-earth-asia"></i> India, UAE, UK &amp; USA</div>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="ab-hcard-wrap">
+            <div class="ab-float ab-float-1">
+              <span class="ab-float-ico"><i class="fa-solid fa-star"></i></span>
+              <span><?= $aboutAvgRating ?> on Google<small><?= $aboutReviewCount ?> client reviews</small></span>
+            </div>
+            <div class="ab-hcard">
+              <div class="ab-hcard-top">
+                <?php if ($aboutFounderPhoto): ?>
+                  <img src="<?= $aboutFounderPhoto ?>" alt="Nikhil Gupta, founder of NikhilWorks" class="ab-hcard-avatar" width="72" height="72">
+                <?php else: ?>
+                  <div class="ab-hcard-avatar" aria-hidden="true">NG</div>
+                <?php endif; ?>
+                <div>
+                  <h2>Nikhil Gupta <i class="fa-solid fa-circle-check"></i></h2>
+                  <p>Founder, NikhilWorks · Web Developer &amp; SEO Specialist</p>
+                </div>
+              </div>
+              <div class="ab-hcard-stats">
+                <div class="ab-hstat">
+                  <div class="ab-num"><span class="ab-count" data-count="<?= (int) $aboutProjects ?>"><?= (int) $aboutProjects ?>+</span></div>
+                  <span>Projects delivered</span>
+                </div>
+                <div class="ab-hstat">
+                  <div class="ab-num"><span class="ab-count" data-count="<?= (int) $aboutYears ?>"><?= (int) $aboutYears ?>+</span></div>
+                  <span>Years in business</span>
+                </div>
+                <div class="ab-hstat">
+                  <div class="ab-num"><span class="ab-count" data-count="20">20+</span></div>
+                  <span>Happy clients</span>
+                </div>
+                <div class="ab-hstat">
+                  <div class="ab-num"><?= $aboutAvgRating ?><i class="fa-solid fa-star"></i></div>
+                  <span>Google rating</span>
+                </div>
+              </div>
+              <div class="ab-hcard-label">What we do</div>
+              <ul class="ab-hchips">
+                <li><i class="fa-solid fa-laptop-code"></i>Websites</li>
+                <li><i class="fa-solid fa-mobile-screen-button"></i>Mobile Apps</li>
+                <li><i class="fa-solid fa-magnifying-glass-chart"></i>SEO</li>
+                <li><i class="fa-brands fa-google"></i>Google Ads</li>
+                <li><i class="fa-brands fa-facebook"></i>Meta Ads</li>
+                <li><i class="fa-solid fa-robot"></i>AI Automation</li>
+              </ul>
+            </div>
+            <div class="ab-float ab-float-2">
+              <span class="ab-float-ico"><i class="fa-solid fa-calendar-check"></i></span>
+              <span>Since August 2022<small>Based in New Delhi</small></span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!--===== STATS =======-->
-  <div class="container">
-    <div class="ab-stats">
-      <div class="row">
-        <div class="col-6 col-lg-3">
-          <div class="ab-stat">
-            <div class="ab-num"><span class="counter" data-count="<?= (int) $aboutProjects ?>"><?= (int) $aboutProjects ?>+</span></div>
-            <p>Projects delivered</p>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="ab-stat">
-            <div class="ab-num"><span class="counter" data-count="<?= (int) $aboutYears ?>"><?= (int) $aboutYears ?>+</span></div>
-            <p>Years in business</p>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="ab-stat">
-            <div class="ab-num"><span class="counter" data-count="20">20+</span></div>
-            <p>Happy clients</p>
-          </div>
-        </div>
-        <div class="col-6 col-lg-3">
-          <div class="ab-stat">
-            <div class="ab-num"><?= $aboutAvgRating ?><i class="fa-solid fa-star" style="font-size:26px;margin-left:6px;"></i></div>
-            <p>Rating from <?= $aboutReviewCount ?> Google reviews</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!--===== WHO WE ARE =======-->
   <section class="ab-section" id="who-we-are">
@@ -791,19 +851,17 @@ $aboutFaqs = [
 
   <?php include_once "includes/footer.php" ?>
 
-  <!-- Counter Animation Script -->
+  <!-- Counter animation (own class; the theme's countUp also targets .counter) -->
   <script>
     $(document).ready(function() {
-      $('.counter').each(function() {
-        const targetCount = parseInt($(this).attr('data-count') || $(this).text(), 10) || 0;
-        $(this).prop('Counter', 0).animate({
-          Counter: targetCount
-        }, {
-          duration: 2000,
+      $('.ab-count').each(function() {
+        var $el = $(this);
+        var target = parseInt($el.attr('data-count'), 10) || 0;
+        $({ n: 0 }).animate({ n: target }, {
+          duration: 1800,
           easing: 'swing',
-          step: function(now) {
-            $(this).text(Math.ceil(now) + '+');
-          }
+          step: function(now) { $el.text(Math.ceil(now) + '+'); },
+          complete: function() { $el.text(target + '+'); }
         });
       });
     });
