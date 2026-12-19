@@ -65,11 +65,11 @@ $heroImage = $site . 'assets/img/all-images/about-img6.png';
   'areaServed' => [
     '@type' => 'Place',
     'name' => $c['city_name'],
-    'address' => [
+    'address' => array_filter([
       '@type' => 'PostalAddress',
-      'addressRegion' => $c['schema_region'],
-      'addressCountry' => $c['schema_country'],
-    ],
+      'addressRegion' => $c['schema_region'] ?? '',
+      'addressCountry' => $c['schema_country'] ?? '',
+    ], fn($v) => $v !== ''),
   ],
   'priceRange' => '₹₹',
 ], JSON_UNESCAPED_SLASHES) ?>
