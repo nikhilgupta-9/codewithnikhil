@@ -51,14 +51,26 @@ $heroImage = $site . 'assets/img/all-images/about-img6.png';
   'logo' => 'https://nikhilworks.com/assets/img/logo/preloader4.png',
   'image' => 'https://nikhilworks.com/assets/img/preview.png',
   'description' => $c['description'],
+  // The business is run remotely from Delhi: use its real address and mark
+  // the city as the area served, rather than an empty address in that city.
   'address' => [
     '@type' => 'PostalAddress',
-    'addressLocality' => $c['schema_city'],
-    'addressRegion' => $c['schema_region'],
-    'addressCountry' => $c['schema_country'],
+    'streetAddress' => 'Karampura',
+    'addressLocality' => 'New Delhi',
+    'addressRegion' => 'Delhi',
+    'postalCode' => '110015',
+    'addressCountry' => 'IN',
   ],
-  'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $c['lat'], 'longitude' => $c['lng']],
-  'areaServed' => $c['city_name'],
+  'geo' => ['@type' => 'GeoCoordinates', 'latitude' => '28.6678', 'longitude' => '77.1378'],
+  'areaServed' => [
+    '@type' => 'Place',
+    'name' => $c['city_name'],
+    'address' => [
+      '@type' => 'PostalAddress',
+      'addressRegion' => $c['schema_region'],
+      'addressCountry' => $c['schema_country'],
+    ],
+  ],
   'priceRange' => '₹₹',
 ], JSON_UNESCAPED_SLASHES) ?>
 </script>
