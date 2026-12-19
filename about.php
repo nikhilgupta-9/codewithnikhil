@@ -227,7 +227,6 @@ $aboutFaqs = [
     .ab-pill .ab-dot { width: 8px; height: 8px; border-radius: 50%; background: #ADFF1C; box-shadow: 0 0 0 0 rgba(173, 255, 28, .7); animation: abPulse 2s infinite; }
     @keyframes abPulse { 0% { box-shadow: 0 0 0 0 rgba(173, 255, 28, .6); } 70% { box-shadow: 0 0 0 10px rgba(173, 255, 28, 0); } 100% { box-shadow: 0 0 0 0 rgba(173, 255, 28, 0); } }
     .ab-hero h1 { color: #fff; font-size: 54px; line-height: 1.12; font-weight: 800; margin-bottom: 20px; letter-spacing: -.5px; }
-    .ab-hero h1 .ab-pill { display: flex; width: fit-content; line-height: 1.3; letter-spacing: 0; margin-bottom: 22px; }
     .ab-hero h1 em { font-style: normal; color: #ADFF1C; position: relative; white-space: nowrap; }
     .ab-hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 8px; background: rgba(173, 255, 28, .22); border-radius: 4px; z-index: -1; }
     .ab-hero .ab-intro { color: rgba(255, 255, 255, .82); font-size: 18.5px; line-height: 1.7; max-width: 600px; margin-bottom: 30px; }
@@ -368,7 +367,8 @@ $aboutFaqs = [
           <nav class="ab-breadcrumb" aria-label="Breadcrumb">
             <a href="<?= $site ?>">Home</a><i class="fa-solid fa-angle-right"></i><span>About</span>
           </nav>
-          <h1><span class="ab-pill"><span class="ab-dot"></span>About NikhilWorks · New Delhi</span>Websites, SEO &amp; Ads That <em>Grow Your Business</em></h1>
+          <div class="ab-pill"><span class="ab-dot"></span>About NikhilWorks · New Delhi</div>
+          <h1>Websites, SEO &amp; Ads That <em>Grow Your Business</em></h1>
           <p class="ab-intro">Founded by Nikhil Gupta in 2022, NikhilWorks builds websites and mobile apps, then brings you customers through SEO, Google Ads and Meta Ads. We work with businesses across India, Dubai, the UK and the USA.</p>
           <div class="ab-btns">
             <a href="<?= $site ?>contact/" class="header-btn9">Book a Free Consultation <i class="fa-solid fa-arrow-right"></i></a>

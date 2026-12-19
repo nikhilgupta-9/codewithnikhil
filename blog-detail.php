@@ -702,7 +702,7 @@ $dateModified  = date('c', strtotime(!empty($blog['updated_at']) ? $blog['update
                 </a>
             <?php endif; ?>
             
-            <?php if (!empty($contact['discord'])): ?>
+            <?php if (!empty($contact['discord']) && preg_match('~^https?://(www\.)?(discord\.gg/|discord\.com/(invite|users)/)~i', $contact['discord'])): ?>
                 <a href="<?= htmlspecialchars($contact['discord']) ?>" 
                    target="_blank" rel="noopener noreferrer" 
                    class="platform-link"
