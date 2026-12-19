@@ -9,9 +9,11 @@ $cat_slug = $_GET['alias'] ?? '';
 $cat_slug = mysqli_real_escape_string($conn, $cat_slug);
 $sql = "SELECT slug_url, cate_id FROM sub_categories WHERE slug_url = '$cat_slug'";
 $res = mysqli_query($conn, $sql);
-if (!$res || mysqli_num_rows($res) == 0) {
-  header("Location: $site");
-  exit;
+if (!$res) {
+  nw_send_503();
+}
+if (mysqli_num_rows($res) == 0) {
+  nw_send_404();
 }
 $row = mysqli_fetch_assoc($res);
 $cate_id = $row['cate_id'];

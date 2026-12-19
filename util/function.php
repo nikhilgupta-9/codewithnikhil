@@ -6,6 +6,39 @@ if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
     session_cache_limiter('');
 }
 
+/**
+ * Answer a missing page with a real 404 at the requested URL. Redirecting to
+ * /404.php or the homepage makes Search Console report "Soft 404" or
+ * "Page with redirect" instead of a clean "Not found".
+ */
+if (!function_exists('nw_send_404')) {
+  function nw_send_404(): void
+  {
+    global $conn, $site;
+    if (!headers_sent()) {
+      http_response_code(404);
+    }
+    include __DIR__ . '/../404.php';
+    exit();
+  }
+}
+
+/**
+ * Answer a temporary database failure with 503 + Retry-After so Google retries
+ * later instead of following a redirect to a page that does not exist.
+ */
+if (!function_exists('nw_send_503')) {
+  function nw_send_503(): void
+  {
+    if (!headers_sent()) {
+      http_response_code(503);
+      header('Retry-After: 600');
+    }
+    echo 'Service temporarily unavailable. Please try again in a few minutes.';
+    exit();
+  }
+}
+
 // Safely escape a string for use inside a hand-built JSON-LD string value.
 // addslashes() produces \' which is not a valid JSON escape and breaks
 // structured data (Google Search Console: "Bad escape sequence in string").
@@ -204,7 +237,7 @@ function get_trending_product(){
 
     
     if (!$res) {
-        header("Location: 500.php"); 
+        nw_send_503(); 
                 exit(); 
     }
 
@@ -225,7 +258,7 @@ function get_blog_home()
     $res_blog = mysqli_query($conn, $sql_blog);
 
     if (!$res_blog) {
-        header("Location: 500.php"); // ✅ Remove spaces around colon
+        nw_send_503(); // ✅ Remove spaces around colon
         exit(); // ✅ Always add exit after header redirect
     }
 
@@ -247,7 +280,7 @@ function get_blog($limit)
     $res_blog = mysqli_query($conn, $sql_blog);
 
     if (!$res_blog) {
-        header("Location: 500.php"); // ✅ Remove spaces around colon
+        nw_send_503(); // ✅ Remove spaces around colon
         exit(); // ✅ Always add exit after header redirect
     }
 
@@ -272,14 +305,14 @@ function fetch_blog_detail($slug)
     $res_blog = mysqli_query($conn, $sql_blog);
 
     if (!$res_blog) {
-        header("Location: 500.php");
+        nw_send_503();
         exit();
     }
 
     $blog_det = mysqli_fetch_assoc($res_blog);
 
     if (!$blog_det) {
-        header("Location: ".$site."404.php");
+        nw_send_404();
         exit();
     }
 
@@ -324,7 +357,7 @@ function fetch_product_page()
     $res = mysqli_query($conn, $sql1);
 
     if (!$res || mysqli_num_rows($res) == 0) {
-        header("Location: 404.php");
+        nw_send_404();
         exit();
     }
 
@@ -392,11 +425,11 @@ function footer_product()
     $product = [];
 
     if (!$res_foot) {
-        header('Location: 500.php');
+        nw_send_503();
     }
     while ($row = mysqli_fetch_assoc($res_foot)) {
         if (!$row) {
-            header("Location: 404.php");
+            nw_send_404();
         } else {
             $product[] = $row;
         }
@@ -413,11 +446,11 @@ function testimonial(){
     $test = [];
 
     if(!$res_test){
-        header('Location: 500.php');
+        nw_send_503();
     }else{
         while($row = mysqli_fetch_assoc($res_test)){
             if(!$row){
-                header('Location: 404.php');
+                nw_send_404();
             }else{
                 $test[] = $row;
             }
