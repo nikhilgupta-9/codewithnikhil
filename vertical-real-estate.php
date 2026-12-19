@@ -13,6 +13,8 @@ if (!isset($pages[$page]) || !isset($content[$page])) {
 
 $c = $pages[$page];
 $u = $content[$page];
+include_once __DIR__ . '/includes/seo-unindexed-layer.php';
+[$c, $u] = nw_unindexed_apply($c, $u, $page);
 $projectCount = count_portfolio_projects();
 if ($projectCount < 20) $projectCount = 25;
 $yearsExperience = years_in_business(2022, 8);
@@ -481,6 +483,7 @@ $heroImage = hub_image_url($site, 'verticals', 'real-estate-' . hub_country_slug
   </div>
 </section>
 
+<?= nw_unindexed_section($page) ?>
 <!--===== FAQ SECTION =====-->
 <section class="py-5" style="background: #FFFFFF;">
   <div class="container py-4">
