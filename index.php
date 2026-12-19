@@ -695,14 +695,6 @@ $homeFaqs = [
       .hw-founder { padding: 22px; }
       .hw-float-1 { right: 4px; } .hw-float-2 { left: 4px; }
       .hw-step-body { padding-left: 18px; }
-      .hw-svc { padding: 22px 20px; }
-      .hw-svc-points { display: none; }
-      .hw-svc-grid { flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; -webkit-overflow-scrolling: touch; }
-      .hw-svc-grid > .hw-svc-col { flex: 0 0 84%; max-width: 84%; scroll-snap-align: start; }
-      .hw-swipe-hint { display: block !important; }
-      .hw-filter { flex-wrap: nowrap !important; overflow-x: auto; justify-content: flex-start !important; padding-bottom: 6px; margin-left: -12px; margin-right: -12px; padding-left: 12px; scrollbar-width: none; }
-      .hw-filter::-webkit-scrollbar { display: none; }
-      .hw-filter-btn { flex-shrink: 0; font-size: 13.5px !important; padding: 8px 14px !important; }
     }
 
     /* Services */
@@ -716,9 +708,14 @@ $homeFaqs = [
     .hw-filter-btn.is-active { background: #104041; color: #ADFF1C; border-color: #104041; }
     .hw-filter-count { font-size: 12px; background: rgba(16, 64, 65, .1); border-radius: 20px; padding: 1px 8px; }
     .hw-filter-btn.is-active .hw-filter-count { background: rgba(173, 255, 28, .2); }
-    .hw-svc-col { transition: opacity .3s ease, transform .3s ease; }
-    .hw-svc-col.is-out { opacity: 0; transform: scale(.96); }
-    .hw-svc-col.is-hidden { display: none; }
+    /* Filter never removes cards: matches move to the front, the rest dim, so the section height stays the same */
+    .hw-svc-col .hw-svc { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, opacity .3s ease, filter .3s ease; }
+    .hw-svc-col.is-dim .hw-svc { opacity: .4; filter: grayscale(.7); }
+    .hw-svc-col.is-dim .hw-svc:hover, .hw-svc-col.is-dim .hw-svc:focus-within { opacity: .9; filter: none; }
+    .hw-svc-col.is-match .hw-svc { border-color: #104041; box-shadow: 0 14px 34px rgba(16, 64, 65, .12); }
+    .hw-svc-col.is-match .hw-svc-icon { background: #104041; color: #ADFF1C; }
+    .hw-filter-status { text-align: center; color: #557273; font-size: 14px; font-weight: 600; margin: -20px 0 24px; min-height: 21px; }
+    .hw-filter-status strong { color: #104041; }
     .hw-svc { position: relative; height: 100%; display: flex; flex-direction: column; background: #fff; border: 1px solid #e1eceb; border-radius: 20px;
       padding: 28px 24px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
     .hw-svc::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
@@ -740,9 +737,33 @@ $homeFaqs = [
     .hw-svc-actions { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 16px; border-top: 1px dashed #dfe6e6; }
     .hw-svc-quote { font-size: 13.5px; font-weight: 700; color: #104041; background: #ADFF1C; padding: 7px 14px; border-radius: 8px; transition: all .2s; }
     .hw-svc-quote:hover { background: #104041; color: #ADFF1C; }
-    .hw-swipe-hint { color: #557273; font-size: 13.5px; font-weight: 600; margin: -18px 0 12px; }
+    .hw-swipe-hint { display: none; color: #557273; font-size: 13.5px; font-weight: 600; margin: 0 0 10px; }
     .hw-services-foot { text-align: center; margin-top: 44px; }
     .hw-services-foot p { color: #3D4C5E; font-size: 16px; margin-bottom: 20px; }
+    @media (max-width: 991px) {
+      .hw-services-head { margin-bottom: 24px; }
+      .hw-services-intro { font-size: 16px; }
+      .hw-svc h3 { font-size: 19px; }
+    }
+    @media (max-width: 767px) {
+      .hw-filter { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 8px; margin: 0 -12px 18px; padding: 2px 12px 8px; scrollbar-width: none; scroll-snap-type: x proximity; }
+      .hw-filter::-webkit-scrollbar { display: none; }
+      .hw-filter-btn { flex-shrink: 0; font-size: 13.5px; padding: 8px 14px; scroll-snap-align: start; }
+      .hw-filter-status { margin: 0 0 12px; text-align: left; font-size: 13.5px; }
+      .hw-swipe-hint { display: block; }
+      .hw-svc-grid { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 12px; padding-bottom: 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+      .hw-svc-grid::-webkit-scrollbar { display: none; }
+      .hw-svc-grid > .hw-svc-col { flex: 0 0 82%; max-width: 82%; scroll-snap-align: start; }
+      .hw-svc { padding: 22px 20px; }
+      .hw-svc:hover { transform: none; }
+      .hw-svc p { font-size: 14.5px; margin-bottom: 12px; }
+      .hw-svc-points li { font-size: 14px; }
+      .hw-services-foot { margin-top: 26px; }
+      .hw-services-foot .header-btn11 { width: 100%; justify-content: center; }
+    }
+    @media (min-width: 576px) and (max-width: 767px) {
+      .hw-svc-grid > .hw-svc-col { flex: 0 0 60%; max-width: 60%; }
+    }
     /* ===== HOME LOWER SECTIONS (shared heading style, marquee, pricing, cities, FAQ, CTA) ===== */
     .hw-sec-head { margin-bottom: 10px; }
     .hw-sec-head .hw-h2, .testimonia4-header .hw-h2, .blog4-header .hw-h2 { margin-bottom: 12px; }
@@ -1156,14 +1177,15 @@ $homeFaqs = [
       </div>
 
       <div class="hw-filter" role="group" aria-label="Filter services" data-aos="fade-up">
-        <button type="button" class="hw-filter-btn is-active" data-filter="all" aria-pressed="true"><i class="fa-solid fa-layer-group"></i> All services <span class="hw-filter-count">12</span></button>
-        <button type="button" class="hw-filter-btn" data-filter="web" aria-pressed="false"><i class="fa-solid fa-display"></i> Websites <span class="hw-filter-count">5</span></button>
-        <button type="button" class="hw-filter-btn" data-filter="apps" aria-pressed="false"><i class="fa-solid fa-mobile-screen"></i> Apps &amp; Software <span class="hw-filter-count">4</span></button>
-        <button type="button" class="hw-filter-btn" data-filter="growth" aria-pressed="false"><i class="fa-solid fa-chart-line"></i> SEO &amp; Ads <span class="hw-filter-count">2</span></button>
-        <button type="button" class="hw-filter-btn" data-filter="ai" aria-pressed="false"><i class="fa-solid fa-robot"></i> AI &amp; Automation <span class="hw-filter-count">1</span></button>
+        <button type="button" class="hw-filter-btn is-active" data-filter="all" data-label="All services" aria-pressed="true"><i class="fa-solid fa-layer-group"></i> All services <span class="hw-filter-count">12</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="web" data-label="Websites" aria-pressed="false"><i class="fa-solid fa-display"></i> Websites <span class="hw-filter-count">5</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="apps" data-label="Apps &amp; Software" aria-pressed="false"><i class="fa-solid fa-mobile-screen"></i> Apps &amp; Software <span class="hw-filter-count">4</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="growth" data-label="SEO &amp; Ads" aria-pressed="false"><i class="fa-solid fa-chart-line"></i> SEO &amp; Ads <span class="hw-filter-count">2</span></button>
+        <button type="button" class="hw-filter-btn" data-filter="ai" data-label="AI &amp; Automation" aria-pressed="false"><i class="fa-solid fa-robot"></i> AI &amp; Automation <span class="hw-filter-count">1</span></button>
       </div>
 
-      <p class="hw-swipe-hint" style="display:none">Swipe to see more <i class="fa-solid fa-arrow-right"></i></p>
+      <p class="hw-filter-status" id="hw-filter-status" aria-live="polite">Showing all <strong>12</strong> services</p>
+      <p class="hw-swipe-hint" aria-hidden="true">Swipe to see more <i class="fa-solid fa-arrow-right"></i></p>
       <div class="row g-4 hw-svc-grid" id="hw-svc-grid">
         <div class="col-lg-4 col-md-6 hw-svc-col" data-cat="web">
           <article class="hw-svc">
@@ -1921,17 +1943,57 @@ $homeFaqs = [
         card.addEventListener('mouseleave', function () { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
       }
 
-      // Services: filter buttons (every card stays in the HTML for search engines)
-      var cols = document.querySelectorAll('.hw-svc-col');
+      // Services: filter buttons. Cards are never hidden: matching cards move to the front and the
+      // rest dim, so the section keeps its height and nothing below it jumps.
+      var grid = document.getElementById('hw-svc-grid');
+      var cols = Array.prototype.slice.call(document.querySelectorAll('.hw-svc-col'));
+      var status = document.getElementById('hw-filter-status');
+      function applyFilter(btn) {
+        var f = btn.getAttribute('data-filter');
+        var before = cols.map(function (c) { return c.getBoundingClientRect(); });
+        var n = 0;
+        document.querySelectorAll('.hw-filter-btn').forEach(function (b) { var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        cols.forEach(function (c, i) {
+          var match = f === 'all' || c.getAttribute('data-cat') === f;
+          if (match) n++;
+          c.classList.toggle('is-dim', !match);
+          c.classList.toggle('is-match', match && f !== 'all');
+          c.style.order = match ? i : 100 + i;
+        });
+        if (status) {
+          var label = btn.getAttribute('data-label') || '';
+          status.innerHTML = f === 'all' ? 'Showing all <strong>' + cols.length + '</strong> services' : '<strong>' + n + '</strong> of ' + cols.length + ' services match ' + label + ', shown first';
+        }
+        if (grid && grid.scrollWidth > grid.clientWidth + 4) grid.scrollTo({ left: 0, behavior: reduce ? 'auto' : 'smooth' });
+        if (reduce) return;
+        // Slide cards from their old place to the new one (FLIP)
+        cols.forEach(function (c, i) {
+          var a = before[i], b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+          if (!dx && !dy) return;
+          c.style.transition = 'none';
+          c.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+          requestAnimationFrame(function () { requestAnimationFrame(function () { c.style.transition = 'transform .45s cubic-bezier(.2,.7,.2,1)'; c.style.transform = ''; }); });
+        });
+      }
+      // Give every card the same height on wider screens, so reordering never changes row heights
+      var cards = document.querySelectorAll('.hw-svc');
+      function evenCards() {
+        cards.forEach(function (c) { c.style.minHeight = ''; });
+        if (window.innerWidth < 768) return;
+        var h = 0;
+        cards.forEach(function (c) { h = Math.max(h, c.offsetHeight); });
+        cards.forEach(function (c) { c.style.minHeight = h + 'px'; });
+      }
+      evenCards();
+      window.addEventListener('load', evenCards);
+      var rt = 0;
+      window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(evenCards, 150); });
       document.querySelectorAll('.hw-filter-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var f = btn.getAttribute('data-filter');
-          document.querySelectorAll('.hw-filter-btn').forEach(function (b) { var on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-          cols.forEach(function (c) {
-            var show = f === 'all' || c.getAttribute('data-cat') === f;
-            if (show) { c.classList.remove('is-hidden'); requestAnimationFrame(function () { c.classList.remove('is-out'); }); }
-            else { c.classList.add('is-out'); setTimeout(function () { if (c.classList.contains('is-out')) c.classList.add('is-hidden'); }, reduce ? 0 : 250); }
-          });
+          applyFilter(btn);
+          // Centre the chosen chip inside the chip row only (scrollIntoView would also shift the page sideways)
+          var bar = btn.parentElement;
+          if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: btn.offsetLeft - bar.offsetLeft - (bar.clientWidth - btn.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
         });
       });
 
