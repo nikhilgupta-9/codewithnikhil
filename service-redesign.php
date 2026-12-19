@@ -16,6 +16,8 @@ if (!isset($pages[$page]) || !isset($content[$page])) {
 
 $c = $pages[$page];
 $u = $content[$page];
+include_once __DIR__ . '/includes/seo-unindexed-layer.php';
+[$c, $u] = nw_unindexed_apply($c, $u, $page);
 $isHub = in_array($page, $hubSlugs, true);
 $seoSlugs = ['US' => 'seo-services-usa/', 'GB' => 'seo-services-uk/', 'IN' => 'seo-services-india/', 'AE' => 'seo-services-uae/', 'CA' => 'seo-services-canada/', 'AU' => 'seo-services-australia/'];
 $seoLink = $seoSlugs[$c['schema_country']] ?? 'services/';
@@ -836,6 +838,7 @@ if ($u['layout'] === 'A') {
   </div>
 </section>
 
+<?= nw_unindexed_section($page) ?>
 <!--===== FAQ SECTION =======-->
 <section class="py-5">
   <div class="container py-4">

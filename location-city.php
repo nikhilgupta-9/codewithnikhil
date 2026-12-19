@@ -13,6 +13,8 @@ if (!isset($pages[$slug]) || !isset($content[$slug])) {
 
 $c = $pages[$slug];
 $u = $content[$slug];
+include_once __DIR__ . '/includes/seo-unindexed-layer.php';
+[$c, $u] = nw_unindexed_apply($c, $u, $slug);
 $contact = contact_us();
 $projectCount = count_portfolio_projects();
 if ($projectCount < 20) $projectCount = 25;
@@ -639,6 +641,7 @@ $heroImage = $site . 'assets/img/all-images/about-img6.png';
   </div>
 </section>
 
+<?= nw_unindexed_section($slug) ?>
 <!--===== FAQ SECTION =====-->
 <section class="py-5" style="background: #FFFFFF;">
   <div class="container py-4">
