@@ -249,7 +249,7 @@ $services = get_sub_category($limit);
                 <?php if (!empty($contact['github'])): ?><li><a href="<?= $contact['github'] ?>"><i class="fa-brands fa-github"></i></a></li><?php endif; ?>
                 <?php if (!empty($contact['devto'])): ?><li><a href="<?= $contact['devto'] ?>"><i class="fa-brands fa-dev"></i></a></li><?php endif; ?>
                 <?php if (!empty($contact['hashnode'])): ?><li><a href="<?= $contact['hashnode'] ?>"><i class="fa-solid fa-hashtag"></i></a></li><?php endif; ?>
-                <?php if (!empty($contact['discord'])): ?><li><a href="<?= $contact['discord'] ?>"><i class="fa-brands fa-discord"></i></a></li><?php endif; ?>
+                <?php if (!empty($contact['discord']) && preg_match('~^https?://(www\.)?(discord\.gg/|discord\.com/(invite|users)/)~i', $contact['discord'])): ?><li><a href="<?= $contact['discord'] ?>"><i class="fa-brands fa-discord"></i></a></li><?php endif; ?>
                 <?php if (!empty($contact['producthunt'])): ?><li><a href="<?= $contact['producthunt'] ?>"><i class="fa-brands fa-product-hunt"></i></a></li><?php endif; ?>
                 <?php if (!empty($contact['google_review'])): ?><li><a href="<?= $contact['google_review'] ?>"><i class="fa-brands fa-google"></i></a></li><?php endif; ?>
               </ul>
