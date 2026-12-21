@@ -4,15 +4,16 @@
 // and adding its slug to the "India location pages" RewriteRule in .htaccess.
 return [
   'web-designer-delhi' => [
-    'title' => 'Web Designer in Delhi, Okhla, Nehru Place | Get Dynamic Website At ₹8,999 in Delhi, Laxmi Nagar | Outsource Web Designer for E-commerce & Retail in Delhi | nikhilworks.com',
-    'h1' => 'Best Outsource Website Designer in Delhi',
-    'description' => 'Hire a professional web designer in Delhi for responsive, SEO-friendly and conversion-focused websites. Get custom website design, WordPress & business website solutions.',
+    'title' => 'Web Designer in Delhi | Websites from ₹7,999 | NikhilWorks',
+    'h1' => 'Web Designer and Website Developer in Delhi',
+    'description' => 'Website design and development in Delhi NCR for shops, traders, clinics and startups. WordPress from ₹7,999, e-commerce from ₹21,999. Meet us in West Delhi.',
     'keywords' => 'web designer in Delhi, web designer Delhi, website designer in Delhi, website design Delhi, web design company Delhi, freelance web designer Delhi, professional web designer Delhi, website development Delhi',
     'canonical' => 'https://nikhilworks.com/web-designer-delhi/',
     'hero_sub' => 'Custom websites built for Delhi businesses — affordable, fast, and SEO-ready.',
     'city_name' => 'Delhi',
-    'schema_city' => 'Delhi', 'schema_region' => 'DL', 'schema_country' => 'IN',
-    'lat' => '28.7041', 'lng' => '77.1025',
+    'schema_city' => 'New Delhi', 'schema_region' => 'DL', 'schema_country' => 'IN',
+    'schema_street' => 'Karampura', 'schema_postal' => '110015', 'schema_phone' => '+91-8368552640',
+    'lat' => '28.6678', 'lng' => '77.1378',
   ],
   'web-developer-india' => [
     'title' => 'Web Developer in India | Outsource Website Development Agency for E-commerce & Retail in India | nikhilworks.com',

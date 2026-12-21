@@ -65,11 +65,11 @@ $heroImage = ($isPriorityHub ? hub_image_url($site, 'locations', 'india') : null
     'addressLocality' => $c['schema_city'],
     'addressRegion' => $c['schema_region'],
     'addressCountry' => $c['schema_country'],
-  ],
+  ] + (!empty($c['schema_street']) ? ['streetAddress' => $c['schema_street'], 'postalCode' => $c['schema_postal']] : []),
   'geo' => ['@type' => 'GeoCoordinates', 'latitude' => $c['lat'], 'longitude' => $c['lng']],
   'areaServed' => $c['city_name'],
   'priceRange' => '₹₹',
-], JSON_UNESCAPED_SLASHES) ?>
+] + (!empty($c['schema_phone']) ? ['telephone' => $c['schema_phone']] : []), JSON_UNESCAPED_SLASHES) ?>
 </script>
 <script type="application/ld+json">
 <?= json_encode([
@@ -648,6 +648,7 @@ $heroImage = ($isPriorityHub ? hub_image_url($site, 'locations', 'india') : null
   </div>
 </section>
 
+<?php if ($page === 'web-designer-delhi') { include_once __DIR__ . '/includes/delhi-hub.php'; echo nw_delhi_hub($site); } ?>
 <?= nw_unindexed_section($page) ?>
 <!--===== FAQ ACCORDION SECTION =====-->
 <section class="py-5" style="background: #FFFFFF;">
