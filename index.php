@@ -73,8 +73,8 @@ $homeFaqs = [
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- Primary SEO Meta Tags (High-End Keyword Optimised) -->
-  <title>NikhilWorks | Hire Freelance Developer &amp; Top Web Designer India</title>
-  <meta name="description" content="Hire Nikhil Gupta — Top Freelance Web Designer &amp; Full-Stack Freelance Developer in India. Custom software development, responsive web design, CRM &amp; ERP systems, PHP 8.2, MERN Stack, WordPress, AI chatbots &amp; Google #1 SEO rankings across Delhi NCR, Mumbai, Bangalore, USA, UK, UAE &amp; Australia.">
+  <title>Freelance Web Developer in Delhi | Nikhil Gupta, NikhilWorks</title>
+  <meta name="description" content="Freelance web developer in Delhi NCR. Business websites from ₹7,999, e-commerce, PHP, WordPress, SEO and Google Ads. Talk to Nikhil directly on WhatsApp.">
   <meta name="keywords" content="hire freelance developer, freelance developer india, freelance web developer, freelance software developer, freelance web designer, full stack freelance developer, hire freelance software developer, top freelance developer, best freelance developer india, freelance web designer and developer, web designer delhi ncr, custom software development, hire web developer">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="Nikhil Gupta - NikhilWorks">
@@ -100,7 +100,7 @@ $homeFaqs = [
   <meta property="og:site_name" content="NikhilWorks">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="en_IN">
-  <meta property="og:title" content="NikhilWorks — Hire Top Freelance Developer &amp; Web Designer">
+  <meta property="og:title" content="Freelance Web Developer in Delhi | Nikhil Gupta, NikhilWorks">
   <meta property="og:description" content="Custom software development, bespoke UI/UX web design, e-commerce systems, 24/7 AI chatbots &amp; Google #1 SEO rankings for businesses in India, USA, UK, UAE &amp; Australia.">
   <meta property="og:url" content="<?= $canonical_url ?>">
   <meta property="og:image" content="<?= $og_image ?>">
@@ -113,7 +113,7 @@ $homeFaqs = [
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@Nikhil_Works">
   <meta name="twitter:creator" content="@Nikhil_Works">
-  <meta name="twitter:title" content="NikhilWorks — Top Freelance Developer &amp; Web Designer">
+  <meta name="twitter:title" content="Freelance Web Developer in Delhi | Nikhil Gupta, NikhilWorks">
   <meta name="twitter:description" content="Custom software development, responsive web design, CRM systems, AI chatbots, and technical SEO with 100% direct code ownership.">
   <meta name="twitter:image" content="<?= $og_image ?>">
 
@@ -151,13 +151,6 @@ $homeFaqs = [
       "@type": "GeoCoordinates",
       "latitude": "28.6678",
       "longitude": "77.1378"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "<?= $avgRating ?>",
-      "reviewCount": "<?= $totalReviews ?>",
-      "bestRating": "5",
-      "worstRating": "1"
     },
     "areaServed": [
       { "@type": "City", "name": "Delhi" },
