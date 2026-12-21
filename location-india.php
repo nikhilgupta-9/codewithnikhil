@@ -26,6 +26,8 @@ $rating = average_client_rating();
 $avgRating = ($rating['avg'] > 0) ? $rating['avg'] : '4.9';
 
 $isPriorityHub = in_array($page, ['web-developer-india', 'seo-services-india'], true);
+$delhiServices = include __DIR__ . '/data/delhi-services.php';
+$isDelhiService = isset($delhiServices[$page]);
 include_once "includes/remote-badges.php";
 include_once "includes/hub-crosslinks.php";
 $heroImage = ($isPriorityHub ? hub_image_url($site, 'locations', 'india') : null) ?? ($site . 'assets/img/all-images/about-img6.png');
@@ -584,6 +586,7 @@ $heroImage = ($isPriorityHub ? hub_image_url($site, 'locations', 'india') : null
       </div>
     </div>
 
+<?php if (!$isDelhiService): ?>
     <!-- SERVICES TILES -->
     <div class="text-center mb-5 mt-5">
       <span class="text-uppercase fw-bold text-muted" style="letter-spacing: 1.5px; font-size: 0.85rem;">What I Deliver</span>
@@ -645,9 +648,11 @@ $heroImage = ($isPriorityHub ? hub_image_url($site, 'locations', 'india') : null
         </div>
       </div>
     </div>
+<?php endif; ?>
   </div>
 </section>
 
+<?php if ($isDelhiService) { include_once __DIR__ . '/includes/delhi-service.php'; echo nw_delhi_service($site, $page, $delhiServices[$page]); } ?>
 <?php if ($page === 'web-designer-delhi') { include_once __DIR__ . '/includes/delhi-hub.php'; echo nw_delhi_hub($site); } ?>
 <?= nw_unindexed_section($page) ?>
 <!--===== FAQ ACCORDION SECTION =====-->

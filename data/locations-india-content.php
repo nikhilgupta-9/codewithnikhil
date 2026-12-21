@@ -414,4 +414,60 @@ return [
     ],
     'layout' => 'A',
   ],
+  'website-development-company-delhi' => [
+    'intro_heading' => 'Custom websites and web apps for Delhi businesses',
+    'intro' => [
+      'Most Delhi companies that look for a website development company need more than a brochure site. A distributor in Naraina wants dealers to log in and check stock, a clinic chain wants appointment booking that writes to one calendar, and a coaching institute wants fee receipts and batch lists without spreadsheets. We build these as custom PHP and MySQL or React and Node.js applications, so the system fits how your office already works.',
+      'You work directly with the developer from the first call to the handover, and meetings at your Delhi office are easy to arrange from our base in Karampura. The domain, hosting and source code are handed over in your name at launch, so you are never locked in.',
+    ],
+    'faqs' => [
+      ['q' => 'Are you a company or a freelancer?', 'a' => 'NikhilWorks is run by Nikhil Gupta from Karampura, West Delhi. You deal directly with the developer instead of an account manager, which keeps communication fast and costs lower than a large agency.'],
+      ['q' => 'Who owns the code and the website after launch?', 'a' => 'You do. The domain, hosting and full source code are handed over in your name at launch.'],
+      ['q' => 'Can you take over a website another agency built?', 'a' => 'Yes. We start with an audit of the code and hosting, fix security and speed problems first, and then quote for new features.'],
+      ['q' => 'Do you build portals and CRMs, or only websites?', 'a' => 'Both. Dealer portals, customer logins, CRMs and booking systems are a large part of our Delhi work, quoted after a scoping call.'],
+    ],
+    'layout' => 'B',
+  ],
+  'ecommerce-website-development-delhi' => [
+    'intro_heading' => 'Online stores built for how Delhi sells',
+    'intro' => [
+      'Delhi sellers range from Gandhi Nagar garment wholesalers taking bulk orders to D2C brands shipping across India from a small office. A wholesaler needs minimum order quantities, tiered prices and quote requests, while a D2C brand needs fast mobile pages, discount codes and a one-step checkout. We build the store around your order flow instead of forcing a theme onto it.',
+      'Every store comes with UPI, card and net banking payments through Razorpay, GST-compliant invoices, shipping integration and an admin where you manage products, stock and orders yourself.',
+    ],
+    'faqs' => [
+      ['q' => 'Shopify or a custom store: which suits a Delhi business?', 'a' => 'Shopify is quick to start but has monthly fees and paid apps. A custom store has no platform fee and handles wholesale rules such as minimum order quantity and tiered prices more easily. We help you compare both for your order volume.'],
+      ['q' => 'Can customers pay by UPI and cash on delivery?', 'a' => 'Yes. Stores support UPI, cards and net banking through Razorpay, and cash on delivery can be switched on for the pin codes you choose.'],
+      ['q' => 'How long does an online store take?', 'a' => 'Beastline\'s store went live in 3 weeks and PrintMont\'s in 7 weeks. The time depends on the number of products and custom features.'],
+      ['q' => 'Will I be able to add products myself?', 'a' => 'Yes. You get an admin panel to add products, change prices and stock, and manage orders without a developer.'],
+    ],
+    'layout' => 'A',
+  ],
+  'seo-freelancer-delhi' => [
+    'intro_heading' => 'SEO for Delhi businesses that want calls, not just rankings',
+    'intro' => [
+      'For most Delhi businesses, SEO means two things: showing up on Google Maps when someone nearby searches, and ranking for the service plus the area, such as "CA in Janakpuri" or "laptop repair Nehru Place". Both depend on a well set-up Google Business Profile, a website whose details match it exactly, and pages that answer what local customers actually search for.',
+      'Because we are developers, we also fix the technical problems that many SEO agencies only report: slow pages, pages Google has not indexed, duplicate URLs and missing schema. Each month you get a short report in plain language with the searches, positions and calls that changed.',
+    ],
+    'faqs' => [
+      ['q' => 'How long does SEO take to show results in Delhi?', 'a' => 'Google Business Profile and technical fixes can show changes within a few weeks. Ranking new pages for competitive Delhi searches usually takes three to six months.'],
+      ['q' => 'Do you guarantee a first-page ranking?', 'a' => 'No. Nobody controls Google\'s results, and a ranking guarantee is a warning sign. We commit to the work and show you what changed each month.'],
+      ['q' => 'Can you do SEO on a website another developer built?', 'a' => 'Yes. We start with an audit and fix the technical issues in the existing site where we have access.'],
+      ['q' => 'Do you handle the Google Business Profile too?', 'a' => 'Yes. Setting up and maintaining your Google Business Profile is usually the fastest way for a Delhi business to get more calls.'],
+    ],
+    'layout' => 'B',
+  ],
+  'google-ads-freelancer-delhi' => [
+    'intro_heading' => 'Ads that bring Delhi leads you can count',
+    'intro' => [
+      'Delhi is an expensive market for clicks, so ads only pay off when every rupee is tracked to a call, WhatsApp message or form. We set up Google Search and Maps ads for people who are ready to buy, Meta ads on Facebook and Instagram for offers and launches, and conversion tracking so you can see which ad brought which lead.',
+      'Because we also build websites, we make the landing page too. A fast page that matches the ad and has a clear call or WhatsApp button often lowers your cost per lead more than changing bids.',
+    ],
+    'faqs' => [
+      ['q' => 'What ad budget does a Delhi business need?', 'a' => 'It depends on your industry and area. Many local service businesses start with a small daily budget to find the searches that bring leads, then move more budget to what works.'],
+      ['q' => 'Who owns the Google Ads account?', 'a' => 'You do. The account stays in your name and is billed to your card, and we work on it with manager access.'],
+      ['q' => 'Do you run Facebook and Instagram ads too?', 'a' => 'Yes. Meta ads work well for offers, launches and reaching people who already visited your website.'],
+      ['q' => 'How do I know which leads came from ads?', 'a' => 'We track calls, WhatsApp clicks and form submissions as conversions, so the report shows the leads each campaign brought.'],
+    ],
+    'layout' => 'A',
+  ],
 ];

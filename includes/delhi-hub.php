@@ -43,6 +43,10 @@ if (!function_exists('nw_delhi_hub')) {
     ];
 
     $services = [
+      ['label' => 'Website development company in Delhi', 'path' => 'website-development-company-delhi/'],
+      ['label' => 'E-commerce website development in Delhi', 'path' => 'ecommerce-website-development-delhi/'],
+      ['label' => 'SEO freelancer in Delhi', 'path' => 'seo-freelancer-delhi/'],
+      ['label' => 'Google Ads freelancer in Delhi', 'path' => 'google-ads-freelancer-delhi/'],
       ['label' => 'Business website', 'path' => 'service/business-website/'],
       ['label' => 'Website redesign', 'path' => 'service/website-redesign/'],
       ['label' => 'Website maintenance', 'path' => 'service/website-maintenance-support/'],
