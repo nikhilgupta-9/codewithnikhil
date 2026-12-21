@@ -158,7 +158,7 @@ ErrorDocument 404 /404.php
   RewriteRule ^seo-services/?$ https://nikhilworks.com/seo-services-india/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^service-details/seo-company-delhi/?$ https://nikhilworks.com/seo-services-india/ [R=301,L]
+  RewriteRule ^service-details/seo-company-delhi/?$ https://nikhilworks.com/seo-freelancer-delhi/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^service-details/wordpress-developer-delhi/?$ https://nikhilworks.com/web-designer-delhi/ [R=301,L]
@@ -173,10 +173,10 @@ ErrorDocument 404 /404.php
   RewriteRule ^service-details/website-redesign-delhi/?$ https://nikhilworks.com/website-redesign-india/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^service-details/ecommerce-website-delhi/?$ https://nikhilworks.com/service/e-commerce-website-development/ [R=301,L]
+  RewriteRule ^service-details/ecommerce-website-delhi/?$ https://nikhilworks.com/ecommerce-website-development-delhi/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^service-details/web-development-delhi/?$ https://nikhilworks.com/web-designer-delhi/ [R=301,L]
+  RewriteRule ^service-details/web-development-delhi/?$ https://nikhilworks.com/website-development-company-delhi/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^services/([a-z0-9_-]+)/?$ https://nikhilworks.com/service/$1/ [R=301,L]
@@ -287,7 +287,7 @@ ErrorDocument 404 /404.php
   RewriteRule ^blog/([a-z0-9_-]+)/?$ blog-detail.php?alias=$1 [QSA,L]
 
   # 9. India Location Pages
-  RewriteRule ^(web-designer-delhi|web-developer-india|seo-services-india|freelance-web-developer-india|website-development-cost-india|web-developer-mumbai|web-developer-bangalore|web-developer-gurgaon|web-developer-noida|web-developer-hyderabad|web-developer-ahmedabad|web-developer-kolkata|web-developer-chennai|web-developer-pune|web-developer-lucknow|web-developer-kanpur|web-developer-jaipur|web-developer-chandigarh|web-developer-indore|web-developer-ludhiana|web-developer-varanasi|web-developer-bhopal|web-developer-surat|web-developer-vadodara|web-developer-nagpur|web-developer-rajkot|web-developer-coimbatore|web-developer-kochi|web-developer-visakhapatnam|web-developer-bhubaneswar|web-developer-patna)/?$ location-india.php?page=$1 [QSA,L]
+  RewriteRule ^(web-designer-delhi|website-development-company-delhi|ecommerce-website-development-delhi|seo-freelancer-delhi|google-ads-freelancer-delhi|web-developer-india|seo-services-india|freelance-web-developer-india|website-development-cost-india|web-developer-mumbai|web-developer-bangalore|web-developer-gurgaon|web-developer-noida|web-developer-hyderabad|web-developer-ahmedabad|web-developer-kolkata|web-developer-chennai|web-developer-pune|web-developer-lucknow|web-developer-kanpur|web-developer-jaipur|web-developer-chandigarh|web-developer-indore|web-developer-ludhiana|web-developer-varanasi|web-developer-bhopal|web-developer-surat|web-developer-vadodara|web-developer-nagpur|web-developer-rajkot|web-developer-coimbatore|web-developer-kochi|web-developer-visakhapatnam|web-developer-bhubaneswar|web-developer-patna)/?$ location-india.php?page=$1 [QSA,L]
 
   # 10. International Location Pages
   RewriteRule ^(web-developer-dubai|web-developer-usa|web-developer-uk|web-developer-australia|hire-freelance-web-developer|web-developer-canada|web-developer-singapore|web-developer-new-zealand|web-developer-russia|web-developer-south-africa|web-developer-saudi-arabia|web-developer-switzerland|web-developer-germany)/?$ location-international.php?page=$1 [QSA,L]
