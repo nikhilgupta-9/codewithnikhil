@@ -34,7 +34,9 @@ ErrorDocument 404 /404.php
 # ============================================
 <IfModule mod_headers.c>
   # Ensure public SEO pages are aggressively cached by crawlers, CDN, and browsers
-  Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400" "expr=%{REQUEST_URI} !~ m#^/admin/#"
+  Header set Cache-Control "public, max-age=3600, stale-while-revalidate=86400" "expr=%{REQUEST_URI} !~ m#^/(admin|blog|blogs)/#"
+  # Blog pages change from the admin panel, so browsers keep them only 5 minutes.
+  Header set Cache-Control "public, max-age=300" "expr=%{REQUEST_URI} =~ m#^/(blog|blogs)/#"
 </IfModule>
 
 <IfModule mod_expires.c>
@@ -256,7 +258,8 @@ ErrorDocument 404 /404.php
   RewriteRule ^sitemap\.xml$ sitemap.xml [L]
   RewriteRule ^sitemap-main\.xml$ sitemap-main.xml [L]
   RewriteRule ^sitemap-locations\.xml$ sitemap-locations.xml [L]
-  RewriteRule ^sitemap-blogs\.xml$ sitemap-blogs.xml [L]
+  # Built live from the blogs table, so a new or edited article shows up at once.
+  RewriteRule ^sitemap-blogs\.xml$ sitemap-blogs.php [L]
 
   # 7. Core Clean URL Routing
   RewriteRule ^about/?$ about.php [L]

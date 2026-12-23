@@ -14,6 +14,15 @@
 
 if (!function_exists('generate_all_sitemaps')) {
     function generate_all_sitemaps($conn = null, $silent = true) {
+        // Admin saves (blogs, categories) used to call this on every request and
+        // rewrite sitemap-main.xml and sitemap-locations.xml from the hard-coded
+        // lists below, which dropped pages added to the sitemaps by hand (Delhi
+        // pages, case studies) and reset every lastmod. The sitemaps in the repo are
+        // now the source of truth, and /sitemap-blogs.xml is built live by
+        // sitemap-blogs.php. Run `php util/sitemap_generator.php` by hand only.
+        if (PHP_SAPI !== 'cli') {
+            return ['success' => true, 'skipped' => true, 'counts' => ['main' => 0, 'blogs' => 0, 'locations' => 0]];
+        }
         $rootDir = dirname(__DIR__);
         
         if (!$conn) {

@@ -154,7 +154,7 @@ $dateModified  = date('c', strtotime(!empty($blog['updated_at']) ? $blog['update
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title><?= htmlspecialchars($metaTitle) ?> | NikhilWorks Blog</title>
+  <title><?= htmlspecialchars(stripos($metaTitle, 'NikhilWorks') !== false ? $metaTitle : $metaTitle . ' | NikhilWorks Blog') ?></title>
   <meta name="description" content="<?= htmlspecialchars($metaDesc) ?>">
   <meta name="keywords" content="<?= htmlspecialchars($blog['tags'] ?? '') ?>">
   <meta name="author" content="<?= htmlspecialchars($blog['author']) ?>">

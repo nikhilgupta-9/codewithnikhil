@@ -3,6 +3,16 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Every admin page needs a logged-in admin before it reads or saves anything.
+// The login and logout pages (admin/auth/) and command-line scripts are exempt.
+if (PHP_SAPI !== 'cli') {
+    $nwAdminScript = str_replace('\\', '/', (string) ($_SERVER['SCRIPT_FILENAME'] ?? ''));
+    if (strpos($nwAdminScript, '/admin/auth/') === false && empty($_SESSION['admin_logged_in'])) {
+        header('Location: /admin/auth/login.php');
+        exit();
+    }
+}
+
 // 1. First priority: reuse master database connection if available
 $masterConnect = dirname(__DIR__) . '/config/connect.php';
 if (file_exists($masterConnect)) {
