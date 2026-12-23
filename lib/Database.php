@@ -34,12 +34,14 @@ class Database
             $defaultPass = '';
             $defaultSock = '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock';
         } else {
-            // Production credentials on Hostinger
-            $defaultHost = 'localhost';
+            // Production: the database login lives only on the server, in
+            // config/connect.php (not in git), or in DB_* values in .env.
+            $cfg = self::serverConfig();
+            $defaultHost = $cfg['host'] ?? 'localhost';
             $defaultPort = '3306';
-            $defaultDb   = 'u950539402_nikhil_work_db';
-            $defaultUser = 'u950539402_nikhil_user';
-            $defaultPass = 'Nikhil@Works2024!';
+            $defaultDb   = $cfg['db'] ?? '';
+            $defaultUser = $cfg['user'] ?? '';
+            $defaultPass = $cfg['pass'] ?? '';
             $defaultSock = null;
         }
 
@@ -50,12 +52,14 @@ class Database
         $pass   = (string)Env::get('DB_PASS', $defaultPass);
         $socket = (string)Env::get('DB_SOCKET', (string)($defaultSock ?? ''));
 
-        // Safeguard for production: Never attempt root with empty password on Hostinger
-        if (!$is_local && ($user === 'root' || empty($pass))) {
-            $host   = 'localhost';
-            $user   = 'u950539402_nikhil_user';
-            $pass   = 'Nikhil@Works2024!';
-            $dbName = 'u950539402_nikhil_work_db';
+        // Production never uses root with an empty password: fall back to the
+        // server config file instead.
+        if (!$is_local && ($user === 'root' || $pass === '')) {
+            $cfg    = self::serverConfig();
+            $host   = $cfg['host'] ?? 'localhost';
+            $user   = $cfg['user'] ?? '';
+            $pass   = $cfg['pass'] ?? '';
+            $dbName = $cfg['db'] ?? '';
             $port   = '3306';
         }
 
@@ -88,27 +92,14 @@ class Database
                 'pass' => ''
             ];
         } else {
-            // Production credentials on Hostinger - try all valid user/pass pairs
-            $candidates[] = [
-                'dsn'  => "mysql:host=localhost;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
-                'user' => 'u950539402_nikhil_user',
-                'pass' => 'Nikhil@Works2024!'
-            ];
-            $candidates[] = [
-                'dsn'  => "mysql:host=localhost;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
-                'user' => 'u950539402_nikhil_work_db',
-                'pass' => 'e5ILWM2&'
-            ];
-            $candidates[] = [
-                'dsn'  => "mysql:host=127.0.0.1;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
-                'user' => 'u950539402_nikhil_user',
-                'pass' => 'Nikhil@Works2024!'
-            ];
-            $candidates[] = [
-                'dsn'  => "mysql:host=127.0.0.1;port=3306;dbname=u950539402_nikhil_work_db;charset=utf8mb4",
-                'user' => 'u950539402_nikhil_work_db',
-                'pass' => 'e5ILWM2&'
-            ];
+            // Production: the same login on localhost, then 127.0.0.1.
+            foreach (['localhost', '127.0.0.1'] as $prodHost) {
+                $candidates[] = [
+                    'dsn'  => "mysql:host={$prodHost};port={$port};dbname={$dbName};charset=utf8mb4",
+                    'user' => $user,
+                    'pass' => $pass
+                ];
+            }
         }
 
         $lastError = null;
@@ -124,6 +115,42 @@ class Database
         }
 
         throw new RuntimeException("Database Connection Error: " . ($lastError ? $lastError->getMessage() : 'Unable to connect to database server.'));
+    }
+
+    /**
+     * Reads the database login from config/connect.php, the server-only file
+     * that is kept out of git. Uses the values already loaded by the page when
+     * it included that file, otherwise loads it in its own scope.
+     */
+    private static function serverConfig(): array
+    {
+        static $cfg = null;
+        if ($cfg !== null) {
+            return $cfg;
+        }
+        if (isset($GLOBALS['username'], $GLOBALS['password'], $GLOBALS['dbName'])
+            && ($GLOBALS['conn'] ?? null) instanceof \mysqli) {
+            return $cfg = [
+                'host' => (string) ($GLOBALS['host'] ?? 'localhost'),
+                'user' => (string) $GLOBALS['username'],
+                'pass' => (string) $GLOBALS['password'],
+                'db'   => (string) $GLOBALS['dbName'],
+            ];
+        }
+        $file = dirname(__DIR__) . '/config/connect.php';
+        if (!is_file($file)) {
+            return $cfg = [];
+        }
+        $cfg = (static function (string $f): array {
+            require $f;
+            return [
+                'host' => (string) ($host ?? 'localhost'),
+                'user' => (string) ($username ?? ''),
+                'pass' => (string) ($password ?? ''),
+                'db'   => (string) ($dbName ?? ''),
+            ];
+        })($file);
+        return $cfg;
     }
 
     private static function ensureTablesExist(PDO $pdo): void
