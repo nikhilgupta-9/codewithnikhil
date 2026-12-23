@@ -681,7 +681,7 @@ $googleMapLink    = !empty($contact['map']) ? $contact['map'] : 'https://maps.ap
           $avatar_img = !empty($test['client_photo']) ? $site . 'uploads/testimonials/' . htmlspecialchars($test['client_photo']) : '';
         ?>
           <div class="col-lg-4 col-md-6 review-grid-item" data-category="<?= $category ?>" data-aos="fade-up" data-aos-duration="600">
-            <div class="testimonial-card-v2" itemscope itemtype="https://schema.org/Review">
+            <div class="testimonial-card-v2">
               
               <!-- Source Badge -->
               <?php if ($is_video): ?>
@@ -719,8 +719,8 @@ $googleMapLink    = !empty($contact['map']) ? $contact['map'] : 'https://maps.ap
                   <?php endif; ?>
                 </div>
                 <div>
-                  <div class="client-name-v2" itemprop="author"><?= htmlspecialchars($test['client_name']) ?></div>
-                  <span class="client-title-v2" itemprop="jobTitle">
+                  <div class="client-name-v2"><?= htmlspecialchars($test['client_name']) ?></div>
+                  <span class="client-title-v2">
                     <?= htmlspecialchars($test['client_title'] ?? 'Client') ?>
                     <?php if (!empty($test['client_company'])): ?>
                       • <strong><?= htmlspecialchars($test['client_company']) ?></strong>
@@ -736,13 +736,13 @@ $googleMapLink    = !empty($contact['map']) ? $contact['map'] : 'https://maps.ap
               </div>
 
               <!-- Review Text Body -->
-              <div class="review-body-text" itemprop="reviewBody">
+              <div class="review-body-text">
                 "<?= htmlspecialchars($test['testimonial_text']) ?>"
               </div>
 
               <!-- Footer with project tag & link -->
               <div class="card-footer-tags">
-                <span class="project-pill-tag" itemprop="about">
+                <span class="project-pill-tag">
                   <i class="fa-regular fa-folder-open text-primary" aria-hidden="true"></i>
                   <?= htmlspecialchars(!empty($test['project_name']) ? $test['project_name'] : 'Web & SEO Project') ?>
                 </span>
@@ -762,7 +762,6 @@ $googleMapLink    = !empty($contact['map']) ? $contact['map'] : 'https://maps.ap
                 <?php endif; ?>
               </div>
 
-              <meta itemprop="datePublished" content="<?= date('Y-m-d', strtotime($test['project_date'] ?? $test['created_at'] ?? 'now')) ?>">
             </div>
           </div>
         <?php endforeach; ?>
