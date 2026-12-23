@@ -36,15 +36,12 @@ if (!isset($conn) || !($conn instanceof mysqli)) {
         $site     = 'http://localhost/nikhil-works/';
         $socket   = file_exists('/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock') ? '/Applications/XAMPP/xamppfiles/var/mysql/mysql.sock' : null;
     } else {
+        // Production needs config/connect.php on the server. The database
+        // login is never kept in this file or anywhere else in git.
         error_reporting(0);
         ini_set('display_errors', 0);
-
-        $host     = 'localhost';
-        $username = 'u950539402_nikhil_user';
-        $password = 'Nikhil@Works2024!';
-        $dbName   = 'u950539402_nikhil_work_db';
-        $site     = 'https://nikhilworks.com/';
-        $socket   = null;
+        http_response_code(503);
+        die('Service temporarily unavailable. Please try again later.');
     }
 
     global $site;
@@ -55,10 +52,6 @@ if (!isset($conn) || !($conn instanceof mysqli)) {
         $conn = @new mysqli($host, $username, $password, $dbName);
     }
 
-    // Secondary fallback for Hostinger if first user fails
-    if ($conn->connect_error && !$is_local) {
-        $conn = @new mysqli('localhost', 'u950539402_nikhil_work_db', 'e5ILWM2&', 'u950539402_nikhil_work_db');
-    }
 
     if ($conn->connect_error) {
         die("Database Connection Failed: " . $conn->connect_error);
