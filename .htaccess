@@ -210,7 +210,7 @@ ErrorDocument 404 /404.php
   RewriteRule ^shopify-development-india/?$ https://nikhilworks.com/service/ecommerce/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
-  RewriteRule ^php-development-india/?$ https://nikhilworks.com/service/laravel/ [R=301,L]
+  RewriteRule ^php-development-india/?$ https://nikhilworks.com/service/custom-php-development-/ [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^wordpress-development-india/?$ https://nikhilworks.com/service/wordpress-website-development/ [R=301,L]

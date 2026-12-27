@@ -900,7 +900,7 @@ if (file_exists($cityFile)) {
                     <a href="<?= $site ?>service/e-commerce-website-development/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> E-Commerce</a>
                     <a href="<?= $site ?>ai-integration-services/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> AI Integration</a>
                     <a href="<?= $site ?>service/ecommerce/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Shopify</a>
-                    <a href="<?= $site ?>service/laravel/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> PHP/Laravel</a>
+                    <a href="<?= $site ?>service/custom-php-development-/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> PHP/Laravel</a>
                     <a href="<?= $site ?>service/wordpress-website-development/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> WordPress</a>
                     <a href="<?= $site ?>website-maintenance-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Maintenance</a>
                     <a href="<?= $site ?>website-redesign-india/" class="tree-node-pill"><i class="fa-solid fa-angle-right"></i> Redesign</a>
