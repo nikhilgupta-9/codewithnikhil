@@ -22,6 +22,26 @@ $cate_id = $row['cate_id'];
 $limit = 3;
 $contact = contact_us();
 $product_details = fetch_product_details($cate_id);
+
+/* A service category with no product row renders an empty "No Product Available"
+   page, which Google reports as a soft 404. Until content is added in the admin,
+   send visitors to the closest service page that has content. It is a temporary
+   (302) redirect, so the page comes back by itself once its product is saved. */
+if (($product_details['meta_title'] ?? '') === 'Product Not Found' && empty($product_details['slug_url'])) {
+  $emptyServiceFallback = [
+    'static-website' => 'service/website-design-development/',
+    'dynamic-website' => 'service/website-design-development/',
+    'business-website' => 'service/website-design-development/',
+    'wordpress' => 'service/wordpress-website-development/',
+    'laravel' => 'service/custom-php-development-/',
+    'mern-stack' => 'service/website-design-development/',
+    'application' => 'service/mobile-app-development-services/',
+    'ecommerce' => 'service/e-commerce-website-development/',
+    'crm' => 'crm-development-india/',
+  ];
+  header('Location: ' . $site . ($emptyServiceFallback[$cat_slug] ?? 'services/'), true, 302);
+  exit;
+}
 $yearsExperience = years_in_business(2022, 8);
 $projectCount = count_portfolio_projects();
 
