@@ -236,6 +236,13 @@ ErrorDocument 404 /404.php
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^(seo-services|crm-development|ads-management|website-redesign|website-maintenance|website-auditing|keyword-promotion)-(germany|switzerland|russia|south-africa|saudi-arabia|new-zealand)/?$ https://nikhilworks.com/web-developer-$2/ [R=301,L]
 
+  # Text in the mock "browser address bar" on service pages used to read like a
+  # real URL (e.g. https://nikhilworks.com/audit-report/website-auditing-uk), and
+  # Google crawled it as a link: ~120 of the Not found (404) pages in Dec 2026.
+  # Send those addresses to the page they were shown on.
+  RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
+  RewriteRule ^(audit-report|crm-dashboard|rank-tracker|monitor|redesign-preview)/([a-z0-9-]+)/?$ https://nikhilworks.com/$2/ [R=301,L]
+
   # Old addresses Google still has that no longer exist (Dec 29 check).
   RewriteCond %{HTTP_HOST} ^(www\.)?nikhilworks\.com$ [NC]
   RewriteRule ^case-studies/dre-homes-mobile-app/?$ https://nikhilworks.com/case-studies/ [R=301,L]

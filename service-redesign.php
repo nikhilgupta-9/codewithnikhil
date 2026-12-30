@@ -547,7 +547,7 @@ $heroImage = ($isHub ? hub_image_url($site, 'services-type', 'redesign') : null)
               <span class="redesign-dot red"></span>
               <span class="redesign-dot yellow"></span>
               <span class="redesign-dot green"></span>
-              <div class="redesign-url-bar">https://nikhilworks.com/redesign-preview/<?= htmlspecialchars($page) ?></div>
+              <div class="redesign-url-bar">nikhilworks.com &rsaquo; redesign preview &rsaquo; <?= htmlspecialchars(str_replace('-', ' ', $page)) ?></div>
             </div>
 
             <div class="redesign-monitor-body">

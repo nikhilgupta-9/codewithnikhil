@@ -552,7 +552,7 @@ $heroImage = ($isHub ? hub_image_url($site, 'services-type', 'auditing') : null)
               <span class="audit-dot red"></span>
               <span class="audit-dot yellow"></span>
               <span class="audit-dot green"></span>
-              <div class="audit-url-bar">https://nikhilworks.com/audit-report/<?= htmlspecialchars($page) ?></div>
+              <div class="audit-url-bar">nikhilworks.com &rsaquo; audit report &rsaquo; <?= htmlspecialchars(str_replace('-', ' ', $page)) ?></div>
             </div>
 
             <div class="audit-monitor-body">
