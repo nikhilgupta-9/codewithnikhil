@@ -535,7 +535,7 @@ $heroImage = ($isHub ? hub_image_url($site, 'services-type', 'keyword') : null) 
               <span class="kw-dot red"></span>
               <span class="kw-dot yellow"></span>
               <span class="kw-dot green"></span>
-              <div class="kw-url-bar">https://nikhilworks.com/rank-tracker/<?= htmlspecialchars($page) ?></div>
+              <div class="kw-url-bar">nikhilworks.com &rsaquo; rank tracker &rsaquo; <?= htmlspecialchars(str_replace('-', ' ', $page)) ?></div>
             </div>
 
             <div class="kw-monitor-body">

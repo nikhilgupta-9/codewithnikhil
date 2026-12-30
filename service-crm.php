@@ -563,7 +563,7 @@ $heroImage = ($isHub ? hub_image_url($site, 'services-type', 'crm') : null) ?? (
               <span class="crm-dot red"></span>
               <span class="crm-dot yellow"></span>
               <span class="crm-dot green"></span>
-              <div class="crm-url-bar">https://nikhilworks.com/crm-dashboard/<?= htmlspecialchars($page) ?></div>
+              <div class="crm-url-bar">nikhilworks.com &rsaquo; crm dashboard &rsaquo; <?= htmlspecialchars(str_replace('-', ' ', $page)) ?></div>
             </div>
 
             <div class="crm-monitor-body">

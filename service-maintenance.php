@@ -557,7 +557,7 @@ $heroImage = ($isHub ? hub_image_url($site, 'services-type', 'maintenance') : nu
               <span class="maint-dot red"></span>
               <span class="maint-dot yellow"></span>
               <span class="maint-dot green"></span>
-              <div class="maint-url-bar">https://nikhilworks.com/monitor/<?= htmlspecialchars($page) ?></div>
+              <div class="maint-url-bar">nikhilworks.com &rsaquo; monitor &rsaquo; <?= htmlspecialchars(str_replace('-', ' ', $page)) ?></div>
             </div>
 
             <div class="maint-monitor-body">
